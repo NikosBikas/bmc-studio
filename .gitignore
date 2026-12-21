@@ -1,0 +1,12 @@
+target/
+**/target/
+.DS_Store
+*.csv
+dist/
+# Private notes and dev leftovers, kept out of the public repo.
+MECHANICS.md
+mechanics.json
+scratch_*/
+shots/
+tools/probe623.py
+tools/*_values.json

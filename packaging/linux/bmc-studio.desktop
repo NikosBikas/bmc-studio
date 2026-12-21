@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BMC Studio
+Comment=Manage server BMCs: power, sensors, remote console, firmware
+Exec=bmc-studio
+Icon=bmc-studio
+Terminal=false
+Categories=System;Network;Monitor;
+Keywords=IPMI;BMC;Supermicro;KVM;server;

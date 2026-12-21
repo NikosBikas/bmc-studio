@@ -1,0 +1,6 @@
+target
+.git
+dist
+docs
+*.dmg
+*.zip

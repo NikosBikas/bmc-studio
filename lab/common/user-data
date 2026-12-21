@@ -1,0 +1,14 @@
+#cloud-config
+# First boot of a lab server. The sign-in is a test account for these
+# throwaway virtual machines only: user "lab", password "lab".
+users:
+  - name: lab
+    plain_text_passwd: lab
+    lock_passwd: false
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+ssh_pwauth: true
+package_update: false
+runcmd:
+  # A sign-in prompt on the serial port, for the BMC's Serial-over-LAN.
+  - [sh, -c, "for t in ttyAMA0 ttyS0; do [ -e /dev/$t ] && systemctl enable --now serial-getty@$t.service; done; true"]

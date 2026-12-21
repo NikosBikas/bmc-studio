@@ -1,0 +1,210 @@
+# Builds BMC Studio for Windows and Linux and attaches the packages to a
+# GitHub release. Runs when a release is published, or by hand for a tag.
+# (The macOS DMG is built with tools/package-mac.sh.)
+name: Release builds
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and attach to (e.g. v0.1.0)"
+        required: true
+      ref:
+        description: "Code to build (default: the tag itself)"
+        required: false
+      publish:
+        description: "Attach the files to the release (off: keep them as build artifacts only)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || env.TAG }}
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - name: Check it starts without a GPU and without the VC++ runtime
+        # The runner has no graphics card, like a Windows Server or a VM: the
+        # app must still open its window (Direct3D in software) and draw.
+        shell: pwsh
+        run: |
+          $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
+          $deps = & $dumpbin /dependents target/release/bmc-studio.exe
+          $deps
+          if ($deps -match 'VCRUNTIME|MSVCP') { throw "bmc-studio.exe still needs the Visual C++ runtime" }
+          $p = Start-Process target/release/bmc-studio.exe -ArgumentList '--screenshot', "$PWD\start-windows.png" -PassThru `
+            -RedirectStandardOutput app-out.txt -RedirectStandardError app-err.txt
+          $done = $p.WaitForExit(180000)
+          if (-not $done) { $p.Kill() }
+          "--- app output ---"; Get-Content app-out.txt -ErrorAction SilentlyContinue
+          "--- app errors ---"; Get-Content app-err.txt -ErrorAction SilentlyContinue
+          if (-not $done) { throw "the app did not finish its start-up screenshot" }
+          if (-not (Test-Path start-windows.png)) { throw "the app did not draw its window" }
+          target/release/bmcstudio.exe --version
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          $name = "BMC-Studio-$version-Windows-x64"
+          New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
+          Copy-Item target/release/bmc-studio.exe "dist/$name/BMC Studio.exe"
+          Copy-Item target/release/bmcstudio.exe "dist/$name/bmcstudio.exe"
+          Copy-Item README.md "dist/$name/README.md"
+          Copy-Item LICENSE "dist/$name/LICENSE.txt"
+          Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip" -Force
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          # Unix line ending, so `shasum -c` works on macOS and Linux too.
+          [IO.File]::WriteAllText("dist/$name.zip.sha256", "$hash  $name.zip`n")
+      - name: Attach to the release
+        if: github.event_name == 'release' || inputs.publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/*.zip dist/*.sha256 --clobber
+      - name: Keep as build artifacts
+        if: github.event_name != 'release' && !inputs.publish
+        # A test build: kept one day, and a full artifact storage doesn't fail it.
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: windows
+          path: |
+            dist/*.zip
+            dist/*.sha256
+
+  # The Linux programs are compiled on AlmaLinux 8 (glibc 2.28), so they run
+  # on RHEL/Rocky/Alma 8+, Debian 10+ and Ubuntu 20.04+ as well as newer
+  # systems. A build on a newer system would need its newer glibc.
+  linux-build:
+    runs-on: ubuntu-22.04
+    container: almalinux:8
+    steps:
+      - name: System libraries
+        run: |
+          dnf install -y --setopt=install_weak_deps=False git gcc make zstd pkgconf-pkg-config \
+            gtk3-devel libxkbcommon-devel wayland-devel libxcb-devel mesa-libGL-devel
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || env.TAG }}
+      - name: Trust the checkout (git runs as another user in the container)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - name: Oldest glibc it needs
+        run: |
+          objdump -T target/release/bmc-studio target/release/bmcstudio | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1
+          if objdump -T target/release/bmc-studio target/release/bmcstudio | grep -qE 'GLIBC_2\.(29|[3-9][0-9])'; then
+            echo "needs a newer glibc than 2.28"; exit 1
+          fi
+      # Handed to the packaging job through the cache (artifact storage is
+      # often full on private accounts; the cache has its own quota).
+      - name: Keep the programs for packaging
+        run: mkdir -p linux-bin && cp target/release/bmc-studio target/release/bmcstudio linux-bin/
+      - uses: actions/cache/save@v4
+        with:
+          path: linux-bin
+          key: linux-bin-${{ github.run_id }}-${{ github.run_attempt }}
+
+  linux:
+    needs: linux-build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || env.TAG }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: linux-bin
+          key: linux-bin-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Put the programs where the packaging expects them
+        run: mkdir -p target/release && cp linux-bin/* target/release/
+      - name: System libraries
+        run: |
+          chmod +x target/release/bmc-studio target/release/bmcstudio
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libxkbcommon0 libxkbcommon-x11-0 libgl1
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check it starts (virtual screen, software OpenGL)
+        run: |
+          timeout 180 xvfb-run -a -s "-screen 0 1400x900x24" target/release/bmc-studio --screenshot "$PWD/start-linux.png"
+          test -s start-linux.png
+      - name: Packaging tools
+        run: |
+          cargo install cargo-deb cargo-generate-rpm --locked
+          sudo apt-get install -y rpm desktop-file-utils
+          curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+      - name: Package
+        run: |
+          version="${TAG#v}"
+          name="BMC-Studio-$version-Linux-x86_64"
+          desktop-file-validate packaging/linux/bmc-studio.desktop
+          mkdir -p "dist/$name"
+          # Plain archive with an installer script.
+          cp target/release/bmc-studio target/release/bmcstudio "dist/$name/"
+          cp packaging/linux/bmc-studio.desktop packaging/linux/install.sh README.md LICENSE "dist/$name/"
+          cp assets/icon-256.png "dist/$name/bmc-studio.png"
+          tar -C dist -czf "dist/$name.tar.gz" "$name"
+          rm -rf "dist/$name"
+          # Debian / Ubuntu.
+          cargo deb --no-build --deb-version "$version" --output "dist/bmc-studio_${version}_amd64.deb"
+          # Fedora / RHEL / openSUSE.
+          cargo generate-rpm --set-metadata "version = \"$version\"" --output "dist/bmc-studio-${version}.x86_64.rpm"
+          # AppImage.
+          app=AppDir
+          mkdir -p $app/usr/bin $app/usr/share/applications $app/usr/share/icons/hicolor/256x256/apps
+          cp target/release/bmc-studio target/release/bmcstudio $app/usr/bin/
+          cp packaging/linux/bmc-studio.desktop $app/usr/share/applications/
+          cp packaging/linux/bmc-studio.desktop $app/
+          cp assets/icon-256.png $app/usr/share/icons/hicolor/256x256/apps/bmc-studio.png
+          cp assets/icon-256.png $app/bmc-studio.png
+          ln -s usr/bin/bmc-studio $app/AppRun
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run $app "dist/$name.AppImage"
+          (cd dist && sha256sum *.tar.gz *.deb *.rpm *.AppImage > "BMC-Studio-$version-Linux-SHA256SUMS.txt")
+      - name: Check the packages
+        run: |
+          set -x
+          sudo apt-get install -y ./dist/*.deb
+          dpkg -L bmc-studio
+          bmcstudio --version
+          bmcstudio --help | head -3
+          rpm -qpi dist/*.rpm
+          rpm -qpl dist/*.rpm
+          rpm -qpR dist/*.rpm
+          cd dist && ./*.AppImage --appimage-extract >/dev/null && ls -la squashfs-root squashfs-root/usr/bin && rm -rf squashfs-root
+      - name: Attach to the release
+        if: github.event_name == 'release' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/*.tar.gz dist/*.deb dist/*.rpm dist/*.AppImage dist/*SHA256SUMS.txt --clobber
+      - name: Keep as build artifacts
+        if: github.event_name != 'release' && !inputs.publish
+        # A test build: kept one day, and a full artifact storage doesn't fail it.
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: linux
+          path: dist/*

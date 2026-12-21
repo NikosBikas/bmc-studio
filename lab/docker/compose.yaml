@@ -1,0 +1,24 @@
+# Lab boards in Docker:  docker compose -f lab/docker/compose.yaml up --build
+# On Linux with KVM (full speed): add  -f lab/docker/compose.kvm.yaml
+# Everything is published on this computer only (127.0.0.1).
+name: bmc-lab
+services:
+  lab:
+    build:
+      context: ../..
+      dockerfile: lab/docker/Dockerfile
+    image: bmc-lab
+    init: true
+    environment:
+      BOARDS: "3"
+      LAB_MEMORY: "1536"
+    ports:
+      - "127.0.0.1:6231-6233:6231-6233/udp"   # IPMI
+      - "127.0.0.1:8441-8443:8441-8443"       # web interfaces
+      - "127.0.0.1:5901-5903:5901-5903"       # remote consoles
+      - "127.0.0.1:2221-2223:2221-2223"       # SSH into the servers
+    volumes:
+      - lab-data:/data
+    stop_grace_period: 10s
+volumes:
+  lab-data:

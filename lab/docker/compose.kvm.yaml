@@ -1,0 +1,5 @@
+# Linux hosts with KVM: the servers run at full speed.
+services:
+  lab:
+    devices:
+      - /dev/kvm:/dev/kvm

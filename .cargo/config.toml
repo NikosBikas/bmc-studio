@@ -1,0 +1,7 @@
+# Windows: link the C runtime into the .exe, so it starts on machines without
+# the Visual C++ Redistributable (fresh Windows Server installs, for one).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

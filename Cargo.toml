@@ -1,0 +1,96 @@
+[package]
+name = "bmc-studio"
+version = "0.1.0"
+edition = "2021"
+description = "Manage server BMCs (IPMI, Supermicro): power, sensors, event log, remote console, settings, firmware"
+license = "MIT"
+authors = ["Nikolaos Bikas"]
+homepage = "https://github.com/NikosBikas/bmc-studio"
+repository = "https://github.com/NikosBikas/bmc-studio"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+image = { version = "0.25", default-features = false, features = ["png", "bmp", "jpeg"] }
+rfd = "0.15"
+chrono = "0.4"
+sha1 = "0.10"
+md-5 = "0.10"
+sha2 = "0.10"
+hmac = "0.12"
+aes = "0.8"
+cbc = "0.1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rpassword = "7"
+arboard = { version = "3.4", default-features = false, features = ["image-data"] }
+
+[[bin]]
+name = "bmcstudio"
+path = "src/cli.rs"
+# Its modules are the app's; their tests run with the app's binary.
+test = false
+
+[[bin]]
+name = "bmc-sim"
+path = "src/sim.rs"
+# A developer tool: pretend boards for trying the app. Not packaged.
+test = false
+
+# Windows draws through Direct3D (wgpu): servers and virtual machines often
+# have no OpenGL beyond 1.1, and Direct3D falls back to software there.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.29", features = ["wgpu"] }
+# eframe leaves wgpu's Direct3D 12 backend out; it is the one that always
+# works, through Windows' software renderer (WARP) when there is no GPU.
+wgpu = { version = "22.1", default-features = false, features = ["dx12", "wgsl"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = "0.30"
+muda = { version = "0.20", default-features = false }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[build-dependencies]
+winresource = "0.1"
+
+# Linux packages (built in .github/workflows/release.yml).
+[package.metadata.deb]
+maintainer = "Nikolaos Bikas <NikosBikas@users.noreply.github.com>"
+copyright = "2026 Nikolaos Bikas"
+section = "admin"
+priority = "optional"
+# The window system libraries are loaded at run time, so $auto misses them.
+depends = "$auto, libxkbcommon-x11-0, libgl1"
+extended-description = """\
+BMC Studio manages the management controllers (BMCs) of server \
+motherboards: power, sensors, event log, remote console, virtual media, \
+BMC settings and firmware updates, for Supermicro and other IPMI 2.0 \
+boards. Includes the bmcstudio command-line tool."""
+assets = [
+    ["target/release/bmc-studio", "usr/bin/", "755"],
+    ["target/release/bmcstudio", "usr/bin/", "755"],
+    ["packaging/linux/bmc-studio.desktop", "usr/share/applications/", "644"],
+    ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/bmc-studio.png", "644"],
+    ["README.md", "usr/share/doc/bmc-studio/README.md", "644"],
+    ["LICENSE", "usr/share/doc/bmc-studio/LICENSE", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Manage server BMCs (IPMI, Supermicro) from one desktop app"
+assets = [
+    { source = "target/release/bmc-studio", dest = "/usr/bin/bmc-studio", mode = "755" },
+    { source = "target/release/bmcstudio", dest = "/usr/bin/bmcstudio", mode = "755" },
+    { source = "packaging/linux/bmc-studio.desktop", dest = "/usr/share/applications/bmc-studio.desktop", mode = "644" },
+    { source = "assets/icon-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/bmc-studio.png", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/bmc-studio/README.md", mode = "644", doc = true },
+    { source = "LICENSE", dest = "/usr/share/licenses/bmc-studio/LICENSE", mode = "644", doc = true },
+]
+
+# Loaded at run time (keyboard and OpenGL), so not found automatically.
+[package.metadata.generate-rpm.requires]
+"libxkbcommon-x11.so.0()(64bit)" = "*"
+"libGL.so.1()(64bit)" = "*"
