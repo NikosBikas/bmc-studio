@@ -1,6 +1,7 @@
 //! Remaining session pages: BMC Setting, Users + FRU, Text Console (SOL),
 //! KVM Console launcher and Virtual Media.
 
+use crate::i18n::t;
 use eframe::egui::{self, Color32, RichText, Stroke, Vec2};
 use crate::model::{self, System};
 use crate::theme::{self, *};
@@ -38,30 +39,30 @@ pub(crate) fn reading(sess: &Session) -> bool {
 pub fn bmc_setting_ipmi(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     load_live(sys, sess, "lan", false);
     ui.horizontal(|ui| {
-        if ui.button("Refresh").clicked() {
+        if ui.button(t("Refresh")).clicked() {
             if is_live(sys, sess) {
                 load_live(sys, sess, "lan", true);
             } else {
-                sess.status = "Loading BMC Setting Information done".into();
+                sess.status = t("Loading BMC Setting Information done").into();
             }
         }
-        let save_text = if sess.lan_confirm { "Confirm Save" } else { "Save" };
+        let save_text = if sess.lan_confirm { t("Confirm Save") } else { t("Save") };
         if ui.button(save_text).clicked() {
             if !is_live(sys, sess) {
-                sess.status = "Save configuration successfully".into();
+                sess.status = t("Save configuration successfully").into();
             } else if !sess.lan_confirm {
                 sess.lan_confirm = true;
-                sess.status = "Saving writes the network settings to the board; a new address or DHCP can end this session. Press Confirm Save to go ahead.".into();
+                sess.status = t("Saving writes the network settings to the board; a new address or DHCP can end this session. Press Confirm Save to go ahead.").into();
             } else {
                 sess.lan_confirm = false;
                 sess.status = match crate::live::save_lan(sys, sess, crate::live::LAN_CHANNEL) {
                     Ok(m) => m,
-                    Err(e) => format!("Could not save the network settings: {e}"),
+                    Err(e) => crate::tr!("Could not save the network settings: {error}", error = e),
                 };
             }
         }
         ui.label(
-            RichText::new("Administrator only")
+            RichText::new(t("Administrator only"))
                 .color(DIM())
                 .size(11.0),
         );
@@ -86,34 +87,34 @@ fn network_tab(ui: &mut egui::Ui, sys: &mut System) {
         "IPv4",
         |ui| {
             let mut on = !lan.dhcp;
-            let on_label = if on { "ON" } else { "OFF" };
+            let on_label = if on { t("ON") } else { t("OFF") };
             ui.horizontal(|ui| {
                 if theme::toggle(ui, &mut on, on_label) {
                     lan.dhcp = !on;
                 }
             });
             ui.add_space(4.0);
-            if ui.radio(lan.dhcp, "Obtain an IP address automatically (use DHCP)").clicked() {
+            if ui.radio(lan.dhcp, t("Obtain an IP address automatically (use DHCP)")).clicked() {
                 lan.dhcp = true;
             }
-            if ui.radio(!lan.dhcp, "Use the following IP address").clicked() {
+            if ui.radio(!lan.dhcp, t("Use the following IP address")).clicked() {
                 lan.dhcp = false;
             }
             ui.add_space(6.0);
             if lan.dhcp {
-                theme::read_only(ui, "IP Address", &lan.ip, FIELD_W);
-                theme::read_only(ui, "Subnet Mask", &lan.mask, FIELD_W);
-                theme::read_only(ui, "Gateway", &lan.gateway, FIELD_W);
+                theme::read_only(ui, t("IP Address"), &lan.ip, FIELD_W);
+                theme::read_only(ui, t("Subnet Mask"), &lan.mask, FIELD_W);
+                theme::read_only(ui, t("Gateway"), &lan.gateway, FIELD_W);
             } else {
-                theme::field(ui, "IP Address", &mut lan.ip, FIELD_W);
-                theme::field(ui, "Subnet Mask", &mut lan.mask, FIELD_W);
-                theme::field(ui, "Gateway", &mut lan.gateway, FIELD_W);
+                theme::field(ui, t("IP Address"), &mut lan.ip, FIELD_W);
+                theme::field(ui, t("Subnet Mask"), &mut lan.mask, FIELD_W);
+                theme::field(ui, t("Gateway"), &mut lan.gateway, FIELD_W);
             }
         },
         "IPv6",
         |ui| {
             let mut on6 = lan.ipv6_on;
-            let on6_label = if on6 { "ON" } else { "OFF" };
+            let on6_label = if on6 { t("ON") } else { t("OFF") };
             ui.horizontal(|ui| {
                 if theme::toggle(ui, &mut on6, on6_label) {
                     lan.ipv6_on = on6;
@@ -122,61 +123,61 @@ fn network_tab(ui: &mut egui::Ui, sys: &mut System) {
             ui.add_space(4.0);
             ui.horizontal(|ui| {
                 theme::form_label(ui, "DHCP");
-                ui.radio_value(&mut lan.ipv6_dhcp, 0, "DHCPv6 Disabled");
+                ui.radio_value(&mut lan.ipv6_dhcp, 0, t("DHCPv6 Disabled"));
             });
             ui.horizontal(|ui| {
                 theme::form_indent(ui);
-                ui.radio_value(&mut lan.ipv6_dhcp, 1, "DHCPv6 Stateless");
+                ui.radio_value(&mut lan.ipv6_dhcp, 1, t("DHCPv6 Stateless"));
             });
             ui.horizontal(|ui| {
                 theme::form_indent(ui);
-                ui.radio_value(&mut lan.ipv6_dhcp, 2, "DHCPv6 Stateful");
+                ui.radio_value(&mut lan.ipv6_dhcp, 2, t("DHCPv6 Stateful"));
             });
             ui.add_space(6.0);
-            theme::read_only(ui, "IPv6 Address", &lan.ipv6_addr, FIELD_W);
+            theme::read_only(ui, t("IPv6 Address"), &lan.ipv6_addr, FIELD_W);
         },
     );
     ui.add_space(6.0);
-    theme::section(ui, "General", |ui| {
-        theme::field(ui, "Hostname", &mut sys.bmc.lan.hostname, FIELD_W);
-        theme::read_only(ui, "MAC Address", &sys.bmc.lan.mac, FIELD_W);
+    theme::section(ui, t("General"), |ui| {
+        theme::field(ui, t("Hostname"), &mut sys.bmc.lan.hostname, FIELD_W);
+        theme::read_only(ui, t("MAC Address"), &sys.bmc.lan.mac, FIELD_W);
         ui.horizontal(|ui| {
             theme::form_label(ui, "VLAN");
             let mut vlan = sys.bmc.lan.vlan;
-            let vlan_label = if vlan { "ON" } else { "OFF" };
+            let vlan_label = if vlan { t("ON") } else { t("OFF") };
             if theme::toggle(ui, &mut vlan, vlan_label) {
                 sys.bmc.lan.vlan = vlan;
             }
         });
         if sys.bmc.lan.vlan {
-            theme::field(ui, "VLAN ID", &mut sys.bmc.lan.vlan_id, 120.0);
+            theme::field(ui, t("VLAN ID"), &mut sys.bmc.lan.vlan_id, 120.0);
         }
         ui.horizontal(|ui| {
-            theme::form_label(ui, "LAN Interface");
-            ui.radio_value(&mut sys.bmc.lan.iface, 0, "Dedicated");
-            ui.radio_value(&mut sys.bmc.lan.iface, 1, "Share");
-            ui.radio_value(&mut sys.bmc.lan.iface, 2, "Failover");
+            theme::form_label(ui, t("LAN Interface"));
+            ui.radio_value(&mut sys.bmc.lan.iface, 0, t("Dedicated"));
+            ui.radio_value(&mut sys.bmc.lan.iface, 1, t("Share"));
+            ui.radio_value(&mut sys.bmc.lan.iface, 2, t("Failover"));
         });
-        theme::read_only(ui, "RMCP Port", &sys.bmc.lan.rmcp_port, 120.0);
-        theme::read_only(ui, "Active Interface", &sys.bmc.lan.active_iface, 200.0);
-        theme::read_only(ui, "Link", &sys.bmc.lan.link, 200.0);
+        theme::read_only(ui, t("RMCP Port"), &sys.bmc.lan.rmcp_port, 120.0);
+        theme::read_only(ui, t("Active Interface"), &sys.bmc.lan.active_iface, 200.0);
+        theme::read_only(ui, t("Link"), &sys.bmc.lan.link, 200.0);
     });
     ui.add_space(6.0);
 }
 
 fn snmp_tab(ui: &mut egui::Ui, sys: &mut System) {
     theme::section(ui, "SNMP", |ui| {
-        theme::field(ui, "Community", &mut sys.bmc.lan.snmp_community, 180.0);
+        theme::field(ui, t("Community"), &mut sys.bmc.lan.snmp_community, 180.0);
         ui.add_space(10.0);
         ui.horizontal(|ui| {
-            theme::form_label(ui, "SNMP Trap Receivers");
+            theme::form_label(ui, t("SNMP Trap Receivers"));
             egui::Grid::new("traps")
                 .striped(true)
                 .num_columns(2)
                 .spacing([16.0, 2.0])
                 .show(ui, |ui| {
-                    ui.label(RichText::new("IP Address").size(11.5).strong());
-                    ui.label(RichText::new("MAC Address").size(11.5).strong());
+                    ui.label(RichText::new(t("IP Address")).size(11.5).strong());
+                    ui.label(RichText::new(t("MAC Address")).size(11.5).strong());
                     ui.end_row();
                     for t in sys.bmc.lan.traps.iter_mut() {
                         ui.add(
@@ -195,9 +196,9 @@ fn snmp_tab(ui: &mut egui::Ui, sys: &mut System) {
         });
         ui.add_space(6.0);
         ui.label(
-            RichText::new(
+            RichText::new(t(
                 "To remove a receiver set both IP and MAC to 0.0.0.0 and 00:00:00:00:00:00, then Save.",
-            )
+            ))
             .color(DIM())
             .size(11.0),
         );
@@ -207,23 +208,23 @@ fn snmp_tab(ui: &mut egui::Ui, sys: &mut System) {
 fn rakp_tab(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     theme::section(ui, "SMC RAKP", |ui| {
         let mut rakp = sys.bmc.lan.rakp;
-        let rakp_label = if rakp { "Enabled" } else { "Disabled" };
+        let rakp_label = if rakp { t("Enabled") } else { t("Disabled") };
         ui.horizontal(|ui| {
             if theme::toggle(ui, &mut rakp, rakp_label) {
                 sys.bmc.lan.rakp = rakp;
                 sess.status = if rakp {
-                    "SMC RAKP enabled. The session will be terminated.".into()
+                    t("SMC RAKP enabled. The session will be terminated.").into()
                 } else {
-                    "SMC RAKP disabled. The session will be terminated.".into()
+                    t("SMC RAKP disabled. The session will be terminated.").into()
                 };
             }
         });
         ui.add_space(8.0);
         ui.label(
-            RichText::new(
+            RichText::new(t(
                 "SMC RAKP (RMCP+ Authenticated Key-Exchange Protocol) should be enabled in the viewer \
                  only if the BMC has already enabled SMC RAKP, otherwise the connection will fail.",
-            )
+            ))
             .color(DIM())
             .size(11.5),
         );
@@ -234,21 +235,21 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     load_live(sys, sess, if sess.users_tab == 0 { "users" } else { "fru" }, false);
     let live = is_live(sys, sess);
     ui.horizontal(|ui| {
-        if ui.button("Refresh").clicked() {
+        if ui.button(t("Refresh")).clicked() {
             if live {
                 load_live(sys, sess, if sess.users_tab == 0 { "users" } else { "fru" }, true);
             } else {
-                sess.status = "Reading FRU data done".into();
+                sess.status = t("Reading FRU data done").into();
             }
         }
-        if ui.button("Save").clicked() {
+        if ui.button(t("Save")).clicked() {
             sess.status = if live {
-                "Changes to users are written to the board as you make them".into()
+                t("Changes to users are written to the board as you make them").into()
             } else {
-                "Save configuration successfully".into()
+                t("Save configuration successfully").into()
             };
         }
-        if sess.users_tab == 0 && ui.button("Add User").clicked() {
+        if sess.users_tab == 0 && ui.button(t("Add User")).clicked() {
             sess.new_user_open = true;
             sess.new_user_name.clear();
             sess.new_user_password.clear();
@@ -259,11 +260,11 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             egui::ComboBox::from_id_salt("userstab")
                 .width(110.0)
-                .selected_text(if sess.users_tab == 0 { "Users" } else { "FRU" })
+                .selected_text(if sess.users_tab == 0 { t("Users") } else { t("FRU") })
                 .show_ui(ui, |ui| {
                     crate::theme::menu_style(ui);
-                    ui.selectable_value(&mut sess.users_tab, 0, "Users");
-                    ui.selectable_value(&mut sess.users_tab, 1, "FRU");
+                    ui.selectable_value(&mut sess.users_tab, 0, t("Users"));
+                    ui.selectable_value(&mut sess.users_tab, 1, t("FRU"));
                 });
         });
     });
@@ -274,7 +275,7 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     }
     ui.horizontal(|ui| {
         let arrow = if sess.users_advanced { "-" } else { "+" };
-        if theme::ghost_button(ui, RichText::new(format!("{}   Advanced Settings", arrow)).size(12.5)).clicked()
+        if theme::ghost_button(ui, RichText::new(format!("{}   {}", arrow, t("Advanced Settings"))).size(12.5)).clicked()
         {
             sess.users_advanced = !sess.users_advanced;
         }
@@ -286,19 +287,19 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             .inner_margin(egui::Margin::same(10.0_f32))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Failed login attempt lockout threshold").color(DIM()));
+                    ui.label(RichText::new(t("Failed login attempt lockout threshold")).color(DIM()));
                     ui.add(egui::TextEdit::singleline(&mut sess.lockout_threshold).desired_width(50.0));
-                    ui.label(RichText::new("attempts").color(DIM()));
+                    ui.label(RichText::new(t("attempts")).color(DIM()));
                 });
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Failed login counter reset").color(DIM()));
+                    ui.label(RichText::new(t("Failed login counter reset")).color(DIM()));
                     ui.add(egui::TextEdit::singleline(&mut sess.lockout_reset).desired_width(50.0));
-                    ui.label(RichText::new("minutes").color(DIM()));
+                    ui.label(RichText::new(t("minutes")).color(DIM()));
                 });
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Account lockout duration").color(DIM()));
+                    ui.label(RichText::new(t("Account lockout duration")).color(DIM()));
                     ui.add(egui::TextEdit::singleline(&mut sess.lockout_duration).desired_width(50.0));
-                    ui.label(RichText::new("minutes").color(DIM()));
+                    ui.label(RichText::new(t("minutes")).color(DIM()));
                 });
             });
     }
@@ -314,10 +315,10 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 .show(ui, |ui| {
                     for h in [
                         "",
-                        "User ID",
-                        "User Name",
-                        "Network Privileges",
-                        "SOL Privileges",
+                        t("User ID"),
+                        t("User Name"),
+                        t("Network Privileges"),
+                        t("SOL Privileges"),
                         "",
                         "",
                     ] {
@@ -328,19 +329,19 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     // Deleting an account cannot be undone: ask first.
                     if let Some((id, name)) = sess.delete_user_ask.clone() {
                         let mut answer = None;
-                        egui::Window::new("Request Confirmation")
+                        egui::Window::new(t("Request Confirmation"))
                             .collapsible(false)
                             .resizable(false)
                             .pivot(egui::Align2::CENTER_CENTER)
                             .default_pos(ui.ctx().screen_rect().center())
                             .show(ui.ctx(), |ui| {
-                                ui.label(format!("Are you sure you want to delete user {name} (ID {id})?"));
+                                ui.label(crate::tr!("Are you sure you want to delete user {name} (ID {id})?", name = name, id = id));
                                 ui.add_space(8.0);
                                 ui.horizontal(|ui| {
-                                    if ui.button("OK").clicked() {
+                                    if ui.button(t("OK")).clicked() {
                                         answer = Some(true);
                                     }
-                                    if ui.button("Cancel").clicked() {
+                                    if ui.button(t("Cancel")).clicked() {
                                         answer = Some(false);
                                     }
                                 });
@@ -373,14 +374,14 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         }
                         ui.label(u.id.to_string());
                         ui.label(&u.name);
-                        ui.label(&u.privilege);
+                        ui.label(crate::i18n::t_owned(&u.privilege));
                         let net = if u.net {
                             crate::model::Status::Ok
                         } else {
                             crate::model::Status::Critical
                         };
                         if theme::mark(ui, net)
-                            .on_hover_text("Network privileges")
+                            .on_hover_text(t("Network privileges"))
                             .clicked()
                         {
                             u.net = !u.net;
@@ -391,7 +392,7 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                             crate::model::Status::Critical
                         };
                         if theme::mark(ui, sol)
-                            .on_hover_text("SOL privileges")
+                            .on_hover_text(t("SOL privileges"))
                             .clicked()
                         {
                             if live {
@@ -400,7 +401,7 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                                 u.sol = !u.sol;
                             }
                         }
-                        if theme::ghost_button(ui, RichText::new("Edit").size(12.5).color(LINK())).clicked()
+                        if theme::ghost_button(ui, RichText::new(t("Edit")).size(12.5).color(LINK())).clicked()
                         {
                             sess.new_user_open = true;
                             sess.new_user_name = u.name.clone();
@@ -412,7 +413,7 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                                 .position(|p| *p == u.privilege)
                                 .unwrap_or(0);
                         }
-                        if theme::ghost_button(ui, RichText::new("Delete").size(12.5).color(RED())).clicked()
+                        if theme::ghost_button(ui, RichText::new(t("Delete")).size(12.5).color(RED())).clicked()
                         {
                             sess.delete_user_ask = Some((u.id, u.name.clone()));
                         }
@@ -427,22 +428,22 @@ pub fn users(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                             Some(
                                 sess.client
                                     .as_mut()
-                                    .ok_or_else(|| "not connected".to_string())
+                                    .ok_or_else(|| t("not connected").to_string())
                                     .and_then(|c| {
                                         crate::ipmi_cmds::set_user_sol(c, crate::live::LAN_CHANNEL, id, on)
                                     })
                                     .and_then(|_| crate::live::load_users(sys, sess, crate::live::LAN_CHANNEL))
-                                    .map(|_| format!("SOL {} for user {id}", if on { "enabled" } else { "disabled" })),
+                                    .map(|_| if on { crate::tr!("SOL enabled for user {id}", id = id) } else { crate::tr!("SOL disabled for user {id}", id = id) }),
                             )
                         } else {
                             None
                         };
                         if let Some(r) = result {
-                            sess.status = r.unwrap_or_else(|e| format!("The board refused: {e}"));
+                            sess.status = r.unwrap_or_else(|e| crate::tr!("The board refused: {error}", error = e));
                         }
                     } else if let Some(id) = remove {
                         sys.bmc.users.retain(|u| u.id != id);
-                        sess.status = "User deleted".into();
+                        sess.status = t("User deleted").into();
                     }
                 });
         });
@@ -468,10 +469,10 @@ fn fru_page(ui: &mut egui::Ui, sys: &mut System) {
                 ui.add_space(4.0);
             }
             ui.label(
-                RichText::new(
+                RichText::new(t(
                     "Update FRU writes the board and product information back to the BMC. \
                      On systems that keep FRU data in flash this can take a while.",
-                )
+                ))
                 .color(DIM())
                 .size(11.5),
             );
@@ -500,18 +501,18 @@ const SOL_LINES: [&str; 17] = [
 
 pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Power Status: ").color(DIM()));
+        ui.label(RichText::new(t("Power Status: ")).color(DIM()));
         let (rect, _) = ui.allocate_exact_size(Vec2::splat(12.0), egui::Sense::hover());
         ui.painter().circle_filled(
             rect.center(),
             5.0,
             if sys.bmc.powered { GREEN() } else { DIM() },
         );
-        ui.label(if sys.bmc.powered { "On" } else { "Off" });
+        ui.label(if sys.bmc.powered { t("On") } else { t("Off") });
         ui.add_space(10.0);
-        if theme::ghost_button(ui, RichText::new("Refresh").size(12.5).color(LINK())).clicked()
+        if theme::ghost_button(ui, RichText::new(t("Refresh")).size(12.5).color(LINK())).clicked()
         {
-            sess.status = "Get Chassis Power state succeeded".into();
+            sess.status = t("Get Chassis Power state succeeded").into();
         }
     });
     ui.add_space(4.0);
@@ -561,7 +562,7 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         if ended.is_some() {
             sess.sol_conn = None;
             sess.sol_running = false;
-            sess.break_icon = sess.status.contains("lost") || sess.status.contains("failed");
+            sess.break_icon = ["lost", "failed", "切断", "失敗", "断开", "失败", "χάθηκε", "απέτυχε"].iter().any(|w| sess.status.contains(w));
         }
         if sess.sol_conn.is_some() {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(40));
@@ -596,7 +597,7 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 .show(ui, |ui| {
                     if sess.sol_log.is_empty() {
                         ui.label(
-                            RichText::new("Console redirection is stopped. Press Start to open the text console.")
+                            RichText::new(t("Console redirection is stopped. Press Start to open the text console."))
                                 .color(DIM())
                                 .size(12.0),
                         );
@@ -611,9 +612,9 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let can_start = !sess.sol_running && (!live || sess.logged_in);
             let start = ui
-                .add_enabled(can_start, egui::Button::new("Start").min_size(Vec2::new(64.0, 22.0)));
+                .add_enabled(can_start, egui::Button::new(t("Start")).min_size(Vec2::new(64.0, 22.0)));
             let start = if live && !sess.logged_in {
-                start.on_disabled_hover_text("Log in on the Login page first.")
+                start.on_disabled_hover_text(t("Log in on the Login page first."))
             } else {
                 start
             };
@@ -628,16 +629,16 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         &sess.password,
                         sess.sol_encrypt,
                     ));
-                    sess.status = format!("Opening the text console on {}…", sys.ip);
+                    sess.status = crate::tr!("Opening the text console on {host}…", host = sys.ip);
                 } else {
                     sess.sol_log.clear();
                     sess.sol_lines = 0;
                     sess.sol_next = std::time::Instant::now();
-                    sess.status = "SOL Successful".into();
+                    sess.status = t("SOL Successful").into();
                 }
             }
             if ui
-                .add_enabled(sess.sol_running, egui::Button::new("Stop").min_size(Vec2::new(64.0, 22.0)))
+                .add_enabled(sess.sol_running, egui::Button::new(t("Stop")).min_size(Vec2::new(64.0, 22.0)))
                 .clicked()
             {
                 sess.sol_running = false;
@@ -646,18 +647,18 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 if let Some(conn) = sess.sol_conn.take() {
                     conn.close();
                 }
-                sess.status = "stop console redirection succeeded".into();
+                sess.status = t("stop console redirection succeeded").into();
             }
             ui.add_enabled(
                 !sess.sol_running,
-                egui::Checkbox::new(&mut sess.sol_encrypt, "RMCP+ Encryption"),
+                egui::Checkbox::new(&mut sess.sol_encrypt, t("RMCP+ Encryption")),
             );
             if live {
-                ui.checkbox(&mut sess.sol_linux_keys, "Linux function keys")
-                    .on_hover_text(
+                ui.checkbox(&mut sess.sol_linux_keys, t("Linux function keys"))
+                    .on_hover_text(t(
                         "Off: F1-F12, Home, End, Insert, Delete and the page keys send the \
                          VT100+ codes a BIOS expects. On: the Linux console's ESC [ n ~ codes.",
-                    );
+                    ));
             }
             egui::ComboBox::from_id_salt("utf8")
                 .width(90.0)
@@ -677,7 +678,7 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         ui.selectable_value(&mut sess.sol_baud, b.to_string(), b);
                     }
                 });
-            ui.label(RichText::new("Baud Rate (bps)").color(DIM()));
+            ui.label(RichText::new(t("Baud Rate (bps)")).color(DIM()));
         });
     });
     if live {
@@ -694,7 +695,7 @@ pub fn text_console(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     if sess.sol_running {
         ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
         ui.label(
-            RichText::new("Console output above is sample text from the demo BMC data.")
+            RichText::new(t("Console output above is sample text from the demo BMC data."))
                 .color(DIM())
                 .size(11.0),
         );
@@ -898,7 +899,7 @@ fn web_login_page(host: &str, user: &str, password: &str) -> String {
 /// disk.
 fn open_web_signed_in(host: &str, user: &str, password: &str) -> Result<String, String> {
     if host.is_empty() {
-        return Err("no board address".into());
+        return Err(t("no board address").into());
     }
     let plain = {
         let (h, port) = crate::ipmi::web_endpoint(host);
@@ -907,7 +908,7 @@ fn open_web_signed_in(host: &str, user: &str, password: &str) -> Result<String, 
     };
     if user.is_empty() || password.is_empty() {
         open_url(&plain)?;
-        return Ok(format!("Opened {plain} in the browser (no saved password, so sign in there)"));
+        return Ok(crate::tr!("Opened {url} in the browser (no saved password, so sign in there)", url = plain));
     }
     let nonce = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -937,7 +938,7 @@ fn open_web_signed_in(host: &str, user: &str, password: &str) -> Result<String, 
         let _ = std::fs::remove_dir(&cleanup.1);
     });
     opened?;
-    Ok(format!("Opened the web interface of {host}, signing in as {user}"))
+    Ok(crate::tr!("Opened the web interface of {host}, signing in as {user}", host = host, user = user))
 }
 
 fn open_url(url: &str) -> Result<(), String> {
@@ -965,7 +966,7 @@ fn open_url(url: &str) -> Result<(), String> {
 
 pub(crate) fn save_console_png(host: &str, s: &crate::vnc::Screen) -> Result<String, String> {
     if s.width == 0 || s.height == 0 {
-        return Err("no console picture yet".into());
+        return Err(t("no console picture yet").into());
     }
     let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S");
     // Into the Pictures folder (the working folder of an app started from
@@ -1014,9 +1015,9 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     let running = sess.kvm_conn.is_some() || sess.kvm_pending.is_some();
     ui.horizontal(|ui| {
         let (label, fill, text_col) = if running {
-            ("Disconnect", WHITE(), TEXT())
+            (t("Disconnect"), WHITE(), TEXT())
         } else {
-            ("Launch KVM Console", SELECT(), Color32::WHITE)
+            (t("Launch KVM Console"), SELECT(), Color32::WHITE)
         };
         let b = egui::Button::new(RichText::new(label).color(text_col).strong())
             .fill(fill)
@@ -1028,13 +1029,13 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 connect = true;
             }
         }
-        ui.checkbox(&mut sess.kvm_window, "Open in its own window").on_hover_text(
+        ui.checkbox(&mut sess.kvm_window, t("Open in its own window")).on_hover_text(t(
             "Show the server's screen in a separate window that you can move, resize \
              or make full screen; the picture always fills it.",
-        );
+        ));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if crate::icons::label_button(ui, crate::icons::Icon::Monitor, "Open web interface")
-                .on_hover_text("Open the board's own web page in the browser, already signed in")
+            if crate::icons::label_button(ui, crate::icons::Icon::Monitor, t("Open web interface"))
+                .on_hover_text(t("Open the board's own web page in the browser, already signed in"))
                 .clicked()
             {
                 // Signed in with the console's user, or the session's.
@@ -1045,7 +1046,7 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 };
                 sess.status = match open_web_signed_in(sess.kvm_host.trim(), &user, &password) {
                     Ok(m) => m,
-                    Err(e) => format!("Could not open a browser: {e}"),
+                    Err(e) => crate::tr!("Could not open a browser: {error}", error = e),
                 };
             }
         });
@@ -1066,15 +1067,18 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     };
     ui.add_space(2.0);
     ui.label(
-        RichText::new(format!(
-            "{kind} at {shown_host}:{shown_port}  ·  signs in as {}",
-            if sess.kvm_user.trim().is_empty() { "—" } else { sess.kvm_user.trim() }
+        RichText::new(crate::tr!(
+            "{kind} at {host}:{port}  ·  signs in as {user}",
+            kind = kind,
+            host = shown_host,
+            port = shown_port,
+            user = if sess.kvm_user.trim().is_empty() { "—" } else { sess.kvm_user.trim() }
         ))
         .color(DIM())
         .size(12.0),
     );
     ui.add_space(4.0);
-    egui::CollapsingHeader::new(RichText::new("Connection settings").size(13.0))
+    egui::CollapsingHeader::new(RichText::new(t("Connection settings")).size(13.0))
         .id_salt("kvm-settings")
         .default_open(false)
         .show(ui, |ui| {
@@ -1082,69 +1086,69 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 .num_columns(2)
                 .spacing([12.0, 8.0])
                 .show(ui, |ui| {
-                    ui.label(RichText::new("Console type").color(DIM()));
+                    ui.label(RichText::new(t("Console type")).color(DIM()));
                     ui.horizontal(|ui| {
-                        if ui.radio_value(&mut sess.kvm_iface, 0, "Supermicro iKVM").clicked() {
+                        if ui.radio_value(&mut sess.kvm_iface, 0, t("Supermicro iKVM")).clicked() {
                             sess.kvm_port = crate::vnc::DEFAULT_PORT.to_string();
                         }
-                        if ui.radio_value(&mut sess.kvm_iface, 3, "Supermicro iKVM (IVTP)").clicked() {
+                        if ui.radio_value(&mut sess.kvm_iface, 3, t("Supermicro iKVM (IVTP)")).clicked() {
                             // The board's own console lives on 7578; the RFB consoles use 5900.
                             sess.kvm_port = crate::ivtp::IVTP_PORT.to_string();
                         }
-                        if ui.radio_value(&mut sess.kvm_iface, 2, "Standard VNC").clicked() {
+                        if ui.radio_value(&mut sess.kvm_iface, 2, t("Standard VNC")).clicked() {
                             sess.kvm_port = crate::vnc::DEFAULT_PORT.to_string();
                         }
                     });
                     ui.end_row();
-                    ui.label(RichText::new("Address").color(DIM()));
+                    ui.label(RichText::new(t("Address")).color(DIM()));
                     ui.horizontal(|ui| {
                         ui.add(egui::TextEdit::singleline(&mut sess.kvm_host).desired_width(160.0));
-                        ui.label(RichText::new("port").color(DIM()));
+                        ui.label(RichText::new(t("port")).color(DIM()));
                         ui.add(egui::TextEdit::singleline(&mut sess.kvm_port).desired_width(56.0));
                     });
                     ui.end_row();
                     if sess.kvm_iface != 2 {
-                        ui.label(RichText::new("User").color(DIM()));
+                        ui.label(RichText::new(t("User")).color(DIM()));
                         ui.add(egui::TextEdit::singleline(&mut sess.kvm_user).desired_width(160.0));
                         ui.end_row();
                     }
-                    ui.label(RichText::new("Password").color(DIM()));
+                    ui.label(RichText::new(t("Password")).color(DIM()));
                     ui.add(egui::TextEdit::singleline(&mut sess.kvm_password).password(true).desired_width(160.0));
                     ui.end_row();
                     if sess.kvm_iface == 3 {
                         // The IVTP console will not open without a token. The board hands one
                         // out over IPMI, so an empty box means "ask it with the login above".
-                        ui.label(RichText::new("Session token").color(DIM())).on_hover_text(
+                        ui.label(RichText::new(t("Session token")).color(DIM())).on_hover_text(t(
                             "16 characters from the board (IPMI netfn 0xC0, command 0x70, byte 0x48). \
                              Leave empty to fetch it with the login and password above.",
-                        );
+                        ));
                         ui.add(
                             egui::TextEdit::singleline(&mut sess.kvm_token)
-                                .hint_text("ask the board")
+                                .hint_text(t("ask the board"))
                                 .desired_width(240.0),
                         );
                         ui.end_row();
                     }
                     if sess.kvm_iface == 0 {
-                        ui.label(RichText::new("Encryption").color(DIM()));
+                        ui.label(RichText::new(t("Encryption")).color(DIM()));
                         ui.horizontal(|ui| {
-                            ui.radio_value(&mut sess.kvm_tls, 0, "Automatic");
-                            ui.radio_value(&mut sess.kvm_tls, 1, "Off");
-                            ui.radio_value(&mut sess.kvm_tls, 2, "On");
+                            ui.radio_value(&mut sess.kvm_tls, 0, t("Automatic"));
+                            ui.radio_value(&mut sess.kvm_tls, 1, t("Off"));
+                            ui.radio_value(&mut sess.kvm_tls, 2, t("On"));
                         });
                         ui.end_row();
-                        ui.label(RichText::new("IPMIView folder").color(DIM())).on_hover_text(
+                        ui.label(RichText::new(t("IPMIView folder")).color(DIM())).on_hover_text(t(
                             "The encrypted console of some older Supermicro boards accepts only the client \
                              certificate that comes with Supermicro's IPMIView. Newer firmware and every other \
                              page work without it. Leave empty to look in the usual places.",
-                        );
+                        ));
                         ui.horizontal(|ui| {
                             ui.add(
                                 egui::TextEdit::singleline(&mut sess.kvm_cert_dir)
-                                    .hint_text("only some older boards need it")
+                                    .hint_text(t("only some older boards need it"))
                                     .desired_width(240.0),
                             );
-                            if ui.button("Choose…").clicked() {
+                            if ui.button(t("Choose…")).clicked() {
                                 crate::kvm_extras::choose_ipmiview(sess);
                             }
                         });
@@ -1170,7 +1174,7 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 password,
                 sess.kvm_token.clone(),
             ));
-            sess.status = format!("Asking {host} for a console token…");
+            sess.status = crate::tr!("Asking {host} for a console token…", host = host);
         } else {
             let port = sess
                 .kvm_port
@@ -1206,7 +1210,7 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             } else {
                 (host.clone(), port)
             };
-            sess.status = format!("Opening the console on {h}:{p}…");
+            sess.status = crate::tr!("Opening the console on {host}:{port}…", host = h, port = p);
         }
     }
 
@@ -1220,7 +1224,7 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 sess.kvm_tex_gen = 0;
                 sess.kvm_tex_size = (0, 0);
                 sess.kvm_last_pointer = None;
-                sess.status = "Console open".into();
+                sess.status = t("Console open").into();
             }
             Ok(Err(e)) if e.starts_with(crate::console::NO_IVTP) || e.contains("(completion code c1h)") => {
                 // The board's console is the RFB/ATEN one: switch to it.
@@ -1242,12 +1246,13 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 sess.kvm_tex_gen = 0;
                 sess.kvm_tex_size = (0, 0);
                 sess.kvm_last_pointer = None;
-                sess.status = format!(
-                    "{host} has no IVTP console; opening its Supermicro iKVM console on port 5900…"
+                sess.status = crate::tr!(
+                    "{host} has no IVTP console; opening its Supermicro iKVM console on port 5900…",
+                    host = host
                 );
             }
             Ok(Err(e)) => {
-                sess.status = format!("Could not open the console: {e}");
+                sess.status = crate::tr!("Could not open the console: {error}", error = e);
             }
             Err(std::sync::mpsc::TryRecvError::Empty) => {
                 sess.kvm_pending = Some(rx);
@@ -1262,7 +1267,7 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         sess.kvm_launched = false;
         sess.kvm_tex = None;
         sess.kvm_tex_size = (0, 0);
-        sess.status = "KVM console closed".into();
+        sess.status = t("KVM console closed").into();
     }
 
     if sess.kvm_window && sess.kvm_conn.is_some() {
@@ -1275,17 +1280,17 @@ pub fn kvm(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
 /// Shown on the KVM page while the console lives in its own window.
 fn window_placeholder(ui: &mut egui::Ui, sess: &mut Session) {
     ui.add_space(10.0);
-    theme::section(ui, "Console window", |ui| {
-        ui.label(
+    theme::section(ui, t("Console window"), |ui| {
+        ui.label(t(
             "The server's screen is open in its own window. Resize it or make it full screen; \
              the picture always fills the window.",
-        );
+        ));
         ui.add_space(6.0);
         ui.horizontal(|ui| {
-            if ui.button("Bring the console window to the front").clicked() {
+            if ui.button(t("Bring the console window to the front")).clicked() {
                 sess.kvm_focus_window = true;
             }
-            if ui.button("Show it in this tab instead").clicked() {
+            if ui.button(t("Show it in this tab instead")).clicked() {
                 sess.kvm_window = false;
             }
         });
@@ -1303,7 +1308,7 @@ pub fn close_console(sess: &mut Session) {
     sess.kvm_tex = None;
     sess.kvm_tex_size = (0, 0);
     sess.kvm_window_fit_for = (0, 0);
-    sess.status = "KVM console closed".into();
+    sess.status = t("KVM console closed").into();
 }
 
 /// The window size that shows a `w`×`h` server screen at 100 % plus the
@@ -1338,24 +1343,24 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         job = Some(Job::Refresh);
     }
     ui.horizontal(|ui| {
-        if ui.add_enabled(!busy, egui::Button::new("Refresh")).clicked() {
+        if ui.add_enabled(!busy, egui::Button::new(t("Refresh"))).clicked() {
             if live {
                 job = Some(Job::Refresh);
             } else {
-                sess.status = "Refresh virtual media status".into();
+                sess.status = t("Refresh virtual media status").into();
             }
         }
         if busy {
             ui.spinner();
         }
         ui.label(
-            RichText::new("Requires SFT-OOB-LIC or SFT-DCMS-Single on the target device")
+            RichText::new(t("Requires SFT-OOB-LIC or SFT-DCMS-Single on the target device"))
                 .color(DIM())
                 .size(11.0),
         );
     });
     ui.add_space(4.0);
-    theme::section(ui, "Virtual Media Status", |ui| {
+    theme::section(ui, t("Virtual Media Status"), |ui| {
         egui::Grid::new("vmstatus").striped(false)
             .num_columns(2)
             .spacing([8.0, 4.0])
@@ -1365,54 +1370,54 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     match &sess.vm_devices {
                         Some(devs) if !devs.is_empty() => {
                             for (i, b) in devs.iter().take(3).enumerate() {
-                                theme::form_label(ui, &format!("Device {}", i + 1));
+                                theme::form_label(ui, &crate::tr!("Device {number}", number = i + 1));
                                 ui.label(crate::vmedia::device_text(*b));
                                 ui.end_row();
                             }
                         }
                         _ => {
-                            theme::form_label(ui, "Devices");
-                            ui.label(if busy { "Reading…" } else { "Not read yet (press Refresh)" });
+                            theme::form_label(ui, t("Devices"));
+                            ui.label(if busy { t("Reading…") } else { t("Not read yet (press Refresh)") });
                             ui.end_row();
                         }
                     }
                     return;
                 }
-                theme::form_label(ui, "Device 1");
+                theme::form_label(ui, t("Device 1"));
                 ui.label(if sys.bmc.vm_mounted {
-                    "Virtual CD-ROM mounted"
+                    t("Virtual CD-ROM mounted")
                 } else {
-                    "No media"
+                    t("No media")
                 });
                 ui.end_row();
-                theme::form_label(ui, "Device 2");
-                ui.label("No media");
+                theme::form_label(ui, t("Device 2"));
+                ui.label(t("No media"));
                 ui.end_row();
-                theme::form_label(ui, "Interface");
-                ui.label("SIM (WA) module");
+                theme::form_label(ui, t("Interface"));
+                ui.label(t("SIM (WA) module"));
                 ui.end_row();
             });
     });
     ui.add_space(6.0);
-    theme::section(ui, "Virtual CD-ROM", |ui| {
+    theme::section(ui, t("Virtual CD-ROM"), |ui| {
         ui.horizontal(|ui| {
-            theme::field(ui, "Share Host", &mut sys.bmc.vm_share, 200.0);
+            theme::field(ui, t("Share Host"), &mut sys.bmc.vm_share, 200.0);
         });
         ui.horizontal(|ui| {
-            theme::field(ui, "Path to Image", &mut sys.bmc.vm_path, 200.0);
+            theme::field(ui, t("Path to Image"), &mut sys.bmc.vm_path, 200.0);
         });
         ui.horizontal(|ui| {
-            theme::form_label(ui, "User / Password");
+            theme::form_label(ui, t("User / Password"));
             ui.add(
                 egui::TextEdit::singleline(&mut sess.vm_user)
                     .desired_width(95.0)
-                    .hint_text("user"),
+                    .hint_text(t("user")),
             );
             ui.add(
                 egui::TextEdit::singleline(&mut sess.vm_password)
                     .password(true)
                     .desired_width(95.0)
-                    .hint_text("password"),
+                    .hint_text(t("password")),
             );
         });
         ui.add_space(6.0);
@@ -1427,20 +1432,20 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     )
                 };
                 let mut chosen: Option<Job> = None;
-                if ui.add_enabled(!busy, egui::Button::new("Mount")).clicked() {
+                if ui.add_enabled(!busy, egui::Button::new(t("Mount"))).clicked() {
                     chosen = Some(Job::Mount(share()));
                 }
-                if ui.add_enabled(!busy, egui::Button::new("Unmount")).clicked() {
+                if ui.add_enabled(!busy, egui::Button::new(t("Unmount"))).clicked() {
                     chosen = Some(Job::Unmount);
                 }
                 if ui
-                    .add_enabled(!busy, egui::Button::new("Save"))
-                    .on_hover_text("Store share host, path, user and password on the board without mounting")
+                    .add_enabled(!busy, egui::Button::new(t("Save")))
+                    .on_hover_text(t("Store share host, path, user and password on the board without mounting"))
                     .clicked()
                 {
                     chosen = Some(Job::Save(share()));
                 }
-                if ui.add_enabled(!busy, egui::Button::new("Refresh")).clicked() {
+                if ui.add_enabled(!busy, egui::Button::new(t("Refresh"))).clicked() {
                     chosen = Some(Job::Refresh);
                 }
                 // Same field checks the original makes before it talks to the board.
@@ -1453,7 +1458,7 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 }
                 return;
             }
-            if ui.button("Mount").clicked() {
+            if ui.button(t("Mount")).clicked() {
                 sys.bmc.vm_mounted = true;
                 // The original's URL tag: 12 characters, the first one the
                 // device index + 1 (_MtMethod_UploadIMA).
@@ -1465,23 +1470,23 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
                     (seed >> 16) as u8
                 });
-                sess.status = format!("Virtual media mounted: POST {}", tag);
+                sess.status = crate::tr!("Virtual media mounted: POST {tag}", tag = tag);
             }
-            if ui.button("Unmount").clicked() {
+            if ui.button(t("Unmount")).clicked() {
                 sys.bmc.vm_mounted = false;
-                sess.status = "Virtual media unmounted".into();
+                sess.status = t("Virtual media unmounted").into();
             }
-            if ui.button("Refresh").clicked() {
-                sess.status = "Refresh virtual media status".into();
+            if ui.button(t("Refresh")).clicked() {
+                sess.status = t("Refresh virtual media status").into();
             }
         });
     });
     if let (Some(job), true) = (job, live) {
         sess.status = match &job {
-            Job::Refresh => "Reading virtual media status…".to_string(),
-            Job::Save(_) => "Storing the share settings on the board…".to_string(),
-            Job::Mount(s) => format!("Mounting \\\\{}{} (up to {} s)…", s.host, s.path, crate::vmedia::MOUNT_POLLS),
-            Job::Unmount => "Unmounting the ISO image…".to_string(),
+            Job::Refresh => t("Reading virtual media status…").to_string(),
+            Job::Save(_) => t("Storing the share settings on the board…").to_string(),
+            Job::Mount(s) => crate::tr!("Mounting {share} (up to {secs} s)…", share = format!("\\\\{}{}", s.host, s.path), secs = crate::vmedia::MOUNT_POLLS),
+            Job::Unmount => t("Unmounting the ISO image…").to_string(),
         };
         sess.vm_pending = Some(crate::vmedia::run_in_background(
             sys.ip.clone(),
@@ -1492,67 +1497,67 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         ui.ctx().request_repaint_after(std::time::Duration::from_millis(150));
     }
     ui.add_space(6.0);
-    theme::section(ui, "Floppy Image Upload / Drive Redirection", |ui| {
-        theme::field(ui, "Floppy image", &mut sess.vm_floppy, 260.0);
+    theme::section(ui, t("Floppy Image Upload / Drive Redirection"), |ui| {
+        theme::field(ui, t("Floppy image"), &mut sess.vm_floppy, 260.0);
         ui.horizontal(|ui| {
             theme::form_indent(ui);
-            if ui.button("Open File").clicked() {
-                sess.status = "Select a floppy image (max 1.44MB)".into();
+            if ui.button(t("Open File")).clicked() {
+                sess.status = t("Select a floppy image (max 1.44MB)").into();
             }
-            if ui.button("Upload").clicked() {
+            if ui.button(t("Upload")).clicked() {
                 sess.status = inspect_image(&sess.vm_floppy);
             }
         });
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            theme::form_label(ui, "Drive redirection");
-            if ui.button("Connect Drive").clicked() {
-                sess.status = "Local drive connected for redirection".into();
+            theme::form_label(ui, t("Drive redirection"));
+            if ui.button(t("Connect Drive")).clicked() {
+                sess.status = t("Local drive connected for redirection").into();
             }
-            if ui.button("Connect ISO").clicked() {
+            if ui.button(t("Connect ISO")).clicked() {
                 sess.status = inspect_iso(&sys.bmc.vm_path).unwrap_or_else(|e| e);
             }
-            if ui.button("Stop Drive 1").clicked() {
+            if ui.button(t("Stop Drive 1")).clicked() {
                 sys.bmc.vm_mounted = false;
-                sess.status = "Drive 1 stopped".into();
+                sess.status = t("Drive 1 stopped").into();
             }
         });
     });
     ui.add_space(6.0);
     // What the shipped native library does with the image, from
     // libSharedLibrary64.jnilib.
-    theme::section(ui, "Media Limits (from the original)", |ui| {
+    theme::section(ui, t("Media Limits (from the original)"), |ui| {
         egui::Grid::new("vmlimits").striped(false)
             .num_columns(2)
             .spacing([8.0, 4.0])
             .show(ui, |ui| {
                 let rows = [
                     (
-                        "ISO 9660 block",
-                        format!(
-                            "{} bytes; the size comes from byte 80 of sector 16 (file offset 0x{:X})",
-                            crate::mechanics::ISO_BLOCK_SIZE,
-                            crate::mechanics::ISO_VOLUME_SPACE_OFFSET
+                        t("ISO 9660 block"),
+                        crate::tr!(
+                            "{bytes} bytes; the size comes from byte 80 of sector 16 (file offset {offset})",
+                            bytes = crate::mechanics::ISO_BLOCK_SIZE,
+                            offset = format!("0x{:X}", crate::mechanics::ISO_VOLUME_SPACE_OFFSET)
                         ),
                     ),
                     (
-                        "IMA / floppy limit",
-                        format!(
-                            "{} bytes (0x{:X}) = 1.44 MB, 2880 sectors of 512",
-                            crate::mechanics::IMA_UPLOAD_LIMIT,
-                            crate::mechanics::IMA_UPLOAD_LIMIT
+                        t("IMA / floppy limit"),
+                        crate::tr!(
+                            "{bytes} bytes ({hex}) = 1.44 MB, 2880 sectors of 512",
+                            bytes = crate::mechanics::IMA_UPLOAD_LIMIT,
+                            hex = format!("0x{:X}", crate::mechanics::IMA_UPLOAD_LIMIT)
                         ),
                     ),
                     (
-                        "Mount request",
+                        t("Mount request"),
                         format!("POST {}", crate::mechanics::VM_ISO_IN),
                     ),
                     (
-                        "Eject request",
+                        t("Eject request"),
                         format!("GET {}", crate::mechanics::VM_ISO_OUT),
                     ),
                     (
-                        "Floppy request",
+                        t("Floppy request"),
                         format!(
                             "POST {} / GET {}",
                             crate::mechanics::VM_FLOPPY_IN,
@@ -1560,38 +1565,38 @@ pub fn virtual_media(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         ),
                     ),
                     (
-                        "Media classes",
-                        format!(
-                            "0x20-0x3F drive, 0x40-0x5F optical, {} slots each; anything else is refused",
-                            crate::mechanics::VM_SLOTS
+                        t("Media classes"),
+                        crate::tr!(
+                            "0x20-0x3F drive, 0x40-0x5F optical, {slots} slots each; anything else is refused",
+                            slots = crate::mechanics::VM_SLOTS
                         ),
                     ),
                     (
-                        "Slot routing",
-                        format!(
-                            "media type 0x{:02X} -> {} engine, slot {}",
-                            0x21,
-                            crate::mechanics::vm_engine(0x21).map(|e| e.0).unwrap_or("no"),
-                            crate::mechanics::vm_engine(0x21).map(|e| e.1).unwrap_or(0)
+                        t("Slot routing"),
+                        crate::tr!(
+                            "media type {media_type} -> {engine} engine, slot {slot}",
+                            media_type = format!("0x{:02X}", 0x21),
+                            engine = crate::mechanics::vm_engine(0x21).map(|e| e.0).unwrap_or("no"),
+                            slot = crate::mechanics::vm_engine(0x21).map(|e| e.1).unwrap_or(0)
                         ),
                     ),
                     (
-                        "Upload envelope",
-                        format!(
-                            "User-Agent {}, SID cookie, Content-Length = size + {}",
-                            crate::mechanics::VM_USER_AGENT,
-                            crate::mechanics::VM_HTTP_OVERHEAD
+                        t("Upload envelope"),
+                        crate::tr!(
+                            "User-Agent {agent}, SID cookie, Content-Length = size + {overhead}",
+                            agent = crate::mechanics::VM_USER_AGENT,
+                            overhead = crate::mechanics::VM_HTTP_OVERHEAD
                         ),
                     ),
                     (
-                        "Wire encryption",
-                        format!(
-                            "every media packet is RC4 with one fixed {}-byte key",
-                            crate::mechanics::VM_RC4_KEY.len()
+                        t("Wire encryption"),
+                        crate::tr!(
+                            "every media packet is RC4 with one fixed {bytes}-byte key",
+                            bytes = crate::mechanics::VM_RC4_KEY.len()
                         ),
                     ),
                     (
-                        "Device identity",
+                        t("Device identity"),
                         crate::mechanics::VM_DEVICE_IDS[0].trim_end().to_string(),
                     ),
                 ];
@@ -1622,7 +1627,7 @@ fn vm_poll(ui: &egui::Ui, sys: &mut System, sess: &mut Session) {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(150));
         }
         Err(std::sync::mpsc::TryRecvError::Disconnected) => {
-            sess.status = "The virtual media job stopped without an answer".into();
+            sess.status = t("The virtual media job stopped without an answer").into();
         }
     }
 }
@@ -1634,7 +1639,7 @@ fn vm_poll(ui: &egui::Ui, sys: &mut System, sess: &mut Session) {
 fn inspect_image(path: &str) -> String {
     let p = path.trim();
     if p.is_empty() {
-        return "No floppy image selected".into();
+        return t("No floppy image selected").into();
     }
     let lower = p.to_ascii_lowercase();
     let is_iso = lower.ends_with(".iso") || lower.ends_with(".cdr");
@@ -1643,35 +1648,35 @@ fn inspect_image(path: &str) -> String {
         Ok((head, len)) => {
             if is_iso {
                 match crate::mechanics::iso_total_blocks(&head) {
-                    Some(blocks) => format!(
-                        "ISO {} queued for {}: {} blocks of {} bytes, {} MB, Content-Length {}",
-                        p,
-                        crate::mechanics::VM_ISO_IN,
-                        blocks,
-                        crate::mechanics::ISO_BLOCK_SIZE,
-                        blocks * crate::mechanics::ISO_BLOCK_SIZE / 1_000_000,
-                        crate::mechanics::vm_content_length(len as usize)
+                    Some(blocks) => crate::tr!(
+                        "ISO {path} queued for {target}: {blocks} blocks of {block_size} bytes, {mb} MB, Content-Length {length}",
+                        path = p,
+                        target = crate::mechanics::VM_ISO_IN,
+                        blocks = blocks,
+                        block_size = crate::mechanics::ISO_BLOCK_SIZE,
+                        mb = blocks * crate::mechanics::ISO_BLOCK_SIZE / 1_000_000,
+                        length = crate::mechanics::vm_content_length(len as usize)
                     ),
-                    None => format!("{}: shorter than an ISO volume descriptor", p),
+                    None => crate::tr!("{path}: shorter than an ISO volume descriptor", path = p),
                 }
             } else if len > crate::mechanics::IMA_UPLOAD_LIMIT as u64 {
-                format!(
-                    "{}: {} bytes, the original refuses anything over {} bytes (1.44 MB)",
-                    p,
-                    len,
-                    crate::mechanics::IMA_UPLOAD_LIMIT
+                crate::tr!(
+                    "{path}: {bytes} bytes, the original refuses anything over {limit} bytes (1.44 MB)",
+                    path = p,
+                    bytes = len,
+                    limit = crate::mechanics::IMA_UPLOAD_LIMIT
                 )
             } else {
                 match crate::mechanics::img_total_sectors(&head) {
-                    Some(sectors) => format!(
-                        "IMA {} queued for {}: {} sectors, {} bytes, Content-Length {}",
-                        p,
-                        crate::mechanics::VM_FLOPPY_IN,
-                        sectors,
-                        sectors as usize * 512,
-                        crate::mechanics::vm_content_length(len as usize)
+                    Some(sectors) => crate::tr!(
+                        "IMA {path} queued for {target}: {sectors} sectors, {bytes} bytes, Content-Length {length}",
+                        path = p,
+                        target = crate::mechanics::VM_FLOPPY_IN,
+                        sectors = sectors,
+                        bytes = sectors as usize * 512,
+                        length = crate::mechanics::vm_content_length(len as usize)
                     ),
-                    None => format!("{}: shorter than a boot sector", p),
+                    None => crate::tr!("{path}: shorter than a boot sector", path = p),
                 }
             }
         }
@@ -1681,19 +1686,19 @@ fn inspect_image(path: &str) -> String {
 fn inspect_iso(path: &str) -> Result<String, String> {
     let p = path.trim();
     if p.is_empty() {
-        return Err("No ISO image selected".into());
+        return Err(t("No ISO image selected").into());
     }
     match read_head(p, crate::mechanics::ISO_VOLUME_SPACE_OFFSET + 8) {
         Err(e) => Err(format!("{}: {}", p, e)),
         Ok((head, _)) => match crate::mechanics::iso_total_blocks(&head) {
-            Some(blocks) => Ok(format!(
-                "ISO {} mounted through {} ({} blocks of {} bytes)",
-                p,
-                crate::mechanics::VM_ISO_IN,
-                blocks,
-                crate::mechanics::ISO_BLOCK_SIZE
+            Some(blocks) => Ok(crate::tr!(
+                "ISO {path} mounted through {target} ({blocks} blocks of {block_size} bytes)",
+                path = p,
+                target = crate::mechanics::VM_ISO_IN,
+                blocks = blocks,
+                block_size = crate::mechanics::ISO_BLOCK_SIZE
             )),
-            None => Err(format!("{}: not an ISO 9660 image", p)),
+            None => Err(crate::tr!("{path}: not an ISO 9660 image", path = p)),
         },
     }
 }

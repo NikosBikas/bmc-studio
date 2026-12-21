@@ -6,6 +6,7 @@
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::Mutex;
 
+use crate::i18n::t;
 use muda::accelerator::{Accelerator, Code, Modifiers};
 use muda::{AboutMetadata, Menu, MenuEvent, MenuItem, PredefinedMenuItem, Submenu};
 
@@ -27,10 +28,13 @@ fn code_for(c: char) -> Option<Code> {
     })
 }
 
+/// Where menu choices go: the newest menu's channel and the window to wake.
+static SINK: Mutex<Option<(std::sync::mpsc::Sender<String>, eframe::egui::Context)>> = Mutex::new(None);
+
 impl NativeMenu {
     pub fn install(
         ctx: &eframe::egui::Context,
-        menus: &[(&str, &[(&'static str, &'static str, Option<char>)])],
+        menus: &[(&'static str, &[(&'static str, &'static str, Option<char>)])],
         version: &str,
         author: &str,
         maker: &str,
@@ -38,7 +42,7 @@ impl NativeMenu {
         let menu = Menu::new();
         let app = Submenu::new("BMC Studio", true);
         let about = PredefinedMenuItem::about(
-            Some("About BMC Studio"),
+            Some(t("About BMC Studio")),
             Some(AboutMetadata {
                 name: Some("BMC Studio".into()),
                 // Shown as "Version 0.1.0 (abc1234)": the bracket is the git
@@ -48,7 +52,10 @@ impl NativeMenu {
                 // One centred block in the panel's own small grey type (the
                 // credits field would be drawn unstyled, left-aligned).
                 copyright: Some(format!(
-                    "Made by {author}\n{maker}\n\n© 2026 {author} · MIT License\nNot affiliated with Super Micro Computer, Inc."
+                    "{}\n{maker}\n\n© 2026 {author} · {}\n{}",
+                    crate::tr!("Made by {author}", author = author),
+                    t("MIT License"),
+                    t("Not affiliated with Super Micro Computer, Inc."),
                 )),
                 ..Default::default()
             }),
@@ -56,25 +63,25 @@ impl NativeMenu {
         app.append_items(&[
             &about,
             &PredefinedMenuItem::separator(),
-            &MenuItem::with_id("settings", "Settings…", true, Some(Accelerator::new(Modifiers::SUPER, Code::Comma))),
+            &MenuItem::with_id("settings", t("Settings…"), true, Some(Accelerator::new(Modifiers::SUPER, Code::Comma))),
             &PredefinedMenuItem::separator(),
-            &PredefinedMenuItem::services(None),
+            &PredefinedMenuItem::services(Some(t("Services"))),
             &PredefinedMenuItem::separator(),
-            &PredefinedMenuItem::hide(None),
-            &PredefinedMenuItem::hide_others(None),
-            &PredefinedMenuItem::show_all(None),
+            &PredefinedMenuItem::hide(Some(t("Hide BMC Studio"))),
+            &PredefinedMenuItem::hide_others(Some(t("Hide Others"))),
+            &PredefinedMenuItem::show_all(Some(t("Show All"))),
             &PredefinedMenuItem::separator(),
-            &PredefinedMenuItem::quit(None),
+            &PredefinedMenuItem::quit(Some(t("Quit BMC Studio"))),
         ])
         .ok()?;
         menu.append(&app).ok()?;
 
-        let join = Submenu::new("Join Group", true);
+        let join = Submenu::new(t("Join Group"), true);
         for (title, items) in menus {
             if *title == "Help" {
                 continue; // after Window, as on every Mac app
             }
-            let sub = Submenu::new(*title, true);
+            let sub = Submenu::new(t(title), true);
             for &(id, label, key) in items.iter() {
                 match id {
                     "-" => sub.append(&PredefinedMenuItem::separator()).ok()?,
@@ -82,30 +89,30 @@ impl NativeMenu {
                     "settings" => {} // lives in the app menu on a Mac
                     _ => {
                         let acc = key.and_then(code_for).map(|c| Accelerator::new(Modifiers::SUPER, c));
-                        sub.append(&MenuItem::with_id(id, label, true, acc)).ok()?;
+                        sub.append(&MenuItem::with_id(id, crate::menu_label(id, label), true, acc)).ok()?;
                     }
                 }
             }
             menu.append(&sub).ok()?;
         }
-        let window = Submenu::new("Window", true);
+        let window = Submenu::new(t("Window"), true);
         window
             .append_items(&[
-                &PredefinedMenuItem::minimize(None),
-                &PredefinedMenuItem::maximize(None),
+                &PredefinedMenuItem::minimize(Some(t("Minimize"))),
+                &PredefinedMenuItem::maximize(Some(t("Zoom"))),
                 &PredefinedMenuItem::separator(),
-                &PredefinedMenuItem::fullscreen(None),
+                &PredefinedMenuItem::fullscreen(Some(t("Enter Full Screen"))),
                 &PredefinedMenuItem::separator(),
-                &PredefinedMenuItem::close_window(None),
+                &PredefinedMenuItem::close_window(Some(t("Close Window"))),
             ])
             .ok()?;
         menu.append(&window).ok()?;
         if let Some((_, items)) = menus.iter().find(|(t, _)| *t == "Help") {
-            let help = Submenu::new("Help", true);
+            let help = Submenu::new(t("Help"), true);
             for &(id, label, _) in items.iter() {
                 // About lives in the app menu on a Mac, and so does its separator.
                 if id != "about" && id != "-" {
-                    help.append(&MenuItem::with_id(id, label, true, None)).ok()?;
+                    help.append(&MenuItem::with_id(id, t(label), true, None)).ok()?;
                 }
             }
             menu.append(&help).ok()?;
@@ -116,15 +123,22 @@ impl NativeMenu {
 
         // Menu choices arrive on the AppKit thread; pass them on and wake
         // the window so they run at once.
+        // muda keeps only the first handler it is given, so the handler is
+        // set once and reads the current menu's channel from SINK; a menu
+        // rebuilt later (a language change) just replaces the channel.
         let (tx, rx) = channel::<String>();
-        let tx = Mutex::new(tx);
-        let ctx = ctx.clone();
-        MenuEvent::set_event_handler(Some(move |e: MenuEvent| {
-            if let Ok(t) = tx.lock() {
-                let _ = t.send(e.id().0.clone());
-            }
-            ctx.request_repaint();
-        }));
+        *SINK.lock().unwrap_or_else(|e| e.into_inner()) = Some((tx, ctx.clone()));
+        static HANDLER: std::sync::Once = std::sync::Once::new();
+        HANDLER.call_once(|| {
+            MenuEvent::set_event_handler(Some(|e: MenuEvent| {
+                if let Ok(slot) = SINK.lock() {
+                    if let Some((tx, ctx)) = slot.as_ref() {
+                        let _ = tx.send(e.id().0.clone());
+                        ctx.request_repaint();
+                    }
+                }
+            }));
+        });
         Some(Self { _menu: menu, join, join_names: Vec::new(), rx })
     }
 

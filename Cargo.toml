@@ -23,6 +23,11 @@ cbc = "0.1"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 rpassword = "7"
 arboard = { version = "3.4", default-features = false, features = ["image-data"] }
+rcgen = { version = "0.13", default-features = false, features = ["ring", "pem"] }
+rsa = { version = "0.9", features = ["sha2"] }
+time = "0.3"
+rand_core = { version = "0.6", features = ["getrandom"] }
+sys-locale = "0.3"
 
 [[bin]]
 name = "bmcstudio"

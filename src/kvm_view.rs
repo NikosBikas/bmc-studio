@@ -8,6 +8,7 @@
 //! them into the USB keyboard codes the board expects and refuses anything
 //! outside the ordinary keys and modifiers (no Power / Sleep / Wake).
 
+use crate::i18n::t;
 use std::time::{Duration, Instant};
 
 use eframe::egui::{self, pos2, Color32, Rect, RichText, Stroke, Vec2};
@@ -122,7 +123,7 @@ fn paste_clipboard(sess: &mut Session) {
     let text = match arboard::Clipboard::new().and_then(|mut c| c.get_text()) {
         Ok(t) => t,
         Err(_) => {
-            sess.status = "The clipboard has no text to paste".into();
+            sess.status = t("The clipboard has no text to paste").into();
             return;
         }
     };
@@ -138,27 +139,27 @@ fn type_on_server(sess: &mut Session, text: &str) {
 
 fn type_with(c: &crate::console::Console, sess: &mut Session, text: &str) {
     if sess.kvm_monitor_only {
-        sess.status = "View only is on — turn it off to type on the server".into();
+        sess.status = t("View only is on — turn it off to type on the server").into();
         return;
     }
     let count = text.chars().count();
     if count > MAX_PASTE {
-        sess.status = format!("That text is {count} characters; at most {MAX_PASTE} can be typed at once");
+        sess.status = crate::tr!("That text is {count} characters; at most {max} can be typed at once", count = count, max = MAX_PASTE);
         return;
     }
     let skipped = text.chars().filter(|&ch| ch != '\r' && char_key(ch).is_none()).count();
     release_mods(c, &mut sess.kvm_mods);
     sess.kvm_keys_sent += type_text(c, text);
     sess.status = if skipped > 0 {
-        format!("Typed {count} characters on the server ({skipped} not on a US keyboard were skipped)")
+        crate::tr!("Typed {count} characters on the server ({skipped} not on a US keyboard were skipped)", count = count, skipped = skipped)
     } else {
-        format!("Typed {count} characters on the server")
+        crate::tr!("Typed {count} characters on the server", count = count)
     };
 }
 
 fn copy_screen(sess: &mut Session) {
     let Some(s) = full_picture(sess) else {
-        sess.status = "No picture to copy yet".into();
+        sess.status = t("No picture to copy yet").into();
         return;
     };
     let img = arboard::ImageData {
@@ -167,8 +168,8 @@ fn copy_screen(sess: &mut Session) {
         bytes: std::borrow::Cow::Borrowed(&s.rgba),
     };
     sess.status = match arboard::Clipboard::new().and_then(|mut c| c.set_image(img)) {
-        Ok(()) => format!("Screen copied to the clipboard ({}×{})", s.width, s.height),
-        Err(e) => format!("Could not copy the screen: {e}"),
+        Ok(()) => crate::tr!("Screen copied to the clipboard ({width}×{height})", width = s.width, height = s.height),
+        Err(e) => crate::tr!("Could not copy the screen: {e}", e = e),
     };
 }
 
@@ -255,7 +256,7 @@ fn toolbar(ui: &mut egui::Ui, sess: &mut Session, in_window: bool, snap: Option<
                 ui.spacing_mut().item_spacing.x = 2.0;
 
                 // Input
-                if icons::button(ui, Icon::Keyboard, "On-screen keyboard", sess.kvm_osk, connected).clicked() {
+                if icons::button(ui, Icon::Keyboard, t("On-screen keyboard"), sess.kvm_osk, connected).clicked() {
                     sess.kvm_osk = !sess.kvm_osk;
                     if in_window {
                         let d = if sess.kvm_osk { OSK_HEIGHT } else { -OSK_HEIGHT };
@@ -266,7 +267,7 @@ fn toolbar(ui: &mut egui::Ui, sess: &mut Session, in_window: bool, snap: Option<
                     }
                 }
                 crate::kvm_extras::keys_menu(ui, sess, can_type);
-                let clip = icons::button(ui, Icon::Clipboard, "Clipboard", false, connected);
+                let clip = icons::button(ui, Icon::Clipboard, t("Clipboard"), false, connected);
                 let clip_id = ui.make_persistent_id("kvm-clipboard-menu");
                 if clip.clicked() {
                     ui.memory_mut(|m| m.toggle_popup(clip_id));
@@ -279,20 +280,20 @@ fn toolbar(ui: &mut egui::Ui, sess: &mut Session, in_window: bool, snap: Option<
                     |ui| {
                         crate::theme::menu_style(ui);
                         ui.set_min_width(230.0);
-                        let paste = ui.add_enabled(can_type, egui::Button::new("Paste clipboard text"));
+                        let paste = ui.add_enabled(can_type, egui::Button::new(t("Paste clipboard text")));
                         let paste = paste.on_hover_text(if cfg!(target_os = "macos") {
-                            "Types the Mac's clipboard on the server as key presses. Cmd+V does the same while the console has the keyboard."
+                            t("Types the Mac's clipboard on the server as key presses. Cmd+V does the same while the console has the keyboard.")
                         } else {
-                            "Types this computer's clipboard on the server as key presses."
+                            t("Types this computer's clipboard on the server as key presses.")
                         });
                         if paste.clicked() {
                             paste_clipboard(sess);
                         }
-                        if ui.add_enabled(can_type, egui::Button::new("Type text…")).clicked() {
+                        if ui.add_enabled(can_type, egui::Button::new(t("Type text…"))).clicked() {
                             sess.kvm_type_open = true;
                         }
                         ui.separator();
-                        if ui.add(egui::Button::new("Copy screen as picture")).clicked() {
+                        if ui.add(egui::Button::new(t("Copy screen as picture"))).clicked() {
                             copy_screen(sess);
                         }
                     },
@@ -300,35 +301,35 @@ fn toolbar(ui: &mut egui::Ui, sess: &mut Session, in_window: bool, snap: Option<
                 icons::separator(ui);
 
                 // View
-                if icons::button(ui, Icon::ZoomOut, "Zoom out", false, connected).clicked() {
+                if icons::button(ui, Icon::ZoomOut, t("Zoom out"), false, connected).clicked() {
                     sess.kvm_zoom = current_zoom(sess).saturating_sub(25).max(25);
                     sess.kvm_fit = false;
                 }
-                let fit_tip = "Fit the picture to the window";
+                let fit_tip = t("Fit the picture to the window");
                 if icons::button(ui, Icon::Fit, fit_tip, sess.kvm_fit, connected).clicked() {
                     sess.kvm_fit = true;
                 }
-                if icons::button(ui, Icon::ZoomIn, "Zoom in", false, connected).clicked() {
+                if icons::button(ui, Icon::ZoomIn, t("Zoom in"), false, connected).clicked() {
                     sess.kvm_zoom = (current_zoom(sess) + 25).min(300);
                     sess.kvm_fit = false;
                 }
-                let zoom_text = if sess.kvm_fit { "Fit".to_string() } else { format!("{}%", sess.kvm_zoom) };
+                let zoom_text = if sess.kvm_fit { t("Fit").to_string() } else { format!("{}%", sess.kvm_zoom) };
                 let z = ui.add(
                     egui::Label::new(RichText::new(zoom_text).size(12.0).color(DIM())).sense(egui::Sense::click()),
                 );
-                if z.on_hover_text("Click for 100 %").clicked() {
+                if z.on_hover_text(t("Click for 100 %")).clicked() {
                     sess.kvm_fit = false;
                     sess.kvm_zoom = 100;
                 }
                 ui.add_space(4.0);
                 let full = ui.ctx().input(|i| i.viewport().fullscreen.unwrap_or(false));
-                if icons::button(ui, Icon::Fullscreen, "Full screen (press again to leave)", full, true).clicked() {
+                if icons::button(ui, Icon::Fullscreen, t("Full screen (press again to leave)"), full, true).clicked() {
                     ui.ctx().send_viewport_cmd(egui::ViewportCommand::Fullscreen(!full));
                 }
                 let (icon, tip) = if in_window {
-                    (Icon::Dock, "Put the console back into the KVM Console tab")
+                    (Icon::Dock, t("Put the console back into the KVM Console tab"))
                 } else {
-                    (Icon::Window, "Open the console in its own window")
+                    (Icon::Window, t("Open the console in its own window"))
                 };
                 if icons::button(ui, icon, tip, false, true).clicked() {
                     release(sess);
@@ -339,24 +340,24 @@ fn toolbar(ui: &mut egui::Ui, sess: &mut Session, in_window: bool, snap: Option<
 
                 // Session
                 crate::kvm_extras::record_button(ui, sess, connected);
-                if icons::button(ui, Icon::Camera, "Save a screenshot to Pictures", false, connected).clicked() {
+                if icons::button(ui, Icon::Camera, t("Save a screenshot to Pictures"), false, connected).clicked() {
                     sess.status = match full_picture(sess) {
                         Some(s) => match save_console_png(&sess.kvm_host, &s) {
-                            Ok(p) => format!("Screenshot saved to {p}"),
-                            Err(e) => format!("Screenshot failed: {e}"),
+                            Ok(p) => crate::tr!("Screenshot saved to {p}", p = p),
+                            Err(e) => crate::tr!("Screenshot failed: {e}", e = e),
                         },
-                        None => "No picture to save yet".into(),
+                        None => t("No picture to save yet").into(),
                     };
                 }
-                if icons::button(ui, Icon::Refresh, "Ask the board to redraw the whole screen", false, connected).clicked() {
+                if icons::button(ui, Icon::Refresh, t("Ask the board to redraw the whole screen"), false, connected).clicked() {
                     if let Some(c) = sess.kvm_conn.as_ref() {
                         c.refresh();
                     }
                 }
                 let (icon, tip) = if sess.kvm_paused {
-                    (Icon::Play, "Resume screen updates")
+                    (Icon::Play, t("Resume screen updates"))
                 } else {
-                    (Icon::Pause, "Pause screen updates (the board stops sending video)")
+                    (Icon::Pause, t("Pause screen updates (the board stops sending video)"))
                 };
                 if icons::button(ui, icon, tip, sess.kvm_paused, connected).clicked() {
                     if let Some(c) = sess.kvm_conn.as_ref() {
@@ -379,24 +380,24 @@ fn toolbar(ui: &mut egui::Ui, sess: &mut Session, in_window: bool, snap: Option<
                     ui.spacing_mut().item_spacing.x = 4.0;
                     if in_window
                         && ui
-                            .add_enabled(connected, egui::Button::new(RichText::new("Disconnect").size(12.5)))
+                            .add_enabled(connected, egui::Button::new(RichText::new(t("Disconnect")).size(12.5)))
                             .clicked()
                     {
                         release(sess);
                         close_console(sess);
                     }
                     let tip = if sess.kvm_monitor_only {
-                        "View only is on: nothing you type or click reaches the server. Click to allow control."
+                        t("View only is on: nothing you type or click reaches the server. Click to allow control.")
                     } else {
-                        "View only: watch the screen without sending any keyboard or mouse input"
+                        t("View only: watch the screen without sending any keyboard or mouse input")
                     };
                     if icons::button(ui, Icon::Eye, tip, sess.kvm_monitor_only, connected).clicked() {
                         sess.kvm_monitor_only = !sess.kvm_monitor_only;
                         if sess.kvm_monitor_only {
                             release(sess);
-                            sess.status = "View only: keyboard and mouse stay on this computer".into();
+                            sess.status = t("View only: keyboard and mouse stay on this computer").into();
                         } else {
-                            sess.status = "Control allowed: click the screen to use it".into();
+                            sess.status = t("Control allowed: click the screen to use it").into();
                         }
                     }
                 });
@@ -465,7 +466,7 @@ fn picture(
         release(sess);
         let text = snap
             .map(|s| s.status.clone())
-            .unwrap_or_else(|| "The console is not open. Press Launch to see the server's screen.".into());
+            .unwrap_or_else(|| t("The console is not open. Press Launch to see the server's screen.").into());
         icons::paint(
             &painter,
             Rect::from_center_size(area.center() - Vec2::new(0.0, 34.0), Vec2::splat(30.0)),
@@ -577,7 +578,7 @@ fn input(
         }
         if sess.kvm_release_armed && !mods_now.ctrl && !mods_now.alt {
             release_on(conn, sess);
-            sess.status = "Keyboard and mouse are back on this computer".into();
+            sess.status = t("Keyboard and mouse are back on this computer").into();
         }
     } else if sess.kvm_mods != 0 {
         release_mods(conn, &mut sess.kvm_mods);
@@ -621,11 +622,11 @@ fn input(
         painter.rect_stroke(area.shrink(0.5), egui::Rounding::same(4.0), Stroke::new(2.0_f32, SELECT()));
         let recent = sess.kvm_capture_at.is_some_and(|t| t.elapsed() < Duration::from_millis(2600));
         if recent {
-            chip(painter, pos2(area.center().x, area.top() + 22.0), &format!("Press {} to release the keyboard and mouse", release_keys()));
+            chip(painter, pos2(area.center().x, area.top() + 22.0), &crate::tr!("Press {keys} to release the keyboard and mouse", keys = release_keys()));
         }
     } else if can_control && resp.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
-        chip(painter, pos2(area.center().x, area.bottom() - 26.0), "Click to control this server");
+        chip(painter, pos2(area.center().x, area.bottom() - 26.0), t("Click to control this server"));
     }
 }
 
@@ -642,19 +643,19 @@ fn status_strip(ui: &mut egui::Ui, sess: &Session, snap: Option<&crate::vnc::Scr
     ui.horizontal(|ui| {
         let (colour, text) = match snap {
             Some(s) if s.connected => {
-                let kind = if s.dialect.is_empty() { "Console".to_string() } else { s.dialect.clone() };
-                let pic = if s.no_signal { "  ·  no signal".to_string() } else { String::new() };
+                let kind = if s.dialect.is_empty() { t("Console").to_string() } else { s.dialect.clone() };
+                let pic = if s.no_signal { format!("  ·  {}", t("no signal")) } else { String::new() };
                 (GREEN(), format!("{kind}  ·  {}×{}{pic}", s.width, s.height))
             }
             Some(s) => (AMBER(), s.status.clone()),
-            None => (DIM(), "Not connected".to_string()),
+            None => (DIM(), t("Not connected").to_string()),
         };
         let (dot, _) = ui.allocate_exact_size(Vec2::splat(10.0), egui::Sense::hover());
         ui.painter().circle_filled(dot.center(), 3.5, colour);
         ui.label(RichText::new(text).size(11.5).color(DIM()));
         if snap.is_some_and(|s| s.connected) {
             ui.label(
-                RichText::new(format!("{:.0} fps  ·  {:.0} KB/s  ·  {} keys", sess.kvm_rate.0, sess.kvm_rate.1, sess.kvm_keys_sent))
+                RichText::new(crate::tr!("{fps} fps  ·  {rate} KB/s  ·  {keys} keys", fps = format!("{:.0}", sess.kvm_rate.0), rate = format!("{:.0}", sess.kvm_rate.1), keys = sess.kvm_keys_sent))
                     .size(11.5)
                     .color(DIM()),
             );
@@ -663,11 +664,11 @@ fn status_strip(ui: &mut egui::Ui, sess: &Session, snap: Option<&crate::vnc::Scr
             let (txt, col) = if !snap.is_some_and(|s| s.connected) {
                 (String::new(), DIM())
             } else if sess.kvm_monitor_only {
-                ("View only".to_string(), DIM())
+                (t("View only").to_string(), DIM())
             } else if sess.kvm_captured {
-                (format!("Controlling the server  ·  {} releases", release_keys()), SELECT())
+                (crate::tr!("Controlling the server  ·  {keys} releases", keys = release_keys()), SELECT())
             } else {
-                ("Click the screen to control it".to_string(), DIM())
+                (t("Click the screen to control it").to_string(), DIM())
             };
             ui.label(RichText::new(txt).size(11.5).color(col));
         });
@@ -677,14 +678,14 @@ fn status_strip(ui: &mut egui::Ui, sess: &Session, snap: Option<&crate::vnc::Scr
 fn type_dialog(ctx: &egui::Context, sess: &mut Session) {
     let mut open = true;
     let mut send = false;
-    egui::Window::new("Type text on the server")
+    egui::Window::new(t("Type text on the server"))
         .open(&mut open)
         .collapsible(false)
         .resizable(true)
         .default_width(420.0)
         .show(ctx, |ui| {
             ui.label(
-                RichText::new("The text is typed as key presses on a US keyboard layout, so it also works in a BIOS, an installer or a login prompt.")
+                RichText::new(t("The text is typed as key presses on a US keyboard layout, so it also works in a BIOS, an installer or a login prompt."))
                     .size(12.0)
                     .color(DIM()),
             );
@@ -693,12 +694,12 @@ fn type_dialog(ctx: &egui::Context, sess: &mut Session) {
                 egui::TextEdit::multiline(&mut sess.kvm_type_text)
                     .desired_rows(6)
                     .desired_width(f32::INFINITY)
-                    .hint_text("Paste or write a command, a password…"),
+                    .hint_text(t("Paste or write a command, a password…")),
             );
             ui.horizontal(|ui| {
-                ui.checkbox(&mut sess.kvm_type_enter, "Press Enter at the end");
+                ui.checkbox(&mut sess.kvm_type_enter, t("Press Enter at the end"));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let b = egui::Button::new(RichText::new("Type it").color(Color32::WHITE)).fill(SELECT());
+                    let b = egui::Button::new(RichText::new(t("Type it")).color(Color32::WHITE)).fill(SELECT());
                     if ui.add_enabled(!sess.kvm_type_text.is_empty(), b).clicked() {
                         send = true;
                     }

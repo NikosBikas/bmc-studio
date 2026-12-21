@@ -61,7 +61,7 @@ jobs:
         shell: pwsh
         run: |
           $version = $env:TAG.TrimStart('v')
-          $name = "BMC-Studio-$version-Windows-x64"
+          $name = "BMC-Studio-$version-Windows-x64-Portable"
           New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
           Copy-Item target/release/bmc-studio.exe "dist/$name/BMC Studio.exe"
           Copy-Item target/release/bmcstudio.exe "dist/$name/bmcstudio.exe"
@@ -71,12 +71,45 @@ jobs:
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           # Unix line ending, so `shasum -c` works on macOS and Linux too.
           [IO.File]::WriteAllText("dist/$name.zip.sha256", "$hash  $name.zip`n")
+      - name: Installer
+        # Inno Setup 6 comes with the Windows runners; installed if it ever isn't.
+        shell: pwsh
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc /Qp "/DAppVersion=$version" "/DBinDir=$PWD\target\release" "/DOutDir=$PWD\dist" packaging\windows\bmc-studio.iss
+          if ($LASTEXITCODE -ne 0) { throw "the installer did not build" }
+          $setup = "BMC-Studio-$version-Windows-x64-Setup.exe"
+          if (-not (Test-Path "dist/$setup")) { throw "dist/$setup is missing" }
+          $hash = (Get-FileHash "dist/$setup" -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText("dist/$setup.sha256", "$hash  $setup`n")
+      - name: Check the installer installs, runs and uninstalls
+        shell: pwsh
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          $dir = "$env:LOCALAPPDATA\Programs\BMC Studio"
+          $p = Start-Process "dist\BMC-Studio-$version-Windows-x64-Setup.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/CURRENTUSER', '/TASKS=addtopath', '/LOG=install.log' -PassThru -Wait
+          Get-Content install.log -Tail 20
+          if ($p.ExitCode -ne 0) { throw "setup exited with $($p.ExitCode)" }
+          if (-not (Test-Path "$dir\BMC Studio.exe")) { throw "BMC Studio.exe was not installed in $dir" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\BMC Studio.lnk")) { throw "no Start menu shortcut" }
+          $path = (Get-ItemProperty HKCU:\Environment).Path
+          if ($path -notlike "*$dir*") { throw "the folder was not added to PATH: $path" }
+          & "$dir\bmcstudio.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw "the installed bmcstudio.exe did not run" }
+          $u = Start-Process "$dir\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES' -PassThru -Wait
+          Start-Sleep -Seconds 3
+          if (Test-Path "$dir\BMC Studio.exe") { throw "uninstall left BMC Studio.exe behind" }
+          $path = (Get-ItemProperty HKCU:\Environment).Path
+          if ($path -like "*$dir*") { throw "uninstall left the folder on PATH: $path" }
+          "installed, ran and uninstalled cleanly"
       - name: Attach to the release
         if: github.event_name == 'release' || inputs.publish
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/*.zip dist/*.sha256 --clobber
+        run: gh release upload "$TAG" dist/*.exe dist/*.zip dist/*.sha256 --clobber
       - name: Keep as build artifacts
         if: github.event_name != 'release' && !inputs.publish
         # A test build: kept one day, and a full artifact storage doesn't fail it.
@@ -86,6 +119,7 @@ jobs:
           retention-days: 1
           name: windows
           path: |
+            dist/*.exe
             dist/*.zip
             dist/*.sha256
 

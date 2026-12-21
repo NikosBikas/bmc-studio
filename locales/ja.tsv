@@ -1,0 +1,1372 @@
+# BMC Studio interface text: English<TAB>translation. \n, \t and \\ are escaped.
+ (the password could not be saved: {e})	 （パスワードを保存できませんでした: {e}）
+ · {what}	 · {what}
+"{p}" is not a key this console knows	「{p}」はこのコンソールで使用できないキーです
+% efficient	% 効率
+(an empty page)	（空のページ）
++  Add a system	+  システムを追加
+1 console user	コンソールユーザー 1 名
+1 to 30 minutes, or 0 to never sign out.	1～30 分、または 0 でサインアウトしません。
+1 · Licence	1 · ライセンス
+2 · BIOS file	2 · BIOS ファイル
+3 · Write the BIOS	3 · BIOS の書き込み
+A Supermicro product key unlocks extra BMC features such as BIOS update from the web and RAID management.	Supermicro のプロダクトキーを登録すると、Web からの BIOS アップデートや RAID 管理などの BMC 追加機能が使えるようになります。
+A board that stays silent is given up on after about {worst} s.	応答しないボードは約 {worst} 秒で打ち切ります。
+A product key has only 0–9 and A–F; this one has {chars}.	プロダクトキーに使える文字は 0–9 と A–F のみですが、このキーには {chars} が含まれています。
+A test alert was sent. Check that it arrived.	テストアラートを送信しました。届いたことを確認してください。
+AC input	AC 入力
+AC lost	AC 喪失
+ACCEPT (allow)	ACCEPT（許可）
+ACPI Power State	ACPI 電源状態
+ACPI System Power State	ACPI システム電源状態
+AMI BIOS image	AMI BIOS イメージ
+About BMC Studio	BMC Studio について
+Absolute	Absolute
+Absolute (Windows, Ubuntu, RHEL 6 and later)	Absolute（Windows、Ubuntu、RHEL 6 以降）
+Account lockout duration	アカウントロック期間
+Activate	アクティブにする
+Activate a product key	プロダクトキーのアクティブ化
+Activate session successful	セッションのアクティブ化に成功しました
+Activate session successful{note}	セッションのアクティブ化に成功しました{note}
+Activated	登録済み
+Active Directory	アクティブディレクトリ
+Active Directory settings saved.	アクティブディレクトリの設定を保存しました。
+Active Interface	アクティブインターフェース
+Add	追加
+Add User	ユーザーの追加
+Add a new system...	新しいシステムを追加...
+Add a system	システムを追加
+Add a system with + (or File → New System…), or use Discover devices to find BMCs on your network.	+（または ファイル → 新しいシステム…）でシステムを追加するか、デバイスの検出でネットワーク上の BMC を探してください。
+Add group	グループを追加
+Add rule	ルールの追加
+Address	アドレス
+Address/mask	アドレス/マスク
+Addresses, VLAN, DNS (IPMI)	アドレス、VLAN、DNS（IPMI）
+Add…	追加…
+Administrator	Administrator
+Administrator only	Administrator のみ
+Advanced Settings	アドバンス設定
+Alert {n}	アラート {n}
+Alert {n} cleared.	アラート {n} をクリアしました。
+Alert {n} saved.	アラート {n} を保存しました。
+Alerts	警告
+All	すべて
+Allow or block addresses	アドレスの許可またはブロック
+Alt+Enter	Alt+Enter
+Alt+Hyphen	Alt+Hyphen
+Alt+Print Screen	Alt+Print Screen
+Alt+Space	Alt+Space
+Another user is updating this board (the update lock is taken).	他のユーザーがこのボードを更新中です（更新ロックが取得されています）。
+Another user is updating this board (the update lock is taken). Wait for the BMC to restart.	他のユーザーがこのボードを更新中です（更新ロックが取得されています）。BMC の再起動を待ってください。
+Are you sure that you want to cold reset the BMC? This session will be terminated.	BMC をコールドリセットしますか？このセッションは終了します。
+Are you sure that you want to reboot the system?	システムを再起動しますか？
+Are you sure that you want to warm reset the BMC? This session will be terminated.	BMC をウォームリセットしますか？このセッションは終了します。
+Are you sure to power down the system?	システムをパワーダウンしますか？
+Are you sure to power up the system?	システムをパワーオンしますか？
+Are you sure to reset the system?	システムをリセットしますか？
+Are you sure to shutdown the system?	システムをシャットダウンしますか？
+Are you sure you want to delete user {name} (ID {id})?	ユーザー {name}（ID {id}）を削除しますか？
+Ask the board to redraw the whole screen	画面全体の再描画をボードに要求
+Ask the operating system to shut down (soft power off)?	オペレーティングシステムにシャットダウン（ソフトパワーオフ）を要求しますか？
+Ask the operating system to shut down?	オペレーティングシステムにシャットダウンを要求しますか？
+Asked the board for {quality} picture quality	ボードに画質「{quality}」を要求しました
+Asking {host} for a console token…	{host} にコンソールトークンを要求しています…
+Authentication	認証
+Authentication key	認証キー
+Auto Detection	自動検出
+Automatic	自動
+BIOS	BIOS
+BIOS Update	BIOSアップデート
+BIOS Version	BIOS バージョン
+BIOS build time	BIOS ビルドタイム
+BIOS in the file	ファイル内の BIOS
+BIOS on the board	ボード上の BIOS
+BIOS settings may go back to their defaults with a new BIOS. Note any you changed (boot order, RAID mode, virtualisation).	新しい BIOS では BIOS 設定が初期値に戻ることがあります。変更した設定（ブート順序、RAID モード、仮想化）を控えておいてください。
+BIOS update failed.	BIOSアップデートに失敗しました。
+BIOS upload failed.	BIOS のアップロードに失敗しました。
+BIOS version	BIOS バージョン
+BIOS written. The server uses it from its next start.	BIOS を書き込みました。サーバーは次回起動時からこの BIOS を使用します。
+BMC	BMC
+BMC Firmware	BMC ファームウェア
+BMC MAC address	BMC MACアドレス
+BMC Mode	BMC モード
+BMC Reset	BMC リセット
+BMC Setting	BMC 設定
+BMC Studio	BMC Studio
+BMC Studio Help	BMC Studio ヘルプ
+BMC cold reset requested, session will be terminated	BMC のコールドリセットを要求しました。セッションは終了します
+BMC configuration	BMC 設定
+BMC firmware	BMC ファームウェア
+BMC host name	BMC ホストネーム
+BMC key (KG)	BMC キー（KG）
+BMC stuck in update mode?	BMC がアップデートモードのままですか？
+BMC warm reset requested, session will be terminated	BMC のウォームリセットを要求しました。セッションは終了します
+BREAK	BREAK
+Back to the system	システムに戻る
+Battery OK	バッテリー正常
+Battery failed	バッテリー故障
+Battery run time	バッテリー稼働時間
+Baud Rate (bps)	ボーレート（bps）
+Before you start: save a configuration backup (Configuration Backup), and make sure someone can reach the server if the BMC does not come back.	開始前に: 設定のバックアップ（設定バックアップ）を保存し、BMC が復帰しない場合に誰かがサーバーにアクセスできるようにしておいてください。
+Bind DN	Bind DN
+Bind password	Bind パスワード
+Blinking	点滅
+Board Model	ボードモデル
+Board clock	ボードの時計
+Board time now	現在のボード時刻
+Boards without PMBus power supplies cannot show their readings here.	PMBus 電源を持たないボードでは、ここに値を表示できません。
+Boot Control	ブート制御
+Both are PEM text files. The key must not have a passphrase.	どちらも PEM テキストファイルです。秘密鍵にパスフレーズを設定しないでください。
+Both keys need 8+ characters with an upper-case letter, a lower-case letter and a digit.	どちらのキーも 8 文字以上で、大文字、小文字、数字を含める必要があります。
+Bring the console window to the front	コンソールウィンドウを前面に表示
+Browsers warn about this board's web page because its certificate is the factory one. BMC Studio can make a certificate for this board alone, put it on the board and trust it on this computer, so the page opens with a padlock.	このボードの証明書は工場出荷時のものなので、ブラウザーがこのボードの Web ページに警告を表示します。BMC Studio はこのボード専用の証明書を作成してボードに設定し、このコンピューターで信頼させることで、鍵マーク付きでページを開けるようにできます。
+Built	ビルド
+CONNECTED	接続済み
+CPLD Version	CPLD バージョン
+CPLD version	CPLD バージョン
+Callback	Callback
+Can't save to file! {error}	ファイルに保存できません！{error}
+Cancel	キャンセル
+Cancelled. Nothing was written.	キャンセルしました。何も書き込まれていません。
+Cancelled. The BMC restarted on its old firmware; nothing was written.	キャンセルしました。BMC は以前のファームウェアで再起動しました。何も書き込まれていません。
+Cancelled; the BMC is still starting. Give it a minute.	キャンセルしました。BMC はまだ起動中です。1 分ほどお待ちください。
+Cancelling the update on the board…	ボード上のアップデートをキャンセルしています…
+Cancelling: the BMC leaves update mode and restarts (about a minute)…	キャンセル中: BMC はアップデートモードを終了して再起動します（約 1 分）…
+Certificate (.pem, .cert)	証明書（.pem、.cert）
+Change mouse mode	マウスモードの変更
+Change the mouse mode? Close any open remote console and open it again to use it.	マウスモードを変更しますか？使用するには、開いているリモートコンソールを閉じて開き直してください。
+Change web ports	Web ポートの変更
+Changes to users are written to the board as you make them	ユーザーの変更は操作するたびにボードに書き込まれます
+Chassis Control	シャーシ制御
+Chassis Control failed	シャーシ制御に失敗しました
+Chassis Control: {verb} sent to {ip}	シャーシ制御: {verb} を {ip} に送信しました
+Chassis Identify	シャーシ識別
+Chassis Identify failed	シャーシ識別に失敗しました
+Chassis Identify: UID off ({ip})	シャーシ識別: UID オフ（{ip}）
+Chassis Identify: UID on ({ip})	シャーシ識別: UID オン（{ip}）
+Chassis Power	シャーシ電源
+Chassis intrusion cleared (sample system)	シャーシ侵入をクリアしました（サンプルシステム）
+Chassis intrusion cleared on {ip}	{ip} のシャーシ侵入をクリアしました
+Chassis power is OFF	シャーシ電源はオフです
+Chassis power is ON	シャーシ電源はオンです
+Checking that no other update is running…	他のアップデートが実行中でないことを確認しています…
+Choose .bin file…	.bin ファイルを選択…
+Choose BIOS file…	BIOS ファイルを選択…
+Choose IPMIView folder…	IPMIView フォルダーを選択…
+Choose the BIOS file first (step 2).	先に BIOS ファイルを選択してください（手順 2）。
+Choose your IPMIView folder	IPMIView フォルダーを選択してください
+Choose…	選択…
+Cipher Suite	暗号スイート
+Clear	クリア
+Clear Chassis Intrusion	シャーシ侵入のクリア
+Clear System Event Log done	システムイベントログのクリアが完了しました
+Clear alert	アラートのクリア
+Clear alert {n}? It stops sending.	アラート {n} をクリアしますか？送信が停止します。
+Clear the search	検索をクリア
+Clearing chassis intrusion	シャーシ侵入をクリアしています
+Clearing the event log	イベントログをクリアしています
+Click for 100 %	クリックで 100 %
+Click the screen to control it	画面をクリックして操作します
+Click to control this server	クリックしてこのサーバーを操作
+Clipboard	クリップボード
+Clock, time zone, NTP	時計、タイムゾーン、NTP
+Close	閉じる
+Close Other Sessions	他のセッションを閉じる
+Close Session	セッションを閉じる
+Close Window	ウィンドウを閉じる
+Close session	セッションを閉じる
+Close this session	このセッションを閉じる
+Communities cannot contain # or %.	コミュニティに # や % は使用できません。
+Community	コミュニティ
+Community, receivers (IPMI)	コミュニティ、受信先（IPMI）
+Configuration Backup	設定バックアップ
+Configuration loaded. The BMC restarts; wait about a minute and connect again.	設定を読み込みました。BMC が再起動します。約 1 分待ってから再接続してください。
+Confirm	確認
+Confirm Save	保存の確認
+Connect	接続
+Connect Drive	ドライブを接続
+Connect ISO	ISO を接続
+Connected · power off	接続済み · 電源オフ
+Connected · power on	接続済み · 電源オン
+Connecting…	接続中…
+Connection Timeout	接続タイムアウト
+Connection settings	接続設定
+Console	コンソール
+Console open	コンソール表示中
+Console options	コンソールオプション
+Console options (this board's console has none)	コンソールオプション（このボードのコンソールにはありません）
+Console output above is sample text from the demo BMC data.	上のコンソール出力はデモ用 BMC データのサンプルテキストです。
+Console redirection is stopped. Press Start to open the text console.	コンソールリダイレクションは停止しています。テキストコンソールを開くには［開始］を押してください。
+Console type	コンソールの種類
+Console users	コンソールユーザー
+Console window	コンソールウィンドウ
+Control allowed: click the screen to use it	操作可能: 画面をクリックして使用します
+Controlling the server  ·  {keys} releases	サーバーを操作中  ·  {keys} で解除
+Copied	コピーしました
+Copy	コピー
+Copy screen as picture	画面を画像としてコピー
+Cores (active)	コア（アクティブ）
+Could not clear the chassis intrusion	シャーシ侵入をクリアできませんでした
+Could not copy the screen: {e}	画面をコピーできませんでした: {e}
+Could not open a browser: {error}	ブラウザーを開けませんでした: {error}
+Could not open the console: {error}	コンソールを開けませんでした: {error}
+Could not read from the board: {e}	ボードから読み取れませんでした: {e}
+Could not read it: {e}	読み取れませんでした: {e}
+Could not read the board: {e}	ボードを読み取れませんでした: {e}
+Could not read the fan mode	ファンモードを読み取れませんでした
+Could not read the file: {error}	ファイルを読み取れませんでした: {error}
+Could not read the file: {e}	ファイルを読み取れませんでした: {e}
+Could not record: {e}	録画できませんでした: {e}
+Could not reset the BMC	BMC をリセットできませんでした
+Could not save it: {error}	保存できませんでした: {error}
+Could not save the groups: {e}	グループを保存できませんでした: {e}
+Could not save the network settings: {error}	ネットワーク設定を保存できませんでした: {error}
+Could not save the system list: {e}	システムリストを保存できませんでした: {e}
+Could not save the user: {e}	ユーザーを保存できませんでした: {e}
+Could not set the fan mode	ファンモードを設定できませんでした
+Could not take a picture through the console: {why}	コンソール経由で画像を取得できませんでした: {why}
+Could not write the file: {e}	ファイルを書き込めませんでした: {e}
+Critical	Critical
+Critical and above	Criticalレベル以上
+Ctrl+Shift+F5	Ctrl+Shift+F5
+Current	電流
+Current SEL Device Timestamp:	現在の SEL デバイスタイムスタンプ:
+Current certificate	現在の証明書
+Cut the server's power now, like holding its power button? Anything unsaved on it is lost.	電源ボタンを長押ししたときのように、サーバーの電源を今すぐ切断しますか？保存されていないデータは失われます。
+Cycle count	サイクル数
+DC 12 V output	DC 12 V 出力
+DHCPv6 Disabled	DHCPv6 無効
+DHCPv6 Stateful	DHCPv6 ステートフル
+DHCPv6 Stateless	DHCPv6 ステートレス
+DNS server	DNS サーバ
+DROP (block)	DROP（ブロック）
+Dark Appearance	ダークモード
+Date & Time	日付と時刻
+Date (year-month-day)	日付（年-月-日）
+Date and time saved.	日付と時刻を保存しました。
+Date/Time	日付/時間
+Daylight saving time	サマータイム
+Dedicated	専用
+Delete	削除
+Delete Group	グループの削除
+Delete Group…	グループの削除…
+Delete System	システムの削除
+Delete System…	システムの削除…
+Delete group	グループを削除
+Delete role group	Role Groupの削除
+Delete role group {n} ({name})?	Role Group {n}（{name}）を削除しますか？
+Delete rule	ルールを削除
+Delete rule {no}?	ルール {no} を削除しますか？
+Delete the group “{name}”?	グループ「{name}」を削除しますか？
+Delete the selected system	選択したシステムを削除
+Delete “{name}” from the list?	「{name}」をリストから削除しますか？
+Description	説明
+Device 1	デバイス 1
+Device 2	デバイス 2
+Device identity	デバイス識別情報
+Device name	デバイス名
+Device {number}	デバイス {number}
+Devices	デバイス
+Disabled	無効
+Disconnect	切断
+Discover IPMI Devices	IPMI デバイスの検出
+Discover IPMI Devices…	IPMI デバイスの検出…
+Discover IPMI devices on the network	ネットワーク上の IPMI デバイスを検出
+Discover devices	デバイスの検出
+Discovery finished: {count} found	検出完了: {count} 件見つかりました
+Do not close this window, power off the server or reset the BMC while it writes. A BIOS written halfway leaves the server unable to start.	書き込み中はこのウィンドウを閉じたり、サーバーの電源を切ったり、BMC をリセットしたりしないでください。BIOS の書き込みが途中で止まると、サーバーが起動できなくなります。
+Do not close this window, power off the server or reset the BMC while it writes. It takes about 5–10 minutes.	書き込み中はこのウィンドウを閉じたり、サーバーの電源を切ったり、BMC をリセットしたりしないでください。所要時間は約 5～10 分です。
+Documentation	ドキュメント
+Domain	ドメイン
+Domain controller {n}	ドメインコントローラー {n}
+Domain controllers must be IPv4 addresses.	ドメインコントローラーは IPv4 アドレスで指定してください。
+Done	完了
+Done. The BMC restarted with the new firmware; connect again.	完了しました。BMC は新しいファームウェアで再起動しました。再接続してください。
+Done. The BMC restarted; sign in again to see the new version.	完了しました。BMC が再起動しました。新しいバージョンを確認するには再度サインインしてください。
+Double-click for Group Management · right-click for more	ダブルクリックでグループ管理 · 右クリックでその他
+Double-click the system in the sidebar and sign in with the BMC's user name and password.	サイドバーのシステムをダブルクリックし、BMC のユーザー名とパスワードでサインインしてください。
+Double-click to open · right-click for more	ダブルクリックで開く · 右クリックでその他
+Download the BIOS for this exact board from Supermicro and unzip it. The image is the large file (often named like the board, e.g. X10DRi9.B22, or ending in .rom/.bin).	このボード専用の BIOS を Supermicro からダウンロードして解凍してください。イメージはサイズの大きいファイルです（多くはボード名に似た名前、例: X10DRi9.B22、または .rom/.bin で終わる名前）。
+Download the BMC firmware for this exact board from Supermicro, unzip it and choose the .bin file.	このボード専用の BMC ファームウェアを Supermicro からダウンロードし、解凍して .bin ファイルを選択してください。
+Downloads the BMC's settings as a .bin file.	BMC の設定を .bin ファイルとしてダウンロードします。
+Drive 1 stopped	ドライブ 1 を停止しました
+Drive redirection	ドライブのリダイレクション
+Duplicated Group name!	グループ名が重複しています！
+Duplicated System name!	システム名が重複しています！
+Dynamic DNS	ダイナミックDNS
+Dynamic DNS settings sent; the values below are what the board now holds.	ダイナミックDNSの設定を送信しました。以下はボードに現在保存されている値です。
+E-mail to	メール送信先
+Each power supply slot: its state, input and output, temperatures and fans.	各電源スロット: 状態、入力と出力、温度、ファン。
+Each sensor's readings since this session connected (up to a day).	このセッションの接続以降の各センサー値（最大 1 日分）。
+Edit	編集
+Edit Group…	グループの編集…
+Edit macros…	マクロの編集…
+Eject request	取り出し要求
+Enabled	有効
+Encryption	暗号化
+Enter 0 to 30.	0～30 を入力してください。
+Enter Full Screen	全画面表示にする
+Enter a group name	グループ名を入力してください
+Enter at least one NTP server, or turn NTP off.	NTP サーバを 1 つ以上入力するか、NTP をオフにしてください。
+Enter at least one domain controller.	ドメインコントローラーを 1 つ以上入力してください。
+Enter both communities.	両方のコミュニティを入力してください。
+Enter the DNS server's IPv4 address.	DNS サーバの IPv4 アドレスを入力してください。
+Enter the LDAP server's IPv4 address.	LDAP サーバの IPv4 アドレスを入力してください。
+Enter the RADIUS server's IPv4 address.	RADIUS サーバの IPv4 アドレスを入力してください。
+Enter the SMTP server's name or address.	SMTP サーバの名前またはアドレスを入力してください。
+Enter the bind DN and the search base.	Bind DN と検索ベースを入力してください。
+Enter the group name and domain (no spaces or symbols such as , ; @ #).	グループ名とドメインを入力してください（スペースや , ; @ # などの記号は使用できません）。
+Enter the host name (1 to 63 characters).	ホストネームを入力してください（1～63 文字）。
+Enter the password to connect.	接続するにはパスワードを入力してください。
+Enter the shared secret (up to 31 characters, without # or %).	共有シークレットを入力してください（31 文字以内、# と % は使用不可）。
+Enter the syslog server's IPv4 address.	Syslog サーバの IPv4 アドレスを入力してください。
+Enter the user domain (no spaces or symbols such as , ; @ #).	ユーザードメインを入力してください（スペースや , ; @ # などの記号は使用できません）。
+Entering update mode…	アップデートモードに入っています…
+Error	エラー
+Event	イベント
+Event Log	イベントログ
+Event Log Export done: {path}	イベントログのエクスポートが完了しました: {path}
+Event Type	イベントタイプ
+Event level	イベントレベル
+Every port must be a number from 1 to 65535.	ポートはすべて 1～65535 の数値で指定してください。
+Examples: Ctrl+Shift+Esc, Ctrl+Alt+F2, Win+R, Alt+SysRq+B	例: Ctrl+Shift+Esc、Ctrl+Alt+F2、Win+R、Alt+SysRq+B
+FAN Control	ファン制御
+FRU	FRU
+Factory Default	初期値に戻す
+Factory defaults restored. The BMC restarts; wait about a minute and connect again (its address may have changed).	工場出荷時設定に戻しました。BMC が再起動します。約 1 分待ってから再接続してください（アドレスが変わっている場合があります）。
+Failed login attempt lockout threshold	ログイン失敗によるロックアウトのしきい値
+Failed login counter reset	ログイン失敗カウンターのリセット
+Failover	フェイルオーバー
+Fan	ファン
+Fan Mode	ファンモード
+Fan mode set to {mode}	ファンモードを {mode} に設定しました
+Fan mode set to {mode} on {ip}	{ip} のファンモードを {mode} に設定しました
+Fan mode: {mode}	ファンモード: {mode}
+Fans	ファン
+File	ファイル
+Fill in the date and time with numbers.	日付と時刻を数値で入力してください。
+Fill in the network this computer is on	このコンピューターが接続しているネットワークを入力してください
+Finds server management controllers (BMCs) that answer IPMI on UDP port 623.	UDP ポート 623 で IPMI に応答するサーバー管理コントローラー（BMC）を検出します。
+Finishing the recording…	録画を終了しています…
+Firmware	ファームウェア
+Firmware Revision	ファームウェアのリビジョン
+Firmware Update	ファームウェアアップデート
+Firmware build time	ファームウェアビルドタイム
+Firmware revision	ファームウェアのリビジョン
+Fit	フィット
+Fit the picture to the window	画像をウィンドウに合わせる
+Floppy Image Upload / Drive Redirection	フロッピーイメージのアップロード / ドライブのリダイレクション
+Floppy image	フロッピーイメージ
+Floppy request	フロッピー要求
+Follow live (every 2 s)	ライブ追従（2 秒ごと）
+For Advanced User. Select Following Protocols based on HW and FW	上級ユーザー向け。HW と FW に応じて以下のプロトコルを選択してください
+For example 192.168.20.0/24 for a whole network, or 192.168.20.5/32 for one computer.	例: ネットワーク全体なら 192.168.20.0/24、1 台のコンピューターなら 192.168.20.5/32。
+Force Off	強制オフ
+Force Off failed	強制オフに失敗しました
+Force Off needs the IPMI connection (Login).	強制オフには IPMI 接続（ログイン）が必要です。
+Free Space:	空き容量:
+From	開始
+Full	フル
+Full screen (press again to leave)	全画面表示（もう一度押すと終了）
+Gateway	ゲートウェイ
+Gateway IP	ゲートウェイ IP
+General	一般
+General Info	一般情報
+Get	取得
+Get Chassis Power state succeeded	シャーシ電源状態の取得に成功しました
+Get Device ID failed: {error}	デバイス ID の取得に失敗しました: {error}
+Get Device ID succeeded	デバイス ID の取得に成功しました
+Get IPMIView (free, from Supermicro)	IPMIView を入手（無料、Supermicro 提供）
+Get LAN Configuration Parameters succeeded	LAN 設定パラメーターの取得に成功しました
+Get SEL Entry: 1 succeeded	SEL エントリの取得: 1 成功しました
+Get SEL Info succeeded	SEL 情報の取得に成功しました
+Getting started	はじめに
+Good to know	知っておくと便利なこと
+Graphic view	グラフィック表示
+Group	グループ
+Group Management	グループ管理
+Group Management…	グループ管理…
+Group Name	グループ名
+Group added	グループを追加しました
+Group added.	グループを追加しました。
+Group deleted.	グループを削除しました。
+Group domain	グループドメイン
+Group name	グループ名
+Group saved	グループを保存しました
+Group saved.	グループを保存しました。
+Group systems in the sidebar to watch many servers at once.	サイドバーでシステムをグループ化すると、多数のサーバーを一度に監視できます。
+Group {name} deleted	グループ {name} を削除しました
+Group {n}	グループ {n}
+Group {n} (empty: fill in to add)	グループ {n}（空: 入力すると追加されます）
+Groups	グループ
+HTTPS is going off or moving from port 443. The BMC's web page and this app's System, Maintenance and web settings pages stop working until it is back on 443. Continue?	HTTPS がオフになるか、ポート 443 から変更されます。443 に戻すまで、BMC の Web ページと、このアプリのシステム、メンテナンス、Web 設定の各ページが動作しなくなります。続行しますか？
+HW : BMC2,  FW : IPMI 2.0 Standard RMCP+	HW : BMC2,  FW : IPMI 2.0 Standard RMCP+
+HW : BMC2,  FW : IPMI 2.0 non-RMCP+	HW : BMC2,  FW : IPMI 2.0 non-RMCP+
+HW : BMCB,  FW : IPMI 1.5	HW : BMCB,  FW : IPMI 1.5
+Hardware	ハードウェア
+Health event	ヘルスイベント
+Heavy IO	Heavy IO
+Help	ヘルプ
+Hide BMC Studio	BMC Studio を隠す
+Hide Others	ほかを隠す
+Hide inactive item	非アクティブな項目を隠す
+High	高
+High Limit	上限値
+Highest	最高
+Highest peak	最高ピーク
+History	履歴
+Hold down	押し続ける
+Host is off	ホストはオフです
+Host is on	ホストはオンです
+Hostname	ホストネーム
+Hosts	ホスト
+Hot replaceable	ホットスワップ対応
+Hours go up to 23, minutes and seconds up to 59.	時は 23 まで、分と秒は 59 まで入力できます。
+How long BMC Studio waits for a board to answer, and how often it asks again.	ボードの応答を BMC Studio が待つ時間と、再試行の間隔です。
+How long the BMC's web page stays signed in while nobody uses it.	操作がないときに BMC の Web ページがサインイン状態を保つ時間です。
+How the remote console moves the server's mouse. Absolute suits Windows and recent Linux desktops; relative suits older Linux; single mouse hides the second pointer.	リモートコンソールでサーバーのマウスを動かす方式です。Absolute は Windows と最近の Linux デスクトップ向け、Relative は古い Linux 向け、Single Mouse は 2 つ目のポインターを隠します。
+IMA / floppy limit	IMA / フロッピー制限
+IP Access Control	IPアクセスコントロール
+IP Address	IPアドレス
+IP access control	IPアクセスコントロール
+IP access control turned off.	IPアクセスコントロールをオフにしました。
+IP access control turned on.	IPアクセスコントロールをオンにしました。
+IP address	IPアドレス
+IPMI Device	IPMI デバイス
+IPMI Protocol for	IPMI プロトコル（対象）
+IPMI Revision	IPMI リビジョン
+IPMI Security	IPMI セキュリティ
+IPMI Security…	IPMI セキュリティ…
+IPMI Version	IPMI バージョン
+IPMI firmware	IPMI ファームウェア
+IPMI security settings updated	IPMI セキュリティ設定を更新しました
+IPMIView folder	IPMIView フォルダー
+IPv6 Address	IPv6 アドレス
+ISO 9660 block	ISO 9660 ブロック
+If an earlier update stopped halfway, the BMC stays in update mode until it restarts. A reset brings it back with the firmware it had.	以前のアップデートが途中で止まった場合、BMC は再起動するまでアップデートモードのままになります。リセットすると、元のファームウェアで復帰します。
+In group {name} ({count})	グループ {name} 内（{count}）
+In the file	ファイル内
+Info	情報
+Information	Information
+Information and above	Informationレベル以上
+Install new BMC firmware	新しい BMC ファームウェアのインストール
+Installed now	現在インストール済み
+Installs new BMC firmware with the board's own steps: the BMC goes into update mode, checks the file, writes it and restarts. The server itself keeps running.	ボード独自の手順で新しい BMC ファームウェアをインストールします: BMC がアップデートモードに入り、ファイルを確認して書き込み、再起動します。サーバー自体は動作し続けます。
+Interface	インターフェース
+Item	項目
+Its {n} systems stay in BMC Studio; only the group goes.	所属する {n} 台のシステムは BMC Studio に残ります。削除されるのはグループのみです。
+Join Group	グループに参加
+KVM Console	KVM コンソール
+KVM console closed	KVM コンソールを閉じました
+Keep in step with NTP servers	NTP サーバと同期する
+Keep the BMC's settings (network, users, alerts)	BMC の設定を保持する（ネットワーク、ユーザー、アラート）
+Keep the sensor records (SDR)	センサーレコードを保持する（SDR）
+Key accepted. The licensed features are now available.	キーが受け入れられました。ライセンス機能が使用できるようになりました。
+Key combinations you send often, for the Keys menu.	［キー］メニュー用の、よく送信するキーの組み合わせです。
+Key sent, but the board's answer does not say whether it was accepted. The licensed features appear once it is.	キーを送信しましたが、ボードの応答からは受け入れられたかどうか分かりません。受け入れられるとライセンス機能が表示されます。
+Keyboard and mouse are back on this computer	キーボードとマウスがこのコンピューターに戻りました
+Keys	キー
+LAN Config	LAN 設定
+LAN Interface	LANインターフェース
+LAN{lan} MAC address	LAN{lan} MACアドレス
+LDAP	LDAP
+LDAP settings saved.	LDAP の設定を保存しました。
+Language changed	言語を変更しました
+Last	前回
+Last day	過去 1 日
+Last hour	過去 1 時間
+Last week	過去 1 週間
+Later	後で
+Launch KVM Console	KVM コンソールを起動
+Layout Configuration saved	レイアウト設定を保存しました
+Leave the IP empty for e-mail only, or the e-mail empty for a trap only.	メールのみの場合は IP を空欄に、トラップのみの場合はメールを空欄にしてください。
+Leave user name and password empty for a server without sign-in.	サインイン不要のサーバーの場合は、ユーザー名とパスワードを空欄にしてください。
+Leaving update mode: the BMC restarts…	アップデートモードを終了しています: BMC が再起動します…
+Left Alt	左 Alt
+Left Windows key	左 Windows キー
+Legacy PXE	レガシー PXE
+Lets people sign in to the BMC through a RADIUS server. Only one of LDAP, Active Directory and RADIUS can be on.	RADIUS サーバ経由で BMC にサインインできるようにします。LDAP、アクティブディレクトリ、RADIUS のうち有効にできるのは 1 つだけです。
+Lets people sign in to the BMC with their LDAP account. Only one of LDAP, Active Directory and RADIUS can be on.	LDAP アカウントで BMC にサインインできるようにします。LDAP、アクティブディレクトリ、RADIUS のうち有効にできるのは 1 つだけです。
+Lets people sign in with their Windows domain account. Role groups decide what each AD group may do.	Windows ドメインアカウントでサインインできるようにします。各 AD グループに許可する操作は Role Group で決まります。
+Level	レベル
+Licence	ライセンス
+License	ライセンス
+Light Appearance	ライトモード
+Link	リンク
+Linux function keys	Linux ファンクションキー
+Liquid	液冷
+Load the settings from {name}? The BMC restarts and may come back on another address.	{name} から設定を読み込みますか？BMC が再起動し、別のアドレスで復帰する場合があります。
+Loading BMC Setting Information done	BMC 設定情報の読み込みが完了しました
+Loads settings from a .bin file saved earlier. The BMC restarts afterwards and may come back on another address.	以前保存した .bin ファイルから設定を読み込みます。その後 BMC が再起動し、別のアドレスで復帰する場合があります。
+Local drive connected for redirection	リダイレクション用にローカルドライブを接続しました
+Locking the board for the update…	アップデートのためにボードをロックしています…
+Log in on the Login page first.	先にログインページでログインしてください。
+Login	ログイン
+Login ID	ログイン ID
+Logout	ログアウト
+Logout successful	ログアウトしました
+Looking for IPMI devices…	IPMI デバイスを検索しています…
+Low	低
+Low Limit	下限値
+Lower quality needs less bandwidth on slow links	低品質ほど低速回線で必要な帯域幅が少なくなります
+Lowest	最低
+Lowest peak	最低ピーク
+MAC Address	MACアドレス
+MAC address	MACアドレス
+MIT License	MIT ライセンス
+Made by {author}	作成: {author}
+Made by {author} · 	作成: {author} · 
+Mail server for alerts	アラート用メールサーバ
+Maintenance	メンテナンス
+Maintenance event	メンテナンスイベント
+Make a new one	新規作成
+Make it trusted	信頼済みにする
+Make the web page trusted	Web ページを信頼済みにする
+Making the certificate, putting it on the board and waiting for the BMC to restart…	証明書を作成してボードに設定し、BMC の再起動を待っています…
+Manage	管理
+Manage Supermicro server BMCs: power, sensors, event log, remote console, virtual media, settings and firmware.	Supermicro サーバーの BMC を管理: 電源、センサー、イベントログ、リモートコンソール、バーチャルメディア、設定、ファームウェア。
+Manufacturer	メーカー
+Max power	最大電力
+Max speed	最大速度
+Maximum	最大
+May do	許可する操作
+Media Limits (from the original)	メディア制限（オリジナルから）
+Media classes	メディアクラス
+Medium	中
+Memory ({n} modules)	メモリ（{n} モジュール）
+Message	メッセージ
+Minimize	最小化
+Minimum	最小
+Minimum and maximum	最小と最大
+Modify Group…	グループの変更…
+Modify System…	システムの変更…
+Module	モジュール
+Monitor and control your servers over IPMI 2.0 / 1.5 LAN	IPMI 2.0 / 1.5 LAN 経由でサーバーを監視・制御
+More combinations	その他の組み合わせ
+Most operating systems stop or restart on an NMI.	ほとんどのオペレーティングシステムは NMI を受けると停止または再起動します。
+Motherboard	マザーボード
+Mount	マウント
+Mount request	マウント要求
+Mounting {share} (up to {secs} s)…	{share} をマウントしています（最大 {secs} 秒）…
+Mouse Mode	マウスモード
+Mouse mode saved. Reopen the remote console to use it.	マウスモードを保存しました。使用するにはリモートコンソールを開き直してください。
+N/A	N/A
+NMI	NMI
+NMI sent.	NMI を送信しました。
+Needs the board's licence	ボードのライセンスが必要です
+Needs the licence (step 1).	ライセンスが必要です（手順 1）。
+Network	ネットワーク
+Network Privileges	ネットワーク権限
+Network privileges	ネットワーク権限
+Network settings saved	ネットワーク設定を保存しました
+Network settings saved. The BMC now answers on {ip}; add it under that address.	ネットワーク設定を保存しました。BMC は現在 {ip} で応答します。そのアドレスで追加してください。
+New Group…	新しいグループ…
+New Password	新しいパスワード
+New Privilege	新しい権限
+New System…	新しいシステム…
+New firmware	新しいファームウェア
+New group	新しいグループ
+New rule	新しいルール
+Next Boot Option	次回のブートオプション
+No Access	No Access
+No BIOS firmware ID ($FID) in this file: it is not an AMI BIOS image. Use the BIOS file from Supermicro's download for this board.	このファイルには BIOS ファームウェア ID（$FID）がないため、AMI BIOS イメージではありません。Supermicro からダウンロードしたこのボード用の BIOS ファイルを使用してください。
+No ISO image selected	ISO イメージが選択されていません
+No access	アクセスなし
+No answer from the BMC for a long time. Do not cut the power; wait, then check whether it comes back.	BMC から長時間応答がありません。電源を切らずに待ち、復帰するかどうかを確認してください。
+No floppy image selected	フロッピーイメージが選択されていません
+No groups yet	グループはまだありません
+No media	メディアなし
+No picture to copy yet	コピーできる画像がまだありません
+No picture to save yet	保存できる画像がまだありません
+No picture yet.	まだ画像がありません。
+No rules yet.	ルールはまだありません。
+No sensors of this kind	この種類のセンサーはありません
+No system open	開いているシステムはありません
+No systems in this group yet. Select one under Show all, then Edit → Join Group.	このグループにはまだシステムがありません。［すべて表示］でシステムを選択し、編集 → グループに参加 を実行してください。
+No.	No.
+Non-recoverable	Non-recoverable
+None	なし
+None yet	まだありません
+Not activated	未登録
+Not affiliated with Super Micro Computer, Inc.	Super Micro Computer, Inc. とは関係ありません。
+Not affiliated with or endorsed by Super Micro Computer, Inc.	Super Micro Computer, Inc. とは関係がなく、同社の承認も受けていません。
+Not connected	未接続
+Not enough history yet	履歴がまだ十分にありません
+Not now: the BIOS is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.	現在は実行できません: BIOS を書き込み中です。誤って中断されないよう、アップデートが完了するまで電源、リセット、設定はロックされています。
+Not now: the BMC firmware is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.	現在は実行できません: BMC ファームウェアを書き込み中です。誤って中断されないよう、アップデートが完了するまで電源、リセット、設定はロックされています。
+Not read yet (press Refresh)	未取得（［リフレッシュ］を押してください）
+Not saved.	保存されていません。
+Not signed in	サインインしていません
+Now	現在
+OFF	OFF
+OK	OK
+ON	ON
+Obtain an IP address automatically (use DHCP)	IP アドレスを自動的に取得する（DHCP を使用）
+Off	オフ
+On	オン
+On the board now	現在ボード上
+On the board until {until}, but not trusted on this computer yet.	{until} までボード上で有効ですが、このコンピューターではまだ信頼されていません。
+On-screen keyboard	スクリーンキーボード
+Only the remote console of some older boards asks for it; everything else works without it. If you have IPMIView 2.25 or later, choose its folder once and BMC Studio keeps a copy.	一部の古いボードのリモートコンソールでのみ必要です。それ以外はなくても動作します。IPMIView 2.25 以降をお持ちの場合は、一度そのフォルダーを選択すると BMC Studio がコピーを保持します。
+Open File	ファイルを開く
+Open License	ライセンスを開く
+Open in its own window	専用ウィンドウで開く
+Open the KVM Console page for the live screen.	ライブ画面は KVM コンソールページを開いてください。
+Open the board's own web page in the browser, already signed in	ボード自身の Web ページをサインイン済みの状態でブラウザーで開く
+Open the console in its own window	コンソールを専用ウィンドウで開く
+Open web interface	Web インターフェースを開く
+Opened the web interface of {host}, signing in as {user}	{host} の Web インターフェースを開き、{user} としてサインインしています
+Opened {url} in the browser (no saved password, so sign in there)	{url} をブラウザーで開きました（保存済みパスワードがないため、そちらでサインインしてください）
+Opening the board's BIOS update page…	ボードの BIOS アップデートページを開いています…
+Opening the console on {host}:{port}…	{host}:{port} のコンソールを開いています…
+Opening the text console on {host}…	{host} のテキストコンソールを開いています…
+Operator	Operator
+Optimal	最適
+Or load your own certificate	または独自の証明書を読み込む
+Other	その他
+Over SSL	SSL 経由
+Over SSL (LDAPS)	SSL 経由（LDAPS）
+PEM file	PEM ファイル
+POST code	POST コード
+PS 1	PS 1
+PS 2	PS 2
+PSU	PSU
+PUE2 Opt	PUE2 Opt
+PUE3 Opt	PUE3 Opt
+Parameter	パラメーター
+Part number	パーツナンバー
+Password	パスワード
+Password Confirm	パスワードの確認
+Past 24 h	過去 24 時間
+Past 7 days	過去 7 日間
+Paste	貼り付け
+Paste clipboard text	クリップボードのテキストを貼り付け
+Paste or write a command, a password…	コマンドやパスワードなどを貼り付けるか入力…
+Path to Image	イメージのパス
+Pause screen updates (the board stops sending video)	画面更新を一時停止（ボードは映像の送信を停止します）
+Pick a page at the top: sensors, event log, remote console, maintenance and more.	上部からページを選択してください: センサー、イベントログ、リモートコンソール、メンテナンスなど。
+Picture quality	画質
+Policy	ポリシー
+Port	ポート
+Port already in use on the board: {ports}. Nothing was changed.	ボード上で既に使用中のポートです: {ports}。何も変更していません。
+Ports	ポート
+Ports saved. If the web ports changed, the BMC's web server is restarting.	ポートを保存しました。Web ポートを変更した場合、BMC の Web サーバーが再起動中です。
+Post Snooping	POST Snooping
+Power	電源
+Power Consumption	消費電力
+Power Control	パワーコントロール
+Power Cycle	パワーサイクル
+Power Down	パワーダウン
+Power ON	パワーオン
+Power Off	パワーオフ
+Power On	パワーオン
+Power State	電源状態
+Power Status: 	電源ステータス: 
+Power Supplies	電源装置
+Power Supply	電源供給
+Power control	電源制御
+Power control needs a real board.	電源制御には実機のボードが必要です。
+Power drawn by the whole server, as the board measures it. Updated every minute.	ボードが測定したサーバー全体の消費電力です。1 分ごとに更新されます。
+Power failed	電源障害
+Power off (immediate)	パワーオフ（即時）
+Power on	パワーオン
+Power supplies ({n})	電源装置（{n}）
+Powering on the server.	サーバーをパワーオンしています。
+Present	実装済み
+Press Enter at the end	最後に Enter を押す
+Press {keys} to release the keyboard and mouse	{keys} を押すとキーボードとマウスを解放します
+Primary NTP server	優先順位1のNTPサーバ
+Print Screen	Print Screen
+Privacy	プライバシー
+Privacy key	プライバシーキー
+Private key (.pem)	秘密鍵（.pem）
+Privilege: {privilege}	権限: {privilege}
+Processor	プロセッサー
+Processors ({n})	プロセッサー（{n}）
+Processors, memory, parts	プロセッサー、メモリ、部品
+Product	製品
+Product key	プロダクトキー
+Put every BMC setting back	BMC の全設定を元に戻す
+Put the console back into the KVM Console tab	コンソールを KVM コンソールタブに戻す
+Puts every BMC setting back as it left the factory: network, users, alerts, everything.	BMC のすべての設定（ネットワーク、ユーザー、アラートなど）を工場出荷時の状態に戻します。
+Query	クエリー
+Query done ({count} systems)	クエリー完了（{count} システム）
+Quit BMC Studio	BMC Studio を終了
+RADIUS	RADIUS
+RADIUS settings saved.	RADIUS 設定を保存しました。
+RMCP Port	RMCPポート
+RMCP+ Encryption	RMCP+ 暗号化
+Re-plug keyboard and mouse	キーボードとマウスを再接続
+Re-plugged the virtual keyboard and mouse	仮想キーボードとマウスを再接続しました
+Read again	再読み込み
+Read {n} events from the board	ボードから {n} 件のイベントを読み込みました
+Read {n} sensors from the board	ボードから {n} 個のセンサーを読み込みました
+Read {n} user slots from the board	ボードから {n} 個のユーザースロットを読み込みました
+Read-only community	読み取り専用コミュニティ
+Read-write community	読み書きコミュニティ
+Reading	値
+Reading FRU data done	FRU データの読み込み完了
+Reading FRU data done ({n} areas)	FRU データの読み込み完了（{n} エリア）
+Reading from the board…	ボードから読み込み中…
+Reading sensor values…	センサー値を読み込み中…
+Reading the configuration from the board…	ボードから設定を読み込み中…
+Reading the fan mode	ファンモードを読み込み中
+Reading virtual media status…	バーチャルメディアのステータスを読み込み中…
+Reading…	読み込み中…
+Recent Entry Added:	最新エントリー追加日時:
+Recent Entry Erased:	最新エントリー消去日時:
+Record the screen to a movie (Movies folder)	画面を動画に録画（ムービーフォルダ）
+Recording not saved: {e}	録画を保存できませんでした: {e}
+Recording saved to {path}	録画を {path} に保存しました
+Recording to {path}	{path} に録画中
+Refresh	リフレッシュ
+Refresh Now	今すぐリフレッシュ
+Refresh done	リフレッシュ完了
+Refresh every	リフレッシュ間隔
+Refresh picture	画像をリフレッシュ
+Refresh virtual media status	バーチャルメディアのステータスをリフレッシュ
+Refreshing sensors' status completed	センサーステータスのリフレッシュが完了しました
+Refreshing sensors' status completed ({n} sensors)	センサーステータスのリフレッシュが完了しました（{n} 個のセンサー）
+Register the BMC's name	BMC の名前を登録
+Registers the BMC's name with a DNS server that takes dynamic updates, optionally signed with a TSIG key.	動的更新を受け付ける DNS サーバに BMC の名前を登録します。TSIG キーで署名することもできます。
+Relative	相対
+Relative (other Linux)	相対（その他の Linux）
+Release date	リリース日
+Reload Configuration	設定の再読み込み
+Reload configuration done	設定の再読み込み完了
+Remaining energy	残りエネルギー
+Remember ID and password	ID とパスワードを記憶する
+Remote Console Reset	リモートコンソールのリセット
+Remote console (iKVM)	リモートコンソール（iKVM）
+Remote console mouse	リモートコンソールのマウス
+Remote console preview	リモートコンソールプレビュー
+Remove	削除
+Remove from Group	グループから削除
+Remove from {gname}	{gname} から削除
+Replace certificate	証明書を置き換え
+Replace the BMC's SSL certificate with these files? Its web server restarts with the new one.	BMC の SSL 証明書をこれらのファイルで置き換えますか？ Web サーバは新しい証明書で再起動します。
+Replace the board's certificate with a new one made for {host}? The BMC then restarts to use it (about two minutes; the server itself keeps running, and this app reconnects).{how}	ボードの証明書を {host} 用に作成した新しい証明書で置き換えますか？ その後 BMC が再起動して新しい証明書を使用します（約 2 分。サーバ本体は動作を続け、このアプリは再接続します）。{how}
+Report a Problem…	問題を報告…
+Report a problem	問題を報告
+Request Confirmation	確認のお願い
+Requires SFT-OOB-LIC or SFT-DCMS-Single on the target device	対象デバイスに SFT-OOB-LIC または SFT-DCMS-Single が必要です
+Reserved	予約済み
+Reset	リセット
+Reset BMC	BMCリセット
+Reset remote console	リモートコンソールをリセット
+Reset the server now? Unsaved work on it is lost.	今すぐサーバをリセットしますか？ サーバ上の保存されていない作業は失われます。
+Resets the warning the board keeps after the case was opened.	ケースが開けられた後にボードが保持している警告をリセットします。
+Resetting the BMC	BMC をリセット中
+Resetting…	リセット中…
+Restart BMC	BMC を再起動
+Restart KVM, mouse, virtual media	KVM、マウス、バーチャルメディアを再起動
+Restart the BMC now? It leaves update mode and is unreachable for about a minute. The server keeps running.	今すぐ BMC を再起動しますか？ アップデートモードを終了し、約 1 分間接続できなくなります。サーバは動作を続けます。
+Restart the management controller	管理コントローラを再起動
+Restart the management controller now? It will be unreachable for about a minute.	今すぐ管理コントローラを再起動しますか？ 約 1 分間接続できなくなります。
+Restart the server	サーバを再起動
+Restart the server immediately? Unsaved work on it is lost.	今すぐサーバを再起動しますか？ サーバ上の保存されていない作業は失われます。
+Restart the server now to start using the new BIOS, or later at a time that suits you.	新しい BIOS を使用するには、今すぐ、または都合のよいときにサーバを再起動してください。
+Restart the server now? Anything running on it stops at once (like pressing the reset button).	今すぐサーバを再起動しますか？ 実行中のものはすべて即座に停止します（リセットボタンを押すのと同じです）。
+Restarting the BMC…	BMC を再起動中…
+Restarts the management controller. The server itself keeps running.	管理コントローラを再起動します。サーバ本体は動作を続けます。
+Restarts the remote console (KVM), its keyboard and mouse, and virtual media. Use it when the console picture freezes or the mouse stops.	リモートコンソール（KVM）、そのキーボードとマウス、バーチャルメディアを再起動します。コンソール画面が固まったときやマウスが動かなくなったときに使用します。
+Restore	リストア
+Restore configuration	設定のリストア
+Restore defaults	デフォルトに戻す
+Restore factory defaults	工場出荷時の設定に戻す
+Restore from file…	ファイルからリストア…
+Restoring…	リストア中…
+Resume screen updates	画面の更新を再開
+Revision	リビジョン
+Right Alt (AltGr)	右 Alt（AltGr）
+Right Windows key	右 Windows キー
+Role groups	Role Group
+Rule deleted.	ルールを削除しました。
+Rule saved.	ルールを保存しました。
+Rule {no}	ルール {no}
+Rules ({n} of 10)	ルール（{n} / 10）
+Rules that allow (ACCEPT) or block (DROP) addresses from reaching the BMC, checked in order. Anything no rule matches is let in.	BMC へのアクセスを許可（ACCEPT）またはブロック（DROP）するアドレスのルールで、上から順にチェックされます。どのルールにも一致しないアドレスは許可されます。
+SAME VERSION	同じバージョン
+SEL Information	SEL 情報
+SEL Version:	SEL バージョン:
+SIM (WA) module	SIM (WA) モジュール
+SMC RAKP disabled. The session will be terminated.	SMC RAKP を無効にしました。セッションは終了します。
+SMC RAKP enabled. The session will be terminated.	SMC RAKP を有効にしました。セッションは終了します。
+SMTP	SMTP
+SMTP server	SMTPサーバ
+SMTP settings saved. Send a test from Alerts to check them.	SMTP 設定を保存しました。アラートからテストを送信して確認してください。
+SNMP Agent	SNMP エージェント
+SNMP Trap Receivers	SNMP トラップレシーバー
+SNMP Traps	SNMP トラップ
+SNMP settings saved.	SNMP 設定を保存しました。
+SNMP trap to (IP)	SNMP トラップ送信先（IP）
+SNMP v3 needs a user name.	SNMP v3 にはユーザ名が必要です。
+SOL Enable/Disable	SOL 有効/無効
+SOL Privileges	SOL 権限
+SOL Successful	SOL 成功
+SOL disabled for user {id}	ユーザー {id} の SOL を無効にしました
+SOL enabled for user {id}	ユーザー {id} の SOL を有効にしました
+SOL privileges	SOL 権限
+SSL Certificate	SSL証明書
+Sample system: sign in with ADMIN / ADMIN.	サンプルシステム: ADMIN / ADMIN でサインインしてください。
+Sample system: the values are examples and Save needs a real board.	サンプルシステム: 値は例であり、保存には実際のボードが必要です。
+Sample system: these actions need a real board.	サンプルシステム: これらの操作には実際のボードが必要です。
+Save	保存
+Save Configuration	設定の保存
+Save Layout	レイアウトを保存
+Save a screenshot to Pictures	スクリーンショットをピクチャに保存
+Save certificate…	証明書を保存…
+Save configuration successfully	設定を保存しました
+Save group	グループを保存
+Save or restore all BMC settings	すべての BMC 設定の保存またはリストア
+Save rule	ルールを保存
+Save to file…	ファイルに保存…
+Saved to {saved}	{saved} に保存しました
+Saved {bytes} bytes to {path}	{bytes} バイトを {path} に保存しました
+Saves all BMC settings to a file on this computer, or loads them back from one.	すべての BMC 設定をこのコンピュータ上のファイルに保存するか、ファイルから読み込みます。
+Saving writes the network settings to the board; a new address or DHCP can end this session. Press Confirm Save to go ahead.	保存するとネットワーク設定がボードに書き込まれます。アドレスの変更や DHCP によってこのセッションが切断される場合があります。続行するには「保存の確認」を押してください。
+Saving…	保存中…
+Screen copied to the clipboard ({width}×{height})	画面をクリップボードにコピーしました（{width}×{height}）
+Screenshot failed: {e}	スクリーンショットに失敗しました: {e}
+Screenshot saved to {p}	スクリーンショットを {p} に保存しました
+Search base	検索ベース
+Search events	イベントを検索
+Search systems	システムを検索
+Secondary NTP server	優先順位2のNTPサーバ
+Select a floppy image (max 1.44MB)	フロッピーイメージを選択（最大 1.44MB）
+Select a system in the list first	先にリストからシステムを選択してください
+Select a system in the sidebar first	先にサイドバーからシステムを選択してください
+Select one of your groups first (IPMI Domain holds every system and can't be changed)	先に作成したグループを選択してください（IPMI Domain にはすべてのシステムが含まれ、変更できません）
+Select one of your groups first (IPMI Domain holds every system and can't be deleted)	先に作成したグループを選択してください（IPMI Domain にはすべてのシステムが含まれ、削除できません）
+Send HTTP visitors to HTTPS	HTTP のアクセスを HTTPS に転送
+Send NMI	NMI を送信
+Send a diagnostic interrupt	診断割り込みを送信
+Send a non-maskable interrupt to the server now?	今すぐサーバにマスク不可能割り込み（NMI）を送信しますか？
+Send and check…	送信して確認…
+Send logs to a server	ログをサーバに送信
+Send logs to a syslog server	ログを Syslog サーバに送信
+Send test alert	テストメッセージを送信
+Sender address	送信元アドレス
+Sending RMCP+ Open Session Request to {host}…	{host} に RMCP+ Open Session Request を送信中…
+Sending…	送信中…
+Sends a non-maskable interrupt to the server. Operating systems usually answer it with a crash dump; use it to diagnose a server that hangs.	サーバにマスク不可能割り込み（NMI）を送信します。通常、OS はクラッシュダンプで応答します。ハングしたサーバの診断に使用します。
+Sends the BMC's log lines to a syslog server.	BMC のログを Syslog サーバに送信します。
+Sensor	センサー
+Sensor Type	センサータイプ
+Sensors	センサー
+Sent {keys}	{keys} を送信しました
+Serial	シリアル
+Serial number	シリアルナンバー
+Server / Group Management	サーバ / グループ管理
+Server / group management	サーバ / グループ管理
+Server address	サーバアドレス
+Service	サービス
+Services	サービス
+Services and their ports	サービスとポート
+Session	セッション
+Session Properties	セッションのプロパティ
+Session for {name} was closed	{name} のセッションを閉じました
+Session time out saved.	セッションタイムアウトを保存しました。
+Session token	セッショントークン
+Set Boot Option failed: {error}	ブートオプションの設定に失敗しました: {error}
+Set Boot Option succeeded	ブートオプションの設定に成功しました
+Setting the fan mode	ファンモードを設定中
+Settings	設定
+Settings: {state}.	設定: {state}。
+Settings…	設定…
+Severity	重大度
+Share	シェア
+Share Host	共有ホスト
+Shared secret	共有シークレット
+Show All	すべて表示
+Show History	履歴を表示
+Show all	すべて表示
+Show it in this tab instead	このタブに表示する
+Sign in first	先にサインインしてください
+Sign in to the board first.	先にボードにサインインしてください。
+Sign in with AD, role groups	AD、Role Group でサインイン
+Sign in with Active Directory	アクティブディレクトリでサインイン
+Sign in with LDAP	LDAP でサインイン
+Sign in with RADIUS	RADIUS でサインイン
+Sign out after (minutes)	サインアウトまでの時間（分）
+Sign updates with TSIG	TSIG で更新に署名
+Sign-out after idle time	アイドル時のサインアウト
+Signing in…	サインイン中…
+Since connected	接続以降
+Single mouse	シングルマウス
+Size	サイズ
+Slot	スロット
+Slot routing	スロットルーティング
+Slot {n} · Battery module	スロット {n} · バッテリーモジュール
+Slot {n} · Power supply	スロット {n} · 電源ユニット
+Slots, input and output	スロット、入出力
+Smart	スマート
+Software shutdown	ソフトウェアシャットダウン
+Someone else is updating this board. Wait for the BMC to restart.	別のユーザーがこのボードをアップデートしています。BMC の再起動をお待ちください。
+Source code and documentation	ソースコードとドキュメント
+Speed	速度
+Standard	標準
+Standard VNC	標準 VNC
+Start	開始
+Start the BMC update	BMC のアップデートを開始
+Start update…	アップデート開始…
+Start writing…	書き込み開始…
+Starting…	開始中…
+Status	ステータス
+Stop	停止
+Stop Drive 1	ドライブ 1 を停止
+Stop recording	録画を停止
+Stopped after {asked} of {total} addresses  ·  {found} {word} found	{total} 件中 {asked} 件のアドレスで停止しました  ·  {found} {word} が見つかりました
+Store share host, path, user and password on the board without mounting	マウントせずに共有ホスト、パス、ユーザー、パスワードをボードに保存
+Storing the share settings on the board…	共有設定をボードに保存中…
+Subject	件名
+Subject and message can only use English letters (ASCII).	件名とメッセージには英字（ASCII）のみ使用できます。
+Subject and message: at most 63 characters, without # or %.	件名とメッセージ: 最大 63 文字、# と % は使用できません。
+Subnet Mask	サブネットマスク
+Summary	概要
+Supermicro iKVM	Supermicro iKVM
+Supermicro iKVM (IVTP)	Supermicro iKVM (IVTP)
+Supermicro makes the key for one BMC MAC address: give them this one when you buy it.	キーは Supermicro が BMC の MAC アドレスごとに発行します。購入時にこのアドレスを伝えてください。
+Supermicro sign-in mode	Supermicro サインインモード
+Switch the server off immediately? Unsaved work on it is lost, like pulling the plug.	今すぐサーバの電源を切りますか？ 電源プラグを抜くのと同じで、保存されていない作業は失われます。
+Switch the server on?	サーバの電源を入れますか？
+Switch to dark appearance	ダーク表示に切り替え
+Switch to light appearance	ライト表示に切り替え
+Syslog	Syslog
+Syslog settings saved.	Syslog 設定を保存しました。
+System	システム
+System Name	システム名
+System added	システムを追加しました
+System joined {group}	システムが {group} に参加しました
+System name and IP address are required	システム名と IP アドレスは必須です
+System removed from the group	システムをグループから削除しました
+Systems	システム
+TSIG .key file	TSIG .key ファイル
+TSIG .private file	TSIG .private ファイル
+Taking a picture of the screen…	画面を撮影中…
+Temperature	温度
+Temperatures	温度
+Text Console	テキストコンソール
+Text view	テキスト表示
+That date does not exist.	その日付は存在しません。
+That file is too large for a key or certificate.	キーまたは証明書としてはファイルが大きすぎます。
+That is {count} addresses; scan at most 4096 (a /20) at a time.	{count} 個のアドレスです。一度にスキャンできるのは最大 4096 個（/20）です。
+That system is already in the group	そのシステムはすでにグループに含まれています
+That text is {count} characters; at most {max} can be typed at once	テキストは {count} 文字です。一度に入力できるのは最大 {max} 文字です
+The BMC did not restart. Use Maintenance → BMC Reset to leave update mode.	BMC が再起動しませんでした。アップデートモードを終了するには メンテナンス → BMCリセット を使用してください。
+The BMC is restarting with the new firmware…	BMC は新しいファームウェアで再起動中です…
+The BMC is restarting. Wait about a minute, then Connect again.	BMC は再起動中です。約 1 分待ってから再度接続してください。
+The BMC is restarting. Wait about a minute, then sign in again.	BMC は再起動中です。約 1 分待ってから再度サインインしてください。
+The BMC is restarting…	BMC は再起動中です…
+The BMC may still be in update mode. Resetting it brings it back to normal with the old firmware.	BMC はまだアップデートモードの可能性があります。リセットすると、古いファームウェアで通常の状態に戻ります。
+The BMC needs its clock in step with NTP before it can update DNS. Turn NTP on under Date & Time first.	DNS を更新するには、BMC の時計が NTP と同期している必要があります。先に 日付/時間 で NTP を有効にしてください。
+The BMC stopped answering while writing. Do not cut the power; wait and check the board's own BIOS update page.	書き込み中に BMC が応答しなくなりました。電源を切らずに待ち、ボード本体の BIOS アップデートページを確認してください。
+The BMC's IP address may change and its users and passwords are reset, so this app may lose the connection for good. Save a configuration backup first.	BMC の IP アドレスが変わる可能性があり、ユーザーとパスワードはリセットされるため、このアプリは接続を完全に失う可能性があります。先に設定のバックアップを保存してください。
+The BMC's clock: set it by hand or keep it in step with NTP servers. Event log times come from this clock.	BMC の時計: 手動で設定するか、NTP サーバと同期させます。イベントログの時刻はこの時計に基づきます。
+The BMC's own SNMP agent, for monitoring tools that read it: SNMP v2c with communities, or v3 with a user and keys. Where traps go is set under Alerts.	監視ツールが読み取るための BMC 自身の SNMP エージェント: コミュニティを使う SNMP v2c、またはユーザーとキーを使う v3。トラップの送信先は アラート で設定します。
+The Login ID cannot be empty	ログイン ID は空にできません
+The address part is not an IPv4 address.	アドレス部分が IPv4 アドレスではありません。
+The board accepted the certificate. It uses it after a BMC reset (Maintenance → BMC Reset).	ボードは証明書を受け入れました。BMC のリセット後に使用されます（メンテナンス → BMCリセット）。
+The board accepted the file. Start writing, or cancel (nothing has been written).	ボードはファイルを受け入れました。書き込みを開始するか、キャンセルしてください（まだ何も書き込まれていません）。
+The board accepts at most 17 MB.	ボードが受け付けるのは最大 17 MB です。
+The board accepts at most 33 MB.	ボードが受け付けるのは最大 33 MB です。
+The board already runs this version.	ボードはすでにこのバージョンで動作しています。
+The board answered the upload with HTTP {status}.	ボードはアップロードに HTTP {status} で応答しました。
+The board checked the file. Start the update, or cancel (nothing has been written).	ボードはファイルを確認しました。アップデートを開始するか、キャンセルしてください（まだ何も書き込まれていません）。
+The board checks the file first and shows both versions. Nothing is written until you press Start; Cancel restarts the BMC on its old firmware.	ボードはまずファイルを確認し、両方のバージョンを表示します。「開始」を押すまで何も書き込まれません。「キャンセル」を押すと BMC は古いファームウェアで再起動します。
+The board checks the file first; nothing is written until you press Start. Writing takes about 5–10 minutes. The server keeps running meanwhile and must restart afterwards to use the new BIOS, so plan for that.	ボードはまずファイルを確認します。「開始」を押すまで何も書き込まれません。書き込みには約 5～10 分かかります。その間サーバは動作を続けますが、新しい BIOS を使用するには後で再起動が必要なため、予定を立ててください。
+The board did not accept the file (HTTP {status}; its answer is below). Nothing was written.	ボードはファイルを受け入れませんでした（HTTP {status}。応答は下記のとおり）。何も書き込まれていません。
+The board did not report it.	ボードは報告しませんでした。
+The board does not allow going back to this older version.	ボードはこの古いバージョンへの戻しを許可していません。
+The board does not report its progress ({e}). Wait a minute, then reset the BMC if it does not come back.	ボードが進行状況を報告しません（{e}）。1 分待っても戻らない場合は BMC をリセットしてください。
+The board does not say.	ボードは示していません。
+The board gave no answer to the key.	ボードはキーに応答しませんでした。
+The board had an internal error with the upload. Nothing was written.	アップロード中にボードで内部エラーが発生しました。何も書き込まれていません。
+The board has not reported any (older firmware does not).	ボードは何も報告していません（古いファームウェアは報告しません）。
+The board has not reported the end after 30 minutes. Do not cut the power; check the board's own BIOS update page.	30 分経ってもボードから完了の報告がありません。電源を切らずに、ボード本体の BIOS アップデートページを確認してください。
+The board has the new certificate but has not come back yet; give it a minute, or use Maintenance → BMC Reset.	ボードは新しい証明書を受け取りましたが、まだ戻っていません。1 分ほど待つか、メンテナンス → BMCリセット を使用してください。
+The board never shows the bind password: enter it again when you save.	ボードはバインドパスワードを表示しません。保存時に再度入力してください。
+The board never shows the keys: enter both on every save (8+ characters, with upper case, lower case and a digit).	ボードはキーを表示しません。保存のたびに両方を入力してください（8 文字以上、大文字・小文字・数字を含む）。
+The board refused the file (HTTP {status}).	ボードはファイルを拒否しました（HTTP {status}）。
+The board refused the file (failure {n}).	ボードはファイルを拒否しました（エラー {n}）。
+The board refused the file: it says the configuration file is damaged.	ボードはファイルを拒否しました: 設定ファイルが破損しているとのことです。
+The board refused the file: {why}	ボードはファイルを拒否しました: {why}
+The board refused the settings (HTTP {status}).	ボードは設定を拒否しました（HTTP {status}）。
+The board refused the upload (security token). Nothing was written.	ボードはアップロードを拒否しました（セキュリティトークン）。何も書き込まれていません。
+The board refused this key. Check that it was bought for this board's BMC MAC address and typed correctly.	ボードはこのキーを拒否しました。このボードの BMC MAC アドレス用に購入したキーか、正しく入力されているかを確認してください。
+The board refused: {error}	ボードが拒否しました: {error}
+The board reported no processors.	ボードはプロセッサを報告していません。
+The board restarted and is using the new certificate.	ボードは再起動し、新しい証明書を使用しています。
+The board says a BIOS update is already running.	ボードによると、BIOS アップデートはすでに実行中です。
+The board says its licence is not active (Maintenance → License).	ボードによると、ライセンスが有効化されていません（メンテナンス → ライセンス）。
+The board says the firmware file is damaged (verification failed).	ボードによると、ファームウェアファイルが破損しています（検証に失敗しました）。
+The board says this firmware is not compatible with it.	ボードによると、このファームウェアは互換性がありません。
+The board says this is the wrong kind of firmware for it.	ボードによると、このファームウェアは種類が違います。
+The board sends: {quality} ({now})	ボードの送信: {quality}（{now}）
+The board sent no RADIUS settings.	ボードから RADIUS 設定が送られてきませんでした。
+The board sent no date and time.	ボードから日付と時刻が送られてきませんでした。
+The board stopped the update: {why} Do not restart the server until the BIOS is checked; try the update again first.	ボードはアップデートを停止しました: {why} BIOS を確認するまでサーバを再起動しないでください。まずアップデートを再試行してください。
+The board's BIOS update page is not the one the app knows, so it stops here. Nothing was sent.	ボードの BIOS アップデートページがこのアプリの認識しているものと異なるため、ここで停止します。何も送信されていません。
+The board's addresses, firmware versions and power, with a picture of the server's screen.	ボードのアドレス、ファームウェアバージョン、電源、およびサーバ画面の画像。
+The board's answer to the upload was not the update page, so the app stops here.	アップロードに対するボードの応答がアップデートページではなかったため、ここで停止します。
+The board's page does not say.	ボードのページには記載がありません。
+The certificate file is not a PEM certificate.	証明書ファイルが PEM 証明書ではありません。
+The certificate the BMC's web page uses, and how to make browsers trust it.	BMC の Web ページが使用する証明書と、ブラウザに信頼させる方法。
+The certificate was not kept.	証明書は保持されませんでした。
+The clipboard has no text to paste	クリップボードに貼り付けるテキストがありません
+The clipboard has no text to paste.	クリップボードに貼り付けるテキストがありません。
+The code the server is booting at	サーバが起動処理中のコード
+The configuration file must end with .bin	設定ファイルは .bin で終わる必要があります
+The console is not open. Press Launch to see the server's screen.	コンソールが開いていません。「起動」を押してサーバの画面を表示してください。
+The controller is unreachable for about a minute while it restarts. Every session to it (this one, the web page, remote consoles) closes; connect again afterwards.	再起動中、コントローラには約 1 分間接続できません。コントローラへのすべてのセッション（このセッション、Web ページ、リモートコンソール）が閉じられるため、その後再度接続してください。
+The e-mail address does not look right.	メールアドレスが正しくないようです。
+The file is larger than 1 MB; it is not a BMC configuration.	ファイルが 1 MB を超えています。BMC 設定ファイルではありません。
+The history fills in as the readings refresh.	値がリフレッシュされるにつれて履歴が表示されます。
+The host did not shut down; its operating system may have ignored the request.	ホストはシャットダウンしませんでした。OS が要求を無視した可能性があります。
+The host is off	ホストはオフです
+The host is on	ホストはオンです
+The key file is not an unencrypted PEM private key.	キーファイルが暗号化されていない PEM 秘密鍵ではありません。
+The last power-on self-test (POST) code the BIOS reported. A code that stays put while the server will not boot tells you where it is stuck.	BIOS が最後に報告した POST（電源投入時自己診断）コードです。サーバが起動しないときにコードが変わらなければ、どこで止まっているかがわかります。
+The mail server the BMC sends alert e-mails through.	BMC がアラートメールを送信するメールサーバです。
+The mask must be 0 to 32 or a dotted mask such as 255.255.255.0.	マスクは 0～32、または 255.255.255.0 のようなドット表記で指定してください。
+The port must be a number from 1 to 65535.	ポートは 1～65535 の数値で指定してください。
+The power action did not take effect. Check the board's front-panel cables.	電源操作が反映されませんでした。ボードのフロントパネルケーブルを確認してください。
+The remote console service is off on this board.	このボードではリモートコンソールサービスがオフになっています。
+The remote console service is turned off on this board.	このボードではリモートコンソールサービスが無効になっています。
+The remote console was reset. Open it again in a few seconds.	リモートコンソールをリセットしました。数秒後に再度開いてください。
+The rules are in force.	ルールは有効です。
+The rules are kept but not used.	ルールは保持されていますが、使用されていません。
+The screen picture comes from a real board.	画面の画像は実際のボードから取得しています。
+The sender address does not look right.	送信元アドレスが正しくないようです。
+The server is restarting with the new BIOS.	サーバは新しい BIOS で再起動中です。
+The server's screen has no signal (it may be off or asleep).	サーバの画面に信号がありません（電源オフまたはスリープ中の可能性があります）。
+The text is typed as key presses on a US keyboard layout, so it also works in a BIOS, an installer or a login prompt.	テキストは US キーボード配列のキー入力として送信されるため、BIOS、インストーラ、ログインプロンプトでも使用できます。
+The time out must be 10 to 30 seconds.	タイムアウトは 10～30 秒で指定してください。
+The trap address is not an IPv4 address.	トラップのアドレスが IPv4 アドレスではありません。
+The upload failed: {e}	アップロードに失敗しました: {e}
+The virtual media job stopped without an answer	バーチャルメディアのジョブが応答なしで停止しました
+The web page's certificate	Web ページの証明書
+Third NTP server	優先順位3のNTPサーバ
+This app's web pages need HTTPS on port 443; IPMI itself (port 623) is not on this list and keeps working.	このアプリの Web ページにはポート 443 の HTTPS が必要です。IPMI 自体（ポート 623）はこのリストに含まれず、引き続き動作します。
+This board	このボード
+This board does not measure the server's power consumption.	このボードはサーバの消費電力を測定しません。
+This board is already licensed. Enter a key here only to add another licence.	このボードはすでにライセンス済みです。別のライセンスを追加する場合のみ、ここにキーを入力してください。
+This board reports no power supply over its management bus (PMBus).	このボードは管理バス（PMBus）経由で電源ユニットを報告しません。
+This board's console needs a certificate from Supermicro's IPMIView	このボードのコンソールには Supermicro の IPMIView の証明書が必要です
+This board's encrypted console needs the client certificate that comes with Supermicro's IPMIView	このボードの暗号化コンソールには、Supermicro の IPMIView に付属するクライアント証明書が必要です
+This file is larger than the 17 MB the board accepts.	このファイルはボードが受け付ける 17 MB を超えています。
+This file is too large to be a BMC firmware image.	このファイルは BMC ファームウェアイメージとしては大きすぎます。
+This file is too small to be a BIOS image.	このファイルは BIOS イメージとしては小さすぎます。
+This file is too small to be a BMC firmware image.	このファイルは BMC ファームウェアイメージとしては小さすぎます。
+This firmware has room for two NTP servers.	このファームウェアに設定できる NTP サーバは 2 つまでです。
+This is not a Supermicro BMC firmware image (no firmware header found). Use the .bin from Supermicro's BMC firmware download for this board.	これは Supermicro の BMC ファームウェアイメージではありません（ファームウェアヘッダーが見つかりません）。このボード用に Supermicro の BMC ファームウェアダウンロードから入手した .bin を使用してください。
+This may change the BMC's IP address and resets its users and passwords; you may lose the connection. The BMC restarts afterwards. Continue?	BMC の IP アドレスが変わり、ユーザーとパスワードがリセットされる可能性があるため、接続が切れる場合があります。その後 BMC は再起動します。続行しますか？
+This network	このネットワーク
+Time	時刻
+Time (hours:min:sec)	時刻（時:分:秒）
+Time out (seconds)	タイムアウト（秒）
+Time zone	タイムゾーン
+Timeout / retry	タイムアウト / リトライ
+Timeout…	タイムアウト…
+To	宛先
+To trust it on another computer as well	別のコンピュータでも信頼するには
+Too many sessions opened!	開かれたセッションが多すぎます！
+Total Entries:	エントリー総数:
+Trap Receiver	トラップレシーバー
+Trap Receiver listening on UDP {port}	トラップレシーバーは UDP {port} で待ち受け中
+Trap Receiver stopped	トラップレシーバーを停止しました
+Trap Receiver…	トラップレシーバー…
+Trap to	トラップ送信先
+Trust on this computer	このコンピュータで信頼
+Trusted web page	信頼済みの Web ページ
+Try again	再試行
+Turn IP access control off? Every address can reach the BMC again.	IP アクセスコントロールを無効にしますか？ すべてのアドレスから再び BMC にアクセスできるようになります。
+Turn IP access control on? Make sure no DROP rule matches this computer, or you lock yourself out until the BMC is reset from the server's own console.	IP アクセスコントロールを有効にしますか？ このコンピュータに一致する DROP ルールがないことを確認してください。一致すると、サーバ本体のコンソールから BMC をリセットするまでアクセスできなくなります。
+Turn off	オフにする
+Turn on	オンにする
+Turn the SNMP agent on	SNMP エージェントを有効にする
+Turn the server on?	サーバの電源を入れますか？
+Two services cannot share a port.	2 つのサービスで同じポートは使用できません。
+Type	タイプ
+Type it	入力
+Type or paste the 24-character key; dashes and spaces are optional.	24 文字のキーを入力または貼り付けてください。ダッシュとスペースは省略可能です。
+Type text on the server	サーバにテキストを入力
+Type text…	テキストを入力…
+Typed {count} characters on the server	サーバに {count} 文字を入力しました
+Typed {count} characters on the server ({skipped} not on a US keyboard were skipped)	サーバに {count} 文字を入力しました（US キーボードにない {skipped} 文字はスキップしました）
+Types the Mac's clipboard on the server as key presses. Cmd+V does the same while the console has the keyboard.	Mac のクリップボードの内容をキー入力としてサーバに送信します。コンソールがキーボードを使用中は Cmd+V でも同じ操作ができます。
+Types this computer's clipboard on the server as key presses.	このコンピュータのクリップボードの内容をキー入力としてサーバに送信します。
+UDP port	UDP ポート
+UEFI BIOS Setup	UEFI BIOS セットアップ
+UEFI CD/DVD	UEFI CD/DVD
+UEFI Diagnostic	UEFI 診断
+UEFI Hard Disk	UEFI ハードディスク
+UEFI PXE	UEFI PXE
+UEFI Removable Media	UEFI リムーバブルメディア
+UID Control	UIDコントロール
+UID LED	UID LED
+Unable to activate a session, please check ID and Password.	セッションを開始できません。ID とパスワードを確認してください。
+Unable to clear System Event Log	システムイベントログをクリアできません
+Unit	単位
+Unknown	不明
+Unknown level	不明なレベル
+Unmount	アンマウント
+Unmounting the ISO image…	ISO イメージをアンマウント中…
+Unplugs and plugs back the board's virtual USB keyboard and mouse. Use it when the server stops reacting to them.	ボードの仮想 USB キーボードとマウスを取り外して再接続します。サーバがキーボードやマウスに反応しなくなったときに使用します。
+Unticked, the BMC starts with factory settings: its IP address and passwords may change and you may lose the connection.	チェックを外すと、BMC は工場出荷時の設定で起動します。IP アドレスとパスワードが変わり、接続が切れる可能性があります。
+Up to 16 destinations. Each gets events at or above its level, as an SNMP trap to its IP address and/or an e-mail (through the SMTP server).	最大 16 件の送信先。各送信先には、そのレベル以上のイベントが SNMP トラップ（IP アドレス宛て）またはメール（SMTP サーバ経由）、あるいはその両方で送られます。
+Update	アップデート
+Update DNS	DNS を更新
+Updating	アップデート中
+Updating the BIOS	BIOS のアップデート
+Upload	アップロード
+Upload BMC firmware	BMC ファームウェアのアップロード
+Upload envelope	アップロードエンベロープ
+Upload firmware {v} to {ip}? The BMC enters update mode (consoles and web sessions to it close) and checks the file. You then see both versions and choose Start or Cancel. The server keeps running.	ファームウェア {v} を {ip} にアップロードしますか？ BMC はアップデートモードに入り（BMC へのコンソールと Web セッションは閉じられます）、ファイルを確認します。その後両方のバージョンが表示され、「開始」または「キャンセル」を選択できます。サーバは動作を続けます。
+Upload firmware…	ファームウェアをアップロード…
+Uploading the BIOS; the board checks it (nothing is written yet)…	BIOS をアップロード中。ボードが確認します（まだ何も書き込まれていません）…
+Uploading the firmware (the board checks it before writing)…	ファームウェアをアップロード中（ボードが書き込み前に確認します）…
+Uploading the firmware; the board checks it (nothing is written yet)…	ファームウェアをアップロード中。ボードが確認します（まだ何も書き込まれていません）…
+Uploading…	アップロード中…
+Use SMC RAKP	SMC RAKP を使用
+Use SSL	SSL を使用
+Use System Appearance	システムの外観設定を使用
+Use the following IP address	次の IP アドレスを使用
+Use this computer's time	このコンピュータの時刻を使用
+User	ユーザー
+User / Password	ユーザー / パスワード
+User Account	ユーザーアカウント
+User ID	ユーザー ID
+User Name	ユーザ名
+User account updated	ユーザーアカウントを更新しました
+User deleted	ユーザーを削除しました
+User domain	ユーザードメイン
+User name	ユーザ名
+User name and password cannot contain # or %.	ユーザ名とパスワードに # と % は使用できません。
+User {id} deleted	ユーザー {id} を削除しました
+User {id} disabled	ユーザー {id} を無効にしました
+User {id} enabled	ユーザー {id} を有効にしました
+User {name} saved	ユーザー {name} を保存しました
+User {name} saved (the board did not accept the SOL setting)	ユーザー {name} を保存しました（ボードは SOL 設定を受け入れませんでした）
+Users	ユーザー
+VLAN ID	VLAN ID
+Valid from	有効期間の開始
+Valid until	有効期限
+Vendor	ベンダー
+Version	バージョン
+Version in the file	ファイル内のバージョン
+Version {version}	バージョン {version}
+Versions, addresses, power	バージョン、アドレス、電源
+View	表示
+View only	表示のみ
+View only is on — turn it off to type on the server	表示のみモードがオンです — サーバに入力するにはオフにしてください
+View only is on: nothing you type or click reaches the server. Click to allow control.	表示のみモードがオンです: 入力やクリックはサーバに送られません。クリックして操作を許可します。
+View only: keyboard and mouse stay on this computer	表示のみ: キーボードとマウスはこのコンピュータにとどまります
+View only: watch the screen without sending any keyboard or mouse input	表示のみ: キーボードやマウスの入力を送らずに画面を見る
+Virtual CD-ROM	仮想 CD-ROM
+Virtual CD-ROM mounted	仮想 CD-ROM をマウントしました
+Virtual Media	バーチャルメディア
+Virtual Media Status	バーチャルメディアのステータス
+Virtual media	バーチャルメディア
+Virtual media mounted: POST {tag}	バーチャルメディアをマウントしました: POST {tag}
+Virtual media unmounted	バーチャルメディアをアンマウントしました
+Voltage	電圧
+Voltages	電圧
+W average, 24 h	W 平均、24 時間
+W average, 7 days	W 平均、7 日間
+W average, last hour	W 平均、直近 1 時間
+W in	W 入力
+W now	W 現在
+W out	W 出力
+Waiting for the BMC to answer…	BMC の応答を待っています…
+Waiting for the BMC to restart…	BMC の再起動を待っています…
+Waiting for the last answers…  ·  {found} found	最後の応答を待っています…  ·  {found} 件見つかりました
+Warning	Warning
+Warning and above	Warningレベル以上
+Watts now and over time	現在と過去のワット数
+Web (HTTP)	Web (HTTP)
+Web (HTTPS)	Web (HTTPS)
+Web Session	Webセッション
+What the BIOS reported about the parts in the server (SMBIOS).	サーバ内の部品について BIOS が報告した情報（SMBIOS）。
+What the board answered	ボードの応答
+Which network services the BMC runs and on which port.	BMC が実行するネットワークサービスとそのポート。
+Who hears about events	イベントの通知先
+Window	ウィンドウ
+Windows key	Windows キー
+Windows then asks you to confirm trusting it.	その後 Windows が信頼の確認を求めます。
+Wire encryption	通信の暗号化
+With SSL the port must be 636 or 3269.	SSL を使用する場合、ポートは 636 または 3269 にしてください。
+Without SSL the port must be 389 or 3268.	SSL を使用しない場合、ポートは 389 または 3268 にしてください。
+Write the BIOS	BIOS を書き込む
+Write the new BIOS now? It takes about 5–10 minutes. Do not power off the server or reset the BMC meanwhile. The server keeps running and uses the new BIOS from its next start.	新しい BIOS を今すぐ書き込みますか？ 約 5～10 分かかります。その間、サーバの電源を切ったり BMC をリセットしたりしないでください。サーバは動作を続け、次回の起動から新しい BIOS を使用します。
+Write the new firmware now? It takes about 5–10 minutes and the BMC restarts at the end. Do not power off the server or reset the BMC meanwhile. The server and Proxmox keep running.	新しいファームウェアを今すぐ書き込みますか？ 約 5～10 分かかり、最後に BMC が再起動します。その間、サーバの電源を切ったり BMC をリセットしたりしないでください。サーバと Proxmox は動作を続けます。
+Write the rule as address/mask, for example 192.168.20.0/24.	ルールは アドレス/マスク の形式で入力してください（例: 192.168.20.0/24）。
+Writes a new BIOS through the BMC, without starting an operating system on the server. The board only allows this once its licence is active.	サーバで OS を起動せずに、BMC 経由で新しい BIOS を書き込みます。ボードのライセンスが有効化されている場合のみ実行できます。
+Writing the BIOS — do not power off the server or reset the BMC…	BIOS を書き込み中 — サーバの電源を切ったり BMC をリセットしたりしないでください…
+Writing the firmware — do not power off the server or reset the BMC…	ファームウェアを書き込み中 — サーバの電源を切ったり BMC をリセットしたりしないでください…
+Writing the firmware — do not turn off the server or the BMC…	ファームウェアを書き込み中 — サーバや BMC の電源を切らないでください…
+Written. The BMC has not answered yet; give it a few more minutes before anything else.	書き込み完了。BMC はまだ応答していません。他の操作を行う前に、もう数分お待ちください。
+Written. The BMC has not answered yet; give it a few more minutes, then connect again.	書き込み完了。BMC はまだ応答していません。もう数分待ってから再度接続してください。
+XXXX-XXXX-XXXX-XXXX-XXXX-XXXX	XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+Your board needs a Supermicro licence key for BIOS updates through the BMC (SFT-OOB-LIC, or SFT-DCMS-SINGLE). Buy it for this board's BMC MAC address, then enter it under Maintenance → License.	このボードで BMC 経由の BIOS アップデートを行うには、Supermicro のライセンスキー（SFT-OOB-LIC または SFT-DCMS-SINGLE）が必要です。このボードの BMC MAC アドレス用に購入し、メンテナンス → ライセンス で入力してください。
+Your macros	マイマクロ
+Zoom	ズーム
+Zoom in	拡大
+Zoom out	縮小
+a user named {name} already exists	{name} という名前のユーザーはすでに存在します
+abnormal BIOS region size in the flash.	フラッシュ内の BIOS 領域のサイズが異常です。
+ask the board	ボードに問い合わせる
+asking the board which console certificate it wants…	ボードが必要とするコンソール証明書を問い合わせ中…
+at most 6 keys at once	一度に最大 6 キーまで
+attempts	回
+blink the UID LED	UID LED を点滅
+cannot reach {host}:{port} ({e}). Is the board's remote console enabled?	{host}:{port} に接続できません（{e}）。ボードのリモートコンソールは有効になっていますか？
+cannot resolve {host}:{port}: {e}	{host}:{port} を解決できません: {e}
+cannot save the macros: {e}	マクロを保存できません: {e}
+cannot send version: {e}	バージョンを送信できません: {e}
+cannot start a worker: {e}	ワーカーを開始できません: {e}
+certificate {name}	証明書 {name}
+checking the console port {host}:{port}…	コンソールポート {host}:{port} を確認中…
+connected to {name} — {width}×{height}, {version}	{name} に接続しました — {width}×{height}、{version}
+connecting to {host}:{port}	{host}:{port} に接続中
+console closed	コンソールを閉じました
+console closed by the board	ボードがコンソールを閉じました
+console login failed{suffix}	コンソールのログインに失敗しました{suffix}
+console lost: {e}	コンソールの接続が切れました: {e}
+could not start the console thread	コンソールスレッドを開始できませんでした
+demo data  ·	デモデータ  ·
+device	デバイス
+devices	デバイス
+event(s)	件のイベント
+graceful shutdown	グレースフルシャットダウン
+graceful shutdown command was sent	グレースフルシャットダウンコマンドを送信しました
+hard reset	ハードリセット
+kept (network, users, alerts)	保持（ネットワーク、ユーザー、アラート）
+listening on UDP {port}	UDP {port} で待ち受け中
+live, from the open KVM console	ライブ、開いている KVM コンソールから
+logged in, but the first command (Get Device ID) failed: {error}	ログインしましたが、最初のコマンド（Get Device ID）に失敗しました: {error}
+macOS then asks for your password to trust it.	その後 macOS が信頼のためにパスワードを求めます。
+minutes	分
+no answer from the console port: {e}	コンソールポートから応答がありません: {e}
+no battery in the system	システムにバッテリーがありません
+no board address	ボードのアドレスがありません
+no client certificate	クライアント証明書がありません
+no console picture yet	コンソール画像はまだありません
+no progress in the answer	応答に進行状況がありません
+no settings folder	設定フォルダがありません
+no signal	信号なし
+no signal — the host is off or its screen is asleep	信号なし — ホストがオフか、画面がスリープ中です
+none chosen	未選択
+not an RFB server: {answer} (a BMC's console port speaks RFB; check the port number)	RFB サーバではありません: {answer}（BMC のコンソールポートは RFB を使用します。ポート番号を確認してください）
+not connected	未接続
+not connected to a board	ボードに接続されていません
+now	現在
+only some older boards need it	一部の古いボードでのみ必要です
+opening the console through the board's HTML5 route (web port 443)…	ボードの HTML5 経路（Web ポート 443）でコンソールを開いています…
+opening the encrypted console on {host}:{port} ({what})…	{host}:{port} で暗号化コンソールを開いています（{what}）…
+password	パスワード
+picture decode problem: {e}	画像のデコードに問題があります: {e}
+port	ポート
+power cycle	パワーサイクル
+power down	パワーダウン
+power up	パワーオン
+power-cycle command was sent	パワーサイクルコマンドを送信しました
+power-down command was sent	パワーダウンコマンドを送信しました
+power-up command was sent	パワーオンコマンドを送信しました
+protocol error: {e}	プロトコルエラー: {e}
+reset command was sent	リセットコマンドを送信しました
+reset to factory defaults	工場出荷時の設定に戻す
+sample data	サンプルデータ
+save ID and Password	ID とパスワードを保存
+seconds	秒
+signing in to the board's web page for a console login…	コンソールログインのためにボードの Web ページにサインイン中…
+socket error: {e}	ソケットエラー: {e}
+stop blinking UID LED	UID LED の点滅を停止
+stop console redirection succeeded	コンソールリダイレクションの停止に成功しました
+taken {time} ago	{time} 前に撮影
+taking a picture…	撮影中…
+the BIOS image size does not match this board's flash.	BIOS イメージのサイズがこのボードのフラッシュと一致しません。
+the BIOS is for a different board (board ID mismatch).	この BIOS は別のボード用です（ボード ID の不一致）。
+the BMC could not force the Management Engine (ME) into recovery mode.	BMC は Management Engine (ME) を強制的にリカバリーモードにできませんでした。
+the BMC could not return the Management Engine (ME) to normal mode.	BMC は Management Engine (ME) を通常モードに戻せませんでした。
+the VLAN id is not a number	VLAN ID が数値ではありません
+the board closed the console for a BIOS update	BIOS アップデートのため、ボードがコンソールを閉じました
+the board closed the console for a firmware update	ファームウェアアップデートのため、ボードがコンソールを閉じました
+the board closed the console: the user was signed out	ボードがコンソールを閉じました: ユーザーがサインアウトされました
+the board closed the console: too many console sessions are open	ボードがコンソールを閉じました: 開いているコンソールセッションが多すぎます
+the board could not load its flash descriptor.	ボードはフラッシュディスクリプタを読み込めませんでした。
+the board did not hand out its configuration file	ボードが設定ファイルを渡しませんでした
+the board has no free user slot	ボードに空きユーザースロットがありません
+the board is still answering the previous request; try again in a moment	ボードはまだ前の要求に応答中です。しばらくしてから再試行してください
+the board offers only security types {types}; this client supports None (1) and VNC password (2)	ボードが提供するセキュリティタイプは {types} のみです。このクライアントは None (1) と VNC パスワード (2) に対応しています
+the board read stopped unexpectedly; log in again	ボードの読み取りが予期せず停止しました。再度ログインしてください
+the board refused the connection: {reason}	ボードが接続を拒否しました: {reason}
+the board reported an unusable screen {width}×{height}	ボードが使用できない画面サイズ {width}×{height} を報告しました
+the board sent no picture	ボードから画像が送られてきませんでした
+the board's small snapshot	ボードの小さなスナップショット
+the file has no firmware ID (FID) string.	ファイルにファームウェア ID (FID) 文字列がありません。
+the file has no firmware volume header (it is not a BIOS image for this board).	ファイルにファームウェアボリュームヘッダーがありません（このボード用の BIOS イメージではありません）。
+the session attempt stopped	セッションの試行が停止しました
+the user name is empty	ユーザ名が空です
+this board sends {video} (format {code}), which this console cannot draw yet	このボードは {video}（フォーマット {code}）を送信していますが、このコンソールではまだ描画できません
+this fan mode has no known code for this board	このファンモードには、このボードで既知のコードがありません
+this is the user you are logged in as	これはログイン中のユーザーです
+to	～
+too many console sessions on this board{suffix}	このボードのコンソールセッションが多すぎます{suffix}
+type a key combination, for example Ctrl+Shift+F5	キーの組み合わせを入力（例: Ctrl+Shift+F5）
+unexpected console message {code}	予期しないコンソールメッセージ {code}
+unsupported RFB 3.3 security type {other}	サポートされていない RFB 3.3 セキュリティタイプ {other}
+unsupported RFB version {version}	サポートされていない RFB バージョン {version}
+updating…	アップデート中…
+use SMC RAKP	SMC RAKP を使用
+user	ユーザー
+user 1 is the board's anonymous user and cannot be changed	ユーザー 1 はボードの匿名ユーザーのため変更できません
+user 1 is the board's anonymous user and cannot be deleted	ユーザー 1 はボードの匿名ユーザーのため削除できません
+v2c communities, v3 user	v2c コミュニティ、v3 ユーザー
+virtual media	バーチャルメディア
+{action} sent to {count} systems	{action} を {count} システムに送信しました
+{board} Trusted on this computer: reload the web page in your browser.	{board} このコンピュータで信頼済み: ブラウザで Web ページを再読み込みしてください。
+{board} Use Save certificate… and import it in your browser to trust it.	{board} 「証明書を保存…」を使用してブラウザにインポートし、信頼させてください。
+{board} {error} Use Trust on this computer to try again.	{board} {error} 再試行するには「このコンピュータで信頼」を使用してください。
+{bytes} bytes	{bytes} バイト
+{count} system(s) selected	{count} システムを選択中
+{earlier}; HTML5 route: {e}	{earlier}; HTML5 経路: {e}
+{e} Nothing was written; the update was cancelled.	{e} 何も書き込まれていません。アップデートはキャンセルされました。
+{e}; trying the IPMI login instead	{e}; 代わりに IPMI ログインを試行します
+{fail}: not connected to a board	{fail}: ボードに接続されていません
+{found} {word} found in {total} addresses  ·  {secs} s	{total} 個のアドレスで {found} {word} が見つかりました  ·  {secs} 秒
+{fps} fps  ·  {rate} KB/s  ·  {keys} keys	{fps} fps  ·  {rate} KB/s  ·  {keys} キー
+{host}:{port} has no address	{host}:{port} にアドレスがありません
+{hours} h {mins} min ago	{hours} 時間 {mins} 分前
+{ip} is restarting its BMC; connect again in about a minute.	{ip} は BMC を再起動中です。約 1 分後に再度接続してください。
+{ip}: its open session is closed and its saved password is forgotten. Nothing changes on the server itself.	{ip}: 開いているセッションを閉じ、保存されたパスワードを削除します。サーバ本体には何も変更されません。
+{key} is held down on the server until you untick it	{key} はチェックを外すまでサーバ上で押されたままになります
+{key} released	{key} を離しました
+{label}: waiting for the board…	{label}: ボードを待っています…
+{last}  ·  {done} of {total}  ·  {found} found	{last}  ·  {done} / {total}  ·  {found} 件見つかりました
+{mins} min ago	{mins} 分前
+{msg} Nothing was written; reset the BMC to leave update mode.	{msg} 何も書き込まれていません。アップデートモードを終了するには BMC をリセットしてください。
+{msg}. Connect the console again.	{msg}。コンソールを再度接続してください。
+{name} was deleted	{name} を削除しました
+{needs}. Choose an IPMIView folder (version 2.25 or later; free from Supermicro) and connect again. ({error})	{needs}。IPMIView フォルダ（バージョン 2.25 以降、Supermicro から無料で入手可能）を選択して再度接続してください。（{error}）
+{n} console users	{n} 人のコンソールユーザー
+{n} of 24 characters.	{n} / 24 文字
+{other} is on. Turn it off first.	{other} がオンです。先にオフにしてください。
+{path}: not an ISO 9660 image	{path}: ISO 9660 イメージではありません
+{path}: shorter than a boot sector	{path}: ブートセクタより短いファイルです
+{path}: shorter than an ISO volume descriptor	{path}: ISO ボリュームディスクリプタより短いファイルです
+{secs} s ago	{secs} 秒前
+{shown} of {total} events match	{total} 件中 {shown} 件のイベントが一致
+{v} ({kind} image)	{v}（{kind} イメージ）
+© 2026 {author}. Released under the MIT License.	© 2026 {author}. MIT ライセンスで公開されています。
+• BIOS updates over the network need Supermicro's SFT-OOB-LIC licence (Maintenance → License).	• ネットワーク経由の BIOS アップデートには Supermicro の SFT-OOB-LIC ライセンスが必要です（メンテナンス → ライセンス）。
+• Passwords are kept in the system keychain, never in plain files.	• パスワードはシステムのキーチェーンに保存され、平文ファイルには保存されません。
+• The BMC needs UDP port 623 (IPMI) and HTTPS (443) reachable from this computer.	• BMC には、このコンピュータから UDP ポート 623（IPMI）と HTTPS（443）でアクセスできる必要があります。
+• The bmcstudio command-line tool does the same jobs from a terminal: bmcstudio --help.	• bmcstudio コマンドラインツールでは、同じ作業をターミナルから実行できます: bmcstudio --help。
+⚠  BMC firmware is being written. Power, resets and settings are locked until it has finished. Do not power off the server or unplug it.	⚠  BMC ファームウェアを書き込み中です。完了するまで電源、リセット、設定はロックされます。サーバの電源を切ったり、電源プラグを抜いたりしないでください。
+✔  Trusted on this computer, until {until}	✔  このコンピュータで {until} まで信頼済み
+✔ Added	✔ 追加しました
+Wait for an answer	応答の待ち時間
+Ask again	再試行
+time	回
+times	回

@@ -140,6 +140,55 @@ impl Web {
         }
     }
 
+    /// Puts a certificate and key on the board as its SSL page does, and
+    /// returns once the board has checked them. The page renames its two
+    /// file fields to where each file goes on the board (`/tmp/cert.pem`
+    /// and `/tmp/key.pem` on X10 firmware) and adds its security token as
+    /// a form field; anything else is refused with HTTP 403.
+    pub fn upload_ssl(&self, cert: &[u8], key: &[u8]) -> Result<(), String> {
+        self.upload_ssl_as(cert, key, "application/octet-stream")
+    }
+
+    pub(crate) fn upload_ssl_as(&self, cert: &[u8], key: &[u8], file_type: &str) -> Result<(), String> {
+        let page = "/cgi/url_redirect.cgi?url_name=config_ssl";
+        let html = self.request_raw("GET", page, None, &[], None)?;
+        let (cert_field, key_field) = ssl_field_names(&html.text());
+        let token = page_csrf(&html.body);
+        let boundary = format!(
+            "----BmcStudio{}",
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0)
+        );
+        // In the page's order: the two files, then the token it appends.
+        let mut body = Vec::new();
+        for (field, name, data) in [(cert_field.as_str(), "cert.pem", cert), (key_field.as_str(), "key.pem", key)] {
+            body.extend_from_slice(
+                format!(
+                    "--{boundary}\r\nContent-Disposition: form-data; name=\"{field}\"; filename=\"{name}\"\r\n\
+                     Content-Type: {file_type}\r\n\r\n"
+                )
+                .as_bytes(),
+            );
+            body.extend_from_slice(data);
+            body.extend_from_slice(b"\r\n");
+        }
+        if let Some(t) = &token {
+            body.extend_from_slice(format!("--{boundary}\r\nContent-Disposition: form-data; name=\"CSRF_TOKEN\"\r\n\r\n{t}\r\n").as_bytes());
+        }
+        body.extend_from_slice(format!("--{boundary}--\r\n").as_bytes());
+        let ct = format!("multipart/form-data; boundary={boundary}");
+        let referer = format!("https://{}{page}", self.host_header());
+        let r = self.request_raw("POST", "/cgi/upload_ssl.cgi", Some((&ct, &body)), &[("Referer", referer)], None)?;
+        if r.status >= 400 {
+            return Err(format!("The board refused the upload (HTTP {}).", r.status));
+        }
+        let x = self.read("SSL_VALIDATE.XML", "(0,0)")?;
+        match x.first("SSL_INFO").map(|e| e.get("VALIDATE").trim().to_string()).as_deref() {
+            Some("1") => Ok(()),
+            Some(_) => Err("The board checked the certificate and did not accept it; it keeps the one it has.".into()),
+            None => Err("The board did not say whether it accepted the certificate.".into()),
+        }
+    }
+
     /// The names of the cookies held (never their values), for the log.
     pub fn cookie_names(&self) -> String {
         let jar = self.cookie.lock().unwrap();
@@ -518,6 +567,29 @@ pub fn is_unreachable(e: &str) -> bool {
 }
 
 /// The security token in a board page: `SmcCsrfInsert ("CSRF_TOKEN", "…")`.
+/// The names the SSL page's certificate and key fields are sent under: the
+/// form's own (`cert_file`, `key_file`), unless the page's script renames
+/// them (`sslcrt.setAttribute('NAME', '/tmp/cert.pem')`, commented out on
+/// some firmware, which then keeps the form's names).
+pub(crate) fn ssl_field_names(html: &str) -> (String, String) {
+    let attr = |tag_id: &str| -> Option<String> {
+        let at = html.find(&format!("id=\"{tag_id}\""))?;
+        let start = html[..at].rfind("<input")?;
+        let tag = &html[start..html[start..].find('>').map(|e| start + e)?];
+        let n = tag.find("name=\"")? + 6;
+        Some(tag[n..].split('"').next()?.to_string())
+    };
+    let renamed = |var: &str| -> Option<String> {
+        html.lines()
+            .map(str::trim)
+            .filter(|l| !l.starts_with("//"))
+            .find_map(|l| l.strip_prefix(&format!("{var}.setAttribute('NAME', '"))?.split('\'').next().map(str::to_string))
+    };
+    let cert = renamed("sslcrt").or_else(|| attr("sslcrt_file")).unwrap_or_else(|| "cert_file".into());
+    let key = renamed("privkey").or_else(|| attr("privkey_file")).unwrap_or_else(|| "key_file".into());
+    (cert, key)
+}
+
 pub(crate) fn page_csrf(body: &[u8]) -> Option<String> {
     let text = String::from_utf8_lossy(body);
     let i = text.find("SmcCsrfInsert")?;
@@ -973,5 +1045,58 @@ impl WebState {
             let _ = std::thread::Builder::new().name("web-logout".into()).spawn(move || w.logout());
         }
         *self = WebState::default();
+    }
+}
+
+/// `BMC_HOST`, `BMC_USER`, `BMC_PASS` and `BMC_PAGE` set: prints a page of the
+/// board's own web interface (and `BMC_JS`, a script it loads) to look at.
+#[cfg(test)]
+mod page_dump {
+    #[test]
+    #[ignore]
+    fn dump_board_page() {
+        let e = |k: &str| std::env::var(k).unwrap();
+        let web = super::Web::new(&e("BMC_HOST"), &e("BMC_USER"), &e("BMC_PASS")).unwrap();
+        web.login().unwrap();
+        for path in [format!("/cgi/url_redirect.cgi?url_name={}", e("BMC_PAGE"))].into_iter().chain(std::env::var("BMC_JS").ok()) {
+            let r = web.request_raw("GET", &path, None, &[], None).unwrap();
+            println!("==== {path} ({})\n{}", r.status, r.text());
+        }
+    }
+}
+
+
+#[cfg(test)]
+mod ssl_fields {
+    #[test]
+    fn reads_the_ssl_pages_field_names() {
+        let form = r#"<input type="file" name="cert_file" id="sslcrt_file" /> <input type="file" name="key_file" id="privkey_file" />"#;
+        // This board's page: the renaming is commented out.
+        let x10 = format!("//  sslcrt.setAttribute('NAME', '/tmp/cert.pem');\n//  privkey.setAttribute('NAME', '/tmp/key.pem');\n{form}");
+        assert_eq!(super::ssl_field_names(&x10), ("cert_file".into(), "key_file".into()));
+        let renamed = format!("    sslcrt.setAttribute('NAME', '/etc/actualcert.pem?16384');\n    privkey.setAttribute('NAME', '/etc/actualprivkey.pem?16384');\n{form}");
+        assert_eq!(super::ssl_field_names(&renamed), ("/etc/actualcert.pem?16384".into(), "/etc/actualprivkey.pem?16384".into()));
+        assert_eq!(super::ssl_field_names(""), ("cert_file".into(), "key_file".into()));
+    }
+
+}
+
+/// `BMC_*` and `CERT`, `KEY` (files) set: uploads them as the SSL page does
+/// and prints whether the board accepts them. The board only switches to
+/// an accepted certificate after a BMC reset.
+#[cfg(test)]
+mod ssl_try {
+    #[test]
+    #[ignore]
+    fn try_ssl_files() {
+        let e = |k: &str| std::env::var(k).unwrap();
+        let web = super::Web::new(&e("BMC_HOST"), &e("BMC_USER"), &e("BMC_PASS")).unwrap();
+        web.login().unwrap();
+        let cert = std::fs::read(e("CERT")).unwrap();
+        let key = std::fs::read(e("KEY")).unwrap();
+        let ct = std::env::var("CT").unwrap_or("application/octet-stream".into());
+        println!("RESULT {:?}", web.upload_ssl_as(&cert, &key, &ct));
+        let x = web.post_form("/cgi/ipmi.cgi", "op=SSL_VALIDATE.XML&r=(0,0)").unwrap();
+        println!("VALIDATE {}", x.text().trim());
     }
 }

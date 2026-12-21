@@ -370,14 +370,14 @@ pub fn run_in_background(host: String, user: String, password: String, job: Job)
 }
 
 fn run(host: &str, user: &str, password: &str, job: Job) -> Outcome {
-    let timeout = Duration::from_secs(crate::mechanics::DEFAULT_TIMEOUT_S as u64);
+    let timeout = crate::mechanics::timeout();
     let mut client = match crate::ipmi::Client::open(
         host,
         user,
         password,
         crate::mechanics::DEFAULT_CIPHER_SUITE,
         timeout,
-        crate::mechanics::DEFAULT_RETRY,
+        crate::mechanics::retries(),
     ) {
         Ok(c) => c,
         Err(e) => {

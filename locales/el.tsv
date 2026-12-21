@@ -1,0 +1,1371 @@
+ (the password could not be saved: {e})	 (δεν ήταν δυνατή η αποθήκευση του κωδικού πρόσβασης: {e})
+ · {what}	 · {what}
+"{p}" is not a key this console knows	Το «{p}» δεν είναι πλήκτρο που αναγνωρίζει αυτή η κονσόλα
+% efficient	% απόδοση
+(an empty page)	(κενή σελίδα)
++  Add a system	+  Προσθήκη συστήματος
+1 console user	1 χρήστης κονσόλας
+1 to 30 minutes, or 0 to never sign out.	1 έως 30 λεπτά ή 0 για να μη γίνεται ποτέ αποσύνδεση.
+1 · Licence	1 · Άδεια χρήσης
+2 · BIOS file	2 · Αρχείο BIOS
+3 · Write the BIOS	3 · Εγγραφή του BIOS
+A Supermicro product key unlocks extra BMC features such as BIOS update from the web and RAID management.	Ένα κλειδί προϊόντος Supermicro ξεκλειδώνει πρόσθετες λειτουργίες του BMC, όπως ενημέρωση του BIOS από τη διεπαφή web και διαχείριση RAID.
+A board that stays silent is given up on after about {worst} s.	Μια πλακέτα που δεν αποκρίνεται εγκαταλείπεται μετά από περίπου {worst} s.
+A product key has only 0–9 and A–F; this one has {chars}.	Ένα κλειδί προϊόντος περιέχει μόνο 0–9 και A–F· αυτό περιέχει {chars}.
+A test alert was sent. Check that it arrived.	Στάλθηκε μια δοκιμαστική ειδοποίηση. Ελέγξτε ότι παραδόθηκε.
+AC input	Είσοδος AC
+AC lost	Απώλεια AC
+ACCEPT (allow)	ACCEPT (αποδοχή)
+ACPI Power State	Κατάσταση τροφοδοσίας ACPI
+ACPI System Power State	Κατάσταση τροφοδοσίας συστήματος ACPI
+AMI BIOS image	Εικόνα AMI BIOS
+About BMC Studio	Πληροφορίες για το BMC Studio
+Absolute	Απόλυτη
+Absolute (Windows, Ubuntu, RHEL 6 and later)	Απόλυτη (Windows, Ubuntu, RHEL 6 και νεότερα)
+Account lockout duration	Διάρκεια κλειδώματος λογαριασμού
+Activate	Ενεργοποίηση
+Activate a product key	Ενεργοποίηση κλειδιού προϊόντος
+Activate session successful	Η ενεργοποίηση της συνεδρίας ολοκληρώθηκε
+Activate session successful{note}	Η ενεργοποίηση της συνεδρίας ολοκληρώθηκε{note}
+Activated	Ενεργοποιημένο
+Active Directory	Active Directory
+Active Directory settings saved.	Οι ρυθμίσεις Active Directory αποθηκεύτηκαν.
+Active Interface	Ενεργή διασύνδεση
+Add	Προσθήκη
+Add User	Προσθήκη χρήστη
+Add a new system...	Προσθήκη νέου συστήματος...
+Add a system	Προσθήκη συστήματος
+Add a system with + (or File → New System…), or use Discover devices to find BMCs on your network.	Προσθέστε ένα σύστημα με το + (ή Αρχείο → Νέο σύστημα…) ή χρησιμοποιήστε τον Εντοπισμό συσκευών για να βρείτε BMC στο δίκτυό σας.
+Add group	Προσθήκη ομάδας
+Add rule	Προσθήκη κανόνα
+Address	Διεύθυνση
+Address/mask	Διεύθυνση/μάσκα
+Addresses, VLAN, DNS (IPMI)	Διευθύνσεις, VLAN, DNS (IPMI)
+Add…	Προσθήκη…
+Administrator	Διαχειριστής
+Administrator only	Μόνο διαχειριστής
+Advanced Settings	Ρυθμίσεις για προχωρημένους
+Alert {n}	Ειδοποίηση {n}
+Alert {n} cleared.	Η ειδοποίηση {n} διαγράφηκε.
+Alert {n} saved.	Η ειδοποίηση {n} αποθηκεύτηκε.
+Alerts	Ειδοποιήσεις
+All	Όλα
+Allow or block addresses	Αποδοχή ή αποκλεισμός διευθύνσεων
+Alt+Enter	Alt+Enter
+Alt+Hyphen	Alt+Παύλα
+Alt+Print Screen	Alt+Print Screen
+Alt+Space	Alt+Διάστημα
+Another user is updating this board (the update lock is taken).	Άλλος χρήστης ενημερώνει αυτή την πλακέτα (το κλείδωμα ενημέρωσης είναι δεσμευμένο).
+Another user is updating this board (the update lock is taken). Wait for the BMC to restart.	Άλλος χρήστης ενημερώνει αυτή την πλακέτα (το κλείδωμα ενημέρωσης είναι δεσμευμένο). Περιμένετε να γίνει επανεκκίνηση του BMC.
+Are you sure that you want to cold reset the BMC? This session will be terminated.	Είστε βέβαιοι ότι θέλετε ψυχρή επαναφορά του BMC; Αυτή η συνεδρία θα τερματιστεί.
+Are you sure that you want to reboot the system?	Είστε βέβαιοι ότι θέλετε επανεκκίνηση του συστήματος;
+Are you sure that you want to warm reset the BMC? This session will be terminated.	Είστε βέβαιοι ότι θέλετε θερμή επαναφορά του BMC; Αυτή η συνεδρία θα τερματιστεί.
+Are you sure to power down the system?	Είστε βέβαιοι ότι θέλετε να απενεργοποιήσετε το σύστημα;
+Are you sure to power up the system?	Είστε βέβαιοι ότι θέλετε να ενεργοποιήσετε το σύστημα;
+Are you sure to reset the system?	Είστε βέβαιοι ότι θέλετε να επαναφέρετε το σύστημα;
+Are you sure to shutdown the system?	Είστε βέβαιοι ότι θέλετε να τερματίσετε το σύστημα;
+Are you sure you want to delete user {name} (ID {id})?	Είστε βέβαιοι ότι θέλετε να διαγράψετε τον χρήστη {name} (ID {id});
+Ask the board to redraw the whole screen	Αίτημα στην πλακέτα για επανασχεδίαση ολόκληρης της οθόνης
+Ask the operating system to shut down (soft power off)?	Να ζητηθεί από το λειτουργικό σύστημα να τερματιστεί (ήπια απενεργοποίηση);
+Ask the operating system to shut down?	Να ζητηθεί από το λειτουργικό σύστημα να τερματιστεί;
+Asked the board for {quality} picture quality	Ζητήθηκε από την πλακέτα ποιότητα εικόνας {quality}
+Asking {host} for a console token…	Αίτημα διακριτικού κονσόλας από τον {host}…
+Authentication	Έλεγχος ταυτότητας
+Authentication key	Κλειδί ελέγχου ταυτότητας
+Auto Detection	Αυτόματος εντοπισμός
+Automatic	Αυτόματα
+BIOS	BIOS
+BIOS Update	Ενημέρωση BIOS
+BIOS Version	Έκδοση BIOS
+BIOS build time	Ημερομηνία BIOS
+BIOS in the file	BIOS στο αρχείο
+BIOS on the board	BIOS στην πλακέτα
+BIOS settings may go back to their defaults with a new BIOS. Note any you changed (boot order, RAID mode, virtualisation).	Οι ρυθμίσεις BIOS ενδέχεται να επανέλθουν στις προεπιλογές με νέο BIOS. Σημειώστε όσες αλλάξατε (σειρά εκκίνησης, λειτουργία RAID, εικονικοποίηση).
+BIOS update failed.	Η ενημέρωση του BIOS απέτυχε.
+BIOS upload failed.	Η μεταφόρτωση του BIOS απέτυχε.
+BIOS version	Έκδοση BIOS
+BIOS written. The server uses it from its next start.	Το BIOS εγγράφηκε. Ο διακομιστής θα το χρησιμοποιήσει από την επόμενη εκκίνηση.
+BMC	BMC
+BMC Firmware	Υλικολογισμικό BMC
+BMC MAC address	Διεύθυνση MAC του BMC
+BMC Mode	Λειτουργία BMC
+BMC Reset	Επαναφορά BMC
+BMC Setting	Ρυθμίσεις BMC
+BMC Studio	BMC Studio
+BMC Studio Help	Βοήθεια BMC Studio
+BMC cold reset requested, session will be terminated	Ζητήθηκε ψυχρή επαναφορά του BMC, η συνεδρία θα τερματιστεί
+BMC configuration	Διαμόρφωση BMC
+BMC firmware	Υλικολογισμικό BMC
+BMC host name	Όνομα κεντρικού υπολογιστή BMC
+BMC key (KG)	Κλειδί BMC (KG)
+BMC stuck in update mode?	Το BMC κόλλησε σε λειτουργία ενημέρωσης;
+BMC warm reset requested, session will be terminated	Ζητήθηκε θερμή επαναφορά του BMC, η συνεδρία θα τερματιστεί
+BREAK	BREAK
+Back to the system	Επιστροφή στο σύστημα
+Battery OK	Μπαταρία OK
+Battery failed	Βλάβη μπαταρίας
+Battery run time	Χρόνος λειτουργίας μπαταρίας
+Baud Rate (bps)	Ρυθμός baud (bps)
+Before you start: save a configuration backup (Configuration Backup), and make sure someone can reach the server if the BMC does not come back.	Πριν ξεκινήσετε: αποθηκεύστε ένα αντίγραφο ασφαλείας της διαμόρφωσης (Αντίγραφο ασφαλείας διαμόρφωσης) και βεβαιωθείτε ότι κάποιος έχει πρόσβαση στον διακομιστή, αν το BMC δεν επανέλθει.
+Bind DN	Bind DN
+Bind password	Κωδικός πρόσβασης bind
+Blinking	Αναβοσβήνει
+Board Model	Μοντέλο πλακέτας
+Board clock	Ρολόι πλακέτας
+Board time now	Τρέχουσα ώρα πλακέτας
+Boards without PMBus power supplies cannot show their readings here.	Οι πλακέτες χωρίς τροφοδοτικά PMBus δεν μπορούν να εμφανίσουν εδώ τις μετρήσεις τους.
+Boot Control	Έλεγχος εκκίνησης
+Both are PEM text files. The key must not have a passphrase.	Και τα δύο είναι αρχεία κειμένου PEM. Το κλειδί δεν πρέπει να έχει φράση πρόσβασης.
+Both keys need 8+ characters with an upper-case letter, a lower-case letter and a digit.	Και τα δύο κλειδιά χρειάζονται 8+ χαρακτήρες με ένα κεφαλαίο γράμμα, ένα πεζό γράμμα και ένα ψηφίο.
+Bring the console window to the front	Μεταφορά του παραθύρου κονσόλας στο προσκήνιο
+Browsers warn about this board's web page because its certificate is the factory one. BMC Studio can make a certificate for this board alone, put it on the board and trust it on this computer, so the page opens with a padlock.	Τα προγράμματα περιήγησης εμφανίζουν προειδοποίηση για την ιστοσελίδα αυτής της πλακέτας, επειδή το πιστοποιητικό της είναι το εργοστασιακό. Το BMC Studio μπορεί να δημιουργήσει πιστοποιητικό μόνο για αυτή την πλακέτα, να το εγκαταστήσει σε αυτήν και να το ορίσει ως αξιόπιστο σε αυτόν τον υπολογιστή, ώστε η σελίδα να ανοίγει με λουκέτο.
+Built	Δημιουργήθηκε
+CONNECTED	ΣΥΝΔΕΔΕΜΕΝΟ
+CPLD Version	Έκδοση CPLD
+CPLD version	Έκδοση CPLD
+Callback	Επανάκληση
+Can't save to file! {error}	Δεν είναι δυνατή η αποθήκευση στο αρχείο! {error}
+Cancel	Άκυρο
+Cancelled. Nothing was written.	Ακυρώθηκε. Δεν εγγράφηκε τίποτα.
+Cancelled. The BMC restarted on its old firmware; nothing was written.	Ακυρώθηκε. Το BMC επανεκκινήθηκε με το παλιό υλικολογισμικό του· δεν εγγράφηκε τίποτα.
+Cancelled; the BMC is still starting. Give it a minute.	Ακυρώθηκε· το BMC εκκινείται ακόμη. Περιμένετε ένα λεπτό.
+Cancelling the update on the board…	Ακύρωση της ενημέρωσης στην πλακέτα…
+Cancelling: the BMC leaves update mode and restarts (about a minute)…	Ακύρωση: το BMC βγαίνει από τη λειτουργία ενημέρωσης και επανεκκινείται (περίπου ένα λεπτό)…
+Certificate (.pem, .cert)	Πιστοποιητικό (.pem, .cert)
+Change mouse mode	Αλλαγή λειτουργίας ποντικιού
+Change the mouse mode? Close any open remote console and open it again to use it.	Αλλαγή λειτουργίας ποντικιού; Κλείστε τυχόν ανοιχτή απομακρυσμένη κονσόλα και ανοίξτε την ξανά για να την εφαρμόσετε.
+Change web ports	Αλλαγή θυρών web
+Changes to users are written to the board as you make them	Οι αλλαγές στους χρήστες εγγράφονται στην πλακέτα καθώς τις κάνετε
+Chassis Control	Έλεγχος πλαισίου
+Chassis Control failed	Ο έλεγχος πλαισίου απέτυχε
+Chassis Control: {verb} sent to {ip}	Έλεγχος πλαισίου: στάλθηκε {verb} στο {ip}
+Chassis Identify	Αναγνώριση πλαισίου
+Chassis Identify failed	Η αναγνώριση πλαισίου απέτυχε
+Chassis Identify: UID off ({ip})	Αναγνώριση πλαισίου: UID ανενεργό ({ip})
+Chassis Identify: UID on ({ip})	Αναγνώριση πλαισίου: UID ενεργό ({ip})
+Chassis Power	Τροφοδοσία πλαισίου
+Chassis intrusion cleared (sample system)	Η ένδειξη παραβίασης πλαισίου διαγράφηκε (δείγμα συστήματος)
+Chassis intrusion cleared on {ip}	Η ένδειξη παραβίασης πλαισίου διαγράφηκε στο {ip}
+Chassis power is OFF	Η τροφοδοσία πλαισίου είναι ΑΠΕΝΕΡΓΗ
+Chassis power is ON	Η τροφοδοσία πλαισίου είναι ΕΝΕΡΓΗ
+Checking that no other update is running…	Έλεγχος ότι δεν εκτελείται άλλη ενημέρωση…
+Choose .bin file…	Επιλογή αρχείου .bin…
+Choose BIOS file…	Επιλογή αρχείου BIOS…
+Choose IPMIView folder…	Επιλογή φακέλου IPMIView…
+Choose the BIOS file first (step 2).	Επιλέξτε πρώτα το αρχείο BIOS (βήμα 2).
+Choose your IPMIView folder	Επιλέξτε τον φάκελο του IPMIView
+Choose…	Επιλογή…
+Cipher Suite	Σουίτα κρυπτογράφησης
+Clear	Εκκαθάριση
+Clear Chassis Intrusion	Εκκαθάριση παραβίασης πλαισίου
+Clear System Event Log done	Η εκκαθάριση του αρχείου συμβάντων συστήματος ολοκληρώθηκε
+Clear alert	Εκκαθάριση ειδοποίησης
+Clear alert {n}? It stops sending.	Εκκαθάριση της ειδοποίησης {n}; Θα σταματήσει να αποστέλλεται.
+Clear the search	Εκκαθάριση αναζήτησης
+Clearing chassis intrusion	Εκκαθάριση παραβίασης πλαισίου
+Clearing the event log	Εκκαθάριση του αρχείου συμβάντων
+Click for 100 %	Κάντε κλικ για 100 %
+Click the screen to control it	Κάντε κλικ στην οθόνη για να την ελέγξετε
+Click to control this server	Κάντε κλικ για να ελέγξετε αυτόν τον διακομιστή
+Clipboard	Πρόχειρο
+Clock, time zone, NTP	Ρολόι, ζώνη ώρας, NTP
+Close	Κλείσιμο
+Close Other Sessions	Κλείσιμο άλλων συνεδριών
+Close Session	Κλείσιμο συνεδρίας
+Close Window	Κλείσιμο παραθύρου
+Close session	Κλείσιμο συνεδρίας
+Close this session	Κλείσιμο αυτής της συνεδρίας
+Communities cannot contain # or %.	Οι κοινότητες δεν μπορούν να περιέχουν # ή %.
+Community	Κοινότητα
+Community, receivers (IPMI)	Κοινότητα, παραλήπτες (IPMI)
+Configuration Backup	Αντίγραφο ασφαλείας διαμόρφωσης
+Configuration loaded. The BMC restarts; wait about a minute and connect again.	Η διαμόρφωση φορτώθηκε. Το BMC επανεκκινείται· περιμένετε περίπου ένα λεπτό και συνδεθείτε ξανά.
+Confirm	Επιβεβαίωση
+Confirm Save	Επιβεβαίωση αποθήκευσης
+Connect	Σύνδεση
+Connect Drive	Σύνδεση μονάδας
+Connect ISO	Σύνδεση ISO
+Connected · power off	Συνδέθηκε · απενεργοποιημένο
+Connected · power on	Συνδέθηκε · ενεργοποιημένο
+Connecting…	Σύνδεση…
+Connection Timeout	Χρονικό όριο σύνδεσης
+Connection settings	Ρυθμίσεις σύνδεσης
+Console	Κονσόλα
+Console open	Η κονσόλα είναι ανοιχτή
+Console options	Επιλογές κονσόλας
+Console options (this board's console has none)	Επιλογές κονσόλας (η κονσόλα αυτής της πλακέτας δεν έχει)
+Console output above is sample text from the demo BMC data.	Η έξοδος κονσόλας παραπάνω είναι δείγμα κειμένου από τα δεδομένα επίδειξης του BMC.
+Console redirection is stopped. Press Start to open the text console.	Η ανακατεύθυνση κονσόλας έχει διακοπεί. Πατήστε «Έναρξη» για να ανοίξετε την κονσόλα κειμένου.
+Console type	Τύπος κονσόλας
+Console users	Χρήστες κονσόλας
+Console window	Παράθυρο κονσόλας
+Control allowed: click the screen to use it	Ο έλεγχος επιτρέπεται: κάντε κλικ στην οθόνη για να τη χρησιμοποιήσετε
+Controlling the server  ·  {keys} releases	Έλεγχος του διακομιστή  ·  {keys} για αποδέσμευση
+Copied	Αντιγράφηκε
+Copy	Αντιγραφή
+Copy screen as picture	Αντιγραφή οθόνης ως εικόνας
+Cores (active)	Πυρήνες (ενεργοί)
+Could not clear the chassis intrusion	Δεν ήταν δυνατή η εκκαθάριση της παραβίασης πλαισίου
+Could not copy the screen: {e}	Δεν ήταν δυνατή η αντιγραφή της οθόνης: {e}
+Could not open a browser: {error}	Δεν ήταν δυνατό το άνοιγμα προγράμματος περιήγησης: {error}
+Could not open the console: {error}	Δεν ήταν δυνατό το άνοιγμα της κονσόλας: {error}
+Could not read from the board: {e}	Δεν ήταν δυνατή η ανάγνωση από την πλακέτα: {e}
+Could not read it: {e}	Δεν ήταν δυνατή η ανάγνωσή του: {e}
+Could not read the board: {e}	Δεν ήταν δυνατή η ανάγνωση της πλακέτας: {e}
+Could not read the fan mode	Δεν ήταν δυνατή η ανάγνωση της λειτουργίας ανεμιστήρων
+Could not read the file: {error}	Δεν ήταν δυνατή η ανάγνωση του αρχείου: {error}
+Could not read the file: {e}	Δεν ήταν δυνατή η ανάγνωση του αρχείου: {e}
+Could not record: {e}	Δεν ήταν δυνατή η καταγραφή: {e}
+Could not reset the BMC	Δεν ήταν δυνατή η επαναφορά του BMC
+Could not save it: {error}	Δεν ήταν δυνατή η αποθήκευσή του: {error}
+Could not save the groups: {e}	Δεν ήταν δυνατή η αποθήκευση των ομάδων: {e}
+Could not save the network settings: {error}	Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων δικτύου: {error}
+Could not save the system list: {e}	Δεν ήταν δυνατή η αποθήκευση της λίστας συστημάτων: {e}
+Could not save the user: {e}	Δεν ήταν δυνατή η αποθήκευση του χρήστη: {e}
+Could not set the fan mode	Δεν ήταν δυνατός ο ορισμός της λειτουργίας ανεμιστήρων
+Could not take a picture through the console: {why}	Δεν ήταν δυνατή η λήψη εικόνας μέσω της κονσόλας: {why}
+Could not write the file: {e}	Δεν ήταν δυνατή η εγγραφή του αρχείου: {e}
+Critical	Κρίσιμο
+Critical and above	Κρίσιμο και άνω
+Ctrl+Shift+F5	Ctrl+Shift+F5
+Current	Ρεύμα
+Current SEL Device Timestamp:	Τρέχουσα χρονοσφραγίδα συσκευής SEL:
+Current certificate	Τρέχον πιστοποιητικό
+Cut the server's power now, like holding its power button? Anything unsaved on it is lost.	Διακοπή της τροφοδοσίας του διακομιστή τώρα, σαν να κρατάτε πατημένο το κουμπί λειτουργίας; Ό,τι δεν έχει αποθηκευτεί σε αυτόν θα χαθεί.
+Cycle count	Πλήθος κύκλων
+DC 12 V output	Έξοδος DC 12 V
+DHCPv6 Disabled	DHCPv6 ανενεργό
+DHCPv6 Stateful	DHCPv6 με κατάσταση
+DHCPv6 Stateless	DHCPv6 χωρίς κατάσταση
+DNS server	Διακομιστής DNS
+DROP (block)	DROP (αποκλεισμός)
+Dark Appearance	Σκούρα εμφάνιση
+Date & Time	Ημερομηνία & ώρα
+Date (year-month-day)	Ημερομηνία (έτος-μήνας-ημέρα)
+Date and time saved.	Η ημερομηνία και η ώρα αποθηκεύτηκαν.
+Date/Time	Ημερομηνία/ώρα
+Daylight saving time	Θερινή ώρα
+Dedicated	Αποκλειστική
+Delete	Διαγραφή
+Delete Group	Διαγραφή ομάδας
+Delete Group…	Διαγραφή ομάδας…
+Delete System	Διαγραφή συστήματος
+Delete System…	Διαγραφή συστήματος…
+Delete group	Διαγραφή ομάδας
+Delete role group	Διαγραφή ομάδας ρόλων
+Delete role group {n} ({name})?	Διαγραφή της ομάδας ρόλων {n} ({name});
+Delete rule	Διαγραφή κανόνα
+Delete rule {no}?	Διαγραφή του κανόνα {no};
+Delete the group “{name}”?	Διαγραφή της ομάδας «{name}»;
+Delete the selected system	Διαγραφή του επιλεγμένου συστήματος
+Delete “{name}” from the list?	Διαγραφή του «{name}» από τη λίστα;
+Description	Περιγραφή
+Device 1	Συσκευή 1
+Device 2	Συσκευή 2
+Device identity	Ταυτότητα συσκευής
+Device name	Όνομα συσκευής
+Device {number}	Συσκευή {number}
+Devices	Συσκευές
+Disabled	Ανενεργό
+Disconnect	Αποσύνδεση
+Discover IPMI Devices	Εντοπισμός συσκευών IPMI
+Discover IPMI Devices…	Εντοπισμός συσκευών IPMI…
+Discover IPMI devices on the network	Εντοπισμός συσκευών IPMI στο δίκτυο
+Discover devices	Εντοπισμός συσκευών
+Discovery finished: {count} found	Ο εντοπισμός ολοκληρώθηκε: βρέθηκαν {count}
+Do not close this window, power off the server or reset the BMC while it writes. A BIOS written halfway leaves the server unable to start.	Μην κλείσετε αυτό το παράθυρο, μην απενεργοποιήσετε τον διακομιστή και μην επαναφέρετε το BMC όσο διαρκεί η εγγραφή. Ένα BIOS που εγγράφηκε μισό αφήνει τον διακομιστή χωρίς δυνατότητα εκκίνησης.
+Do not close this window, power off the server or reset the BMC while it writes. It takes about 5–10 minutes.	Μην κλείσετε αυτό το παράθυρο, μην απενεργοποιήσετε τον διακομιστή και μην επαναφέρετε το BMC όσο διαρκεί η εγγραφή. Διαρκεί περίπου 5–10 λεπτά.
+Documentation	Τεκμηρίωση
+Domain	Τομέας
+Domain controller {n}	Ελεγκτής τομέα {n}
+Domain controllers must be IPv4 addresses.	Οι ελεγκτές τομέα πρέπει να είναι διευθύνσεις IPv4.
+Done	Τέλος
+Done. The BMC restarted with the new firmware; connect again.	Ολοκληρώθηκε. Το BMC επανεκκινήθηκε με το νέο υλικολογισμικό· συνδεθείτε ξανά.
+Done. The BMC restarted; sign in again to see the new version.	Ολοκληρώθηκε. Το BMC επανεκκινήθηκε· συνδεθείτε ξανά για να δείτε τη νέα έκδοση.
+Double-click for Group Management · right-click for more	Διπλό κλικ για Διαχείριση ομάδων · δεξί κλικ για περισσότερα
+Double-click the system in the sidebar and sign in with the BMC's user name and password.	Κάντε διπλό κλικ στο σύστημα στην πλαϊνή στήλη και συνδεθείτε με το όνομα χρήστη και τον κωδικό πρόσβασης του BMC.
+Double-click to open · right-click for more	Διπλό κλικ για άνοιγμα · δεξί κλικ για περισσότερα
+Download the BIOS for this exact board from Supermicro and unzip it. The image is the large file (often named like the board, e.g. X10DRi9.B22, or ending in .rom/.bin).	Κατεβάστε το BIOS για τη συγκεκριμένη πλακέτα από τη Supermicro και αποσυμπιέστε το. Η εικόνα είναι το μεγάλο αρχείο (συχνά με όνομα όπως η πλακέτα, π.χ. X10DRi9.B22, ή με κατάληξη .rom/.bin).
+Download the BMC firmware for this exact board from Supermicro, unzip it and choose the .bin file.	Κατεβάστε το υλικολογισμικό BMC για τη συγκεκριμένη πλακέτα από τη Supermicro, αποσυμπιέστε το και επιλέξτε το αρχείο .bin.
+Downloads the BMC's settings as a .bin file.	Λήψη των ρυθμίσεων του BMC ως αρχείου .bin.
+Drive 1 stopped	Η μονάδα 1 σταμάτησε
+Drive redirection	Ανακατεύθυνση μονάδας
+Duplicated Group name!	Διπλότυπο όνομα ομάδας!
+Duplicated System name!	Διπλότυπο όνομα συστήματος!
+Dynamic DNS	Δυναμικό DNS
+Dynamic DNS settings sent; the values below are what the board now holds.	Οι ρυθμίσεις δυναμικού DNS στάλθηκαν· οι παρακάτω τιμές είναι αυτές που διατηρεί τώρα η πλακέτα.
+E-mail to	Email προς
+Each power supply slot: its state, input and output, temperatures and fans.	Κάθε υποδοχή τροφοδοτικού: η κατάστασή της, η είσοδος και η έξοδος, οι θερμοκρασίες και οι ανεμιστήρες.
+Each sensor's readings since this session connected (up to a day).	Οι μετρήσεις κάθε αισθητήρα από τη σύνδεση αυτής της συνεδρίας (έως μία ημέρα).
+Edit	Επεξεργασία
+Edit Group…	Επεξεργασία ομάδας…
+Edit macros…	Επεξεργασία μακροεντολών…
+Eject request	Αίτημα εξαγωγής
+Enabled	Ενεργό
+Encryption	Κρυπτογράφηση
+Enter 0 to 30.	Εισαγάγετε 0 έως 30.
+Enter Full Screen	Πλήρης οθόνη
+Enter a group name	Εισαγάγετε όνομα ομάδας
+Enter at least one NTP server, or turn NTP off.	Εισαγάγετε τουλάχιστον έναν διακομιστή NTP ή απενεργοποιήστε το NTP.
+Enter at least one domain controller.	Εισαγάγετε τουλάχιστον έναν ελεγκτή τομέα.
+Enter both communities.	Εισαγάγετε και τις δύο κοινότητες.
+Enter the DNS server's IPv4 address.	Εισαγάγετε τη διεύθυνση IPv4 του διακομιστή DNS.
+Enter the LDAP server's IPv4 address.	Εισαγάγετε τη διεύθυνση IPv4 του διακομιστή LDAP.
+Enter the RADIUS server's IPv4 address.	Εισαγάγετε τη διεύθυνση IPv4 του διακομιστή RADIUS.
+Enter the SMTP server's name or address.	Εισαγάγετε το όνομα ή τη διεύθυνση του διακομιστή SMTP.
+Enter the bind DN and the search base.	Εισαγάγετε το bind DN και τη βάση αναζήτησης.
+Enter the group name and domain (no spaces or symbols such as , ; @ #).	Εισαγάγετε το όνομα και τον τομέα της ομάδας (χωρίς κενά ή σύμβολα όπως , ; @ #).
+Enter the host name (1 to 63 characters).	Εισαγάγετε το όνομα κεντρικού υπολογιστή (1 έως 63 χαρακτήρες).
+Enter the password to connect.	Εισαγάγετε τον κωδικό πρόσβασης για σύνδεση.
+Enter the shared secret (up to 31 characters, without # or %).	Εισαγάγετε το κοινόχρηστο μυστικό (έως 31 χαρακτήρες, χωρίς # ή %).
+Enter the syslog server's IPv4 address.	Εισαγάγετε τη διεύθυνση IPv4 του διακομιστή syslog.
+Enter the user domain (no spaces or symbols such as , ; @ #).	Εισαγάγετε τον τομέα χρήστη (χωρίς κενά ή σύμβολα όπως , ; @ #).
+Entering update mode…	Είσοδος σε λειτουργία ενημέρωσης…
+Error	Σφάλμα
+Event	Συμβάν
+Event Log	Αρχείο συμβάντων
+Event Log Export done: {path}	Η εξαγωγή του αρχείου συμβάντων ολοκληρώθηκε: {path}
+Event Type	Τύπος συμβάντος
+Event level	Επίπεδο συμβάντος
+Every port must be a number from 1 to 65535.	Κάθε θύρα πρέπει να είναι αριθμός από 1 έως 65535.
+Examples: Ctrl+Shift+Esc, Ctrl+Alt+F2, Win+R, Alt+SysRq+B	Παραδείγματα: Ctrl+Shift+Esc, Ctrl+Alt+F2, Win+R, Alt+SysRq+B
+FAN Control	Έλεγχος ανεμιστήρων
+FRU	FRU
+Factory Default	Εργοστασιακές ρυθμίσεις
+Factory defaults restored. The BMC restarts; wait about a minute and connect again (its address may have changed).	Οι εργοστασιακές ρυθμίσεις επαναφέρθηκαν. Το BMC επανεκκινείται· περιμένετε περίπου ένα λεπτό και συνδεθείτε ξανά (η διεύθυνσή του μπορεί να έχει αλλάξει).
+Failed login attempt lockout threshold	Όριο αποτυχημένων συνδέσεων για κλείδωμα
+Failed login counter reset	Μηδενισμός μετρητή αποτυχημένων συνδέσεων
+Failover	Failover
+Fan	Ανεμιστήρας
+Fan Mode	Λειτουργία ανεμιστήρων
+Fan mode set to {mode}	Η λειτουργία ανεμιστήρων ορίστηκε σε {mode}
+Fan mode set to {mode} on {ip}	Η λειτουργία ανεμιστήρων ορίστηκε σε {mode} στο {ip}
+Fan mode: {mode}	Λειτουργία ανεμιστήρων: {mode}
+Fans	Ανεμιστήρες
+File	Αρχείο
+Fill in the date and time with numbers.	Συμπληρώστε την ημερομηνία και την ώρα με αριθμούς.
+Fill in the network this computer is on	Συμπληρώστε το δίκτυο στο οποίο βρίσκεται αυτός ο υπολογιστής
+Finds server management controllers (BMCs) that answer IPMI on UDP port 623.	Εντοπίζει ελεγκτές διαχείρισης διακομιστών (BMC) που αποκρίνονται σε IPMI στη θύρα UDP 623.
+Finishing the recording…	Ολοκλήρωση της καταγραφής…
+Firmware	Υλικολογισμικό
+Firmware Revision	Έκδοση υλικολογισμικού
+Firmware Update	Ενημέρωση υλικολογισμικού
+Firmware build time	Ημ. υλικολογισμικού
+Firmware revision	Έκδοση υλικολογισμικού
+Fit	Προσαρμογή
+Fit the picture to the window	Προσαρμογή της εικόνας στο παράθυρο
+Floppy Image Upload / Drive Redirection	Μεταφόρτωση εικόνας δισκέτας / Ανακατεύθυνση μονάδας
+Floppy image	Εικόνα δισκέτας
+Floppy request	Αίτημα δισκέτας
+Follow live (every 2 s)	Ζωντανή παρακολούθηση (κάθε 2 s)
+For Advanced User. Select Following Protocols based on HW and FW	Για προχωρημένους χρήστες. Επιλέξτε τα παρακάτω πρωτόκολλα βάσει HW και FW
+For example 192.168.20.0/24 for a whole network, or 192.168.20.5/32 for one computer.	Για παράδειγμα 192.168.20.0/24 για ένα ολόκληρο δίκτυο ή 192.168.20.5/32 για έναν υπολογιστή.
+Force Off	Αναγκαστική απενεργοποίηση
+Force Off failed	Η αναγκαστική απενεργοποίηση απέτυχε
+Force Off needs the IPMI connection (Login).	Η αναγκαστική απενεργοποίηση απαιτεί τη σύνδεση IPMI (Σύνδεση).
+Free Space:	Ελεύθερος χώρος:
+From	Από
+Full	Πλήρης
+Full screen (press again to leave)	Πλήρης οθόνη (πατήστε ξανά για έξοδο)
+Gateway	Πύλη
+Gateway IP	IP πύλης
+General	Γενικά
+General Info	Γενικές πληροφορίες
+Get	Ανάκτηση
+Get Chassis Power state succeeded	Η ανάκτηση της κατάστασης τροφοδοσίας πλαισίου ολοκληρώθηκε
+Get Device ID failed: {error}	Η ανάκτηση του αναγνωριστικού συσκευής απέτυχε: {error}
+Get Device ID succeeded	Η ανάκτηση του αναγνωριστικού συσκευής ολοκληρώθηκε
+Get IPMIView (free, from Supermicro)	Λήψη του IPMIView (δωρεάν, από τη Supermicro)
+Get LAN Configuration Parameters succeeded	Η ανάκτηση των παραμέτρων διαμόρφωσης LAN ολοκληρώθηκε
+Get SEL Entry: 1 succeeded	Η ανάκτηση της εγγραφής SEL: 1 ολοκληρώθηκε
+Get SEL Info succeeded	Η ανάκτηση πληροφοριών SEL ολοκληρώθηκε
+Getting started	Πρώτα βήματα
+Good to know	Χρήσιμο να γνωρίζετε
+Graphic view	Γραφική προβολή
+Group	Ομάδα
+Group Management	Διαχείριση ομάδων
+Group Management…	Διαχείριση ομάδων…
+Group Name	Όνομα ομάδας
+Group added	Η ομάδα προστέθηκε
+Group added.	Η ομάδα προστέθηκε.
+Group deleted.	Η ομάδα διαγράφηκε.
+Group domain	Τομέας ομάδας
+Group name	Όνομα ομάδας
+Group saved	Η ομάδα αποθηκεύτηκε
+Group saved.	Η ομάδα αποθηκεύτηκε.
+Group systems in the sidebar to watch many servers at once.	Ομαδοποιήστε συστήματα στην πλαϊνή στήλη για να παρακολουθείτε πολλούς διακομιστές ταυτόχρονα.
+Group {name} deleted	Η ομάδα {name} διαγράφηκε
+Group {n}	Ομάδα {n}
+Group {n} (empty: fill in to add)	Ομάδα {n} (κενή: συμπληρώστε για προσθήκη)
+Groups	Ομάδες
+HTTPS is going off or moving from port 443. The BMC's web page and this app's System, Maintenance and web settings pages stop working until it is back on 443. Continue?	Το HTTPS απενεργοποιείται ή μετακινείται από τη θύρα 443. Η ιστοσελίδα του BMC και οι σελίδες «Σύστημα», «Συντήρηση» και ρυθμίσεων web αυτής της εφαρμογής θα σταματήσουν να λειτουργούν μέχρι να επανέλθει στη θύρα 443. Συνέχεια;
+HW : BMC2,  FW : IPMI 2.0 Standard RMCP+	HW : BMC2,  FW : IPMI 2.0 Standard RMCP+
+HW : BMC2,  FW : IPMI 2.0 non-RMCP+	HW : BMC2,  FW : IPMI 2.0 non-RMCP+
+HW : BMCB,  FW : IPMI 1.5	HW : BMCB,  FW : IPMI 1.5
+Hardware	Υλικό
+Health event	Συμβάν υγείας
+Heavy IO	Έντονη I/O
+Help	Βοήθεια
+Hide BMC Studio	Απόκρυψη του BMC Studio
+Hide Others	Απόκρυψη άλλων
+Hide inactive item	Απόκρυψη ανενεργού στοιχείου
+High	Υψηλό
+High Limit	Ανώτατο όριο
+Highest	Υψηλότατο
+Highest peak	Υψηλότερη αιχμή
+History	Ιστορικό
+Hold down	Παρατεταμένο πάτημα
+Host is off	Εκτός λειτουργίας
+Host is on	Σε λειτουργία
+Hostname	Όνομα κεντρικού υπολογιστή
+Hosts	Κεντρικοί υπολογιστές
+Hot replaceable	Αντικατάσταση εν λειτουργία
+Hours go up to 23, minutes and seconds up to 59.	Οι ώρες φτάνουν έως 23, τα λεπτά και τα δευτερόλεπτα έως 59.
+How long BMC Studio waits for a board to answer, and how often it asks again.	Πόσο περιμένει το BMC Studio την απόκριση μιας πλακέτας και πόσο συχνά ρωτά ξανά.
+How long the BMC's web page stays signed in while nobody uses it.	Πόσο διάστημα παραμένει συνδεδεμένη η ιστοσελίδα του BMC όταν δεν τη χρησιμοποιεί κανείς.
+How the remote console moves the server's mouse. Absolute suits Windows and recent Linux desktops; relative suits older Linux; single mouse hides the second pointer.	Πώς η απομακρυσμένη κονσόλα κινεί το ποντίκι του διακομιστή. Η απόλυτη ταιριάζει σε Windows και πρόσφατα γραφικά περιβάλλοντα Linux· η σχετική σε παλαιότερα Linux· η λειτουργία μονού ποντικιού κρύβει τον δεύτερο δείκτη.
+IMA / floppy limit	Όριο IMA / δισκέτας
+IP Access Control	Έλεγχος πρόσβασης IP
+IP Address	Διεύθυνση IP
+IP access control	Έλεγχος πρόσβασης IP
+IP access control turned off.	Ο έλεγχος πρόσβασης IP απενεργοποιήθηκε.
+IP access control turned on.	Ο έλεγχος πρόσβασης IP ενεργοποιήθηκε.
+IP address	Διεύθυνση IP
+IPMI Device	Συσκευή IPMI
+IPMI Protocol for	Πρωτόκολλο IPMI για
+IPMI Revision	Αναθεώρηση IPMI
+IPMI Security	Ασφάλεια IPMI
+IPMI Security…	Ασφάλεια IPMI…
+IPMI Version	Έκδοση IPMI
+IPMI firmware	Υλικολογισμικό IPMI
+IPMI security settings updated	Οι ρυθμίσεις ασφαλείας IPMI ενημερώθηκαν
+IPMIView folder	Φάκελος IPMIView
+IPv6 Address	Διεύθυνση IPv6
+ISO 9660 block	Μπλοκ ISO 9660
+If an earlier update stopped halfway, the BMC stays in update mode until it restarts. A reset brings it back with the firmware it had.	Αν μια προηγούμενη ενημέρωση σταμάτησε στη μέση, το BMC παραμένει σε λειτουργία ενημέρωσης μέχρι να επανεκκινηθεί. Μια επαναφορά το επαναφέρει με το υλικολογισμικό που είχε.
+In group {name} ({count})	Στην ομάδα {name} ({count})
+In the file	Στο αρχείο
+Info	Πληροφορίες
+Information	Πληροφορίες
+Information and above	Πληροφορίες και άνω
+Install new BMC firmware	Εγκατάσταση νέου υλικολογισμικού BMC
+Installed now	Εγκατεστημένο τώρα
+Installs new BMC firmware with the board's own steps: the BMC goes into update mode, checks the file, writes it and restarts. The server itself keeps running.	Εγκαθιστά νέο υλικολογισμικό BMC με τα βήματα της ίδιας της πλακέτας: το BMC μπαίνει σε λειτουργία ενημέρωσης, ελέγχει το αρχείο, το εγγράφει και επανεκκινείται. Ο ίδιος ο διακομιστής συνεχίζει να λειτουργεί.
+Interface	Διασύνδεση
+Item	Στοιχείο
+Its {n} systems stay in BMC Studio; only the group goes.	Τα {n} συστήματά της παραμένουν στο BMC Studio· διαγράφεται μόνο η ομάδα.
+Join Group	Ένταξη σε ομάδα
+KVM Console	Κονσόλα KVM
+KVM console closed	Η κονσόλα KVM έκλεισε
+Keep in step with NTP servers	Συγχρονισμός με διακομιστές NTP
+Keep the BMC's settings (network, users, alerts)	Διατήρηση των ρυθμίσεων του BMC (δίκτυο, χρήστες, ειδοποιήσεις)
+Keep the sensor records (SDR)	Διατήρηση των εγγραφών αισθητήρων (SDR)
+Key accepted. The licensed features are now available.	Το κλειδί έγινε δεκτό. Οι λειτουργίες της άδειας είναι πλέον διαθέσιμες.
+Key combinations you send often, for the Keys menu.	Συνδυασμοί πλήκτρων που στέλνετε συχνά, για το μενού «Πλήκτρα».
+Key sent, but the board's answer does not say whether it was accepted. The licensed features appear once it is.	Το κλειδί στάλθηκε, αλλά η απάντηση της πλακέτας δεν δείχνει αν έγινε δεκτό. Οι λειτουργίες της άδειας εμφανίζονται μόλις γίνει δεκτό.
+Keyboard and mouse are back on this computer	Το πληκτρολόγιο και το ποντίκι επέστρεψαν σε αυτόν τον υπολογιστή
+Keys	Πλήκτρα
+LAN Config	Διαμόρφωση LAN
+LAN Interface	Διασύνδεση LAN
+LAN{lan} MAC address	Διεύθυνση MAC LAN{lan}
+LDAP	LDAP
+LDAP settings saved.	Οι ρυθμίσεις LDAP αποθηκεύτηκαν.
+Language changed	Η γλώσσα άλλαξε
+Last	Τελευταίο
+Last day	Τελευταία ημέρα
+Last hour	Τελευταία ώρα
+Last week	Τελευταία εβδομάδα
+Later	Αργότερα
+Launch KVM Console	Εκκίνηση κονσόλας KVM
+Layout Configuration saved	Η διαμόρφωση διάταξης αποθηκεύτηκε
+Leave the IP empty for e-mail only, or the e-mail empty for a trap only.	Αφήστε την IP κενή μόνο για email ή το email κενό μόνο για trap.
+Leave user name and password empty for a server without sign-in.	Αφήστε κενά το όνομα χρήστη και τον κωδικό πρόσβασης για διακομιστή χωρίς σύνδεση.
+Leaving update mode: the BMC restarts…	Έξοδος από τη λειτουργία ενημέρωσης: το BMC επανεκκινείται…
+Left Alt	Αριστερό Alt
+Left Windows key	Αριστερό πλήκτρο Windows
+Legacy PXE	Legacy PXE
+Lets people sign in to the BMC through a RADIUS server. Only one of LDAP, Active Directory and RADIUS can be on.	Επιτρέπει στους χρήστες να συνδέονται στο BMC μέσω διακομιστή RADIUS. Μόνο ένα από τα LDAP, Active Directory και RADIUS μπορεί να είναι ενεργό.
+Lets people sign in to the BMC with their LDAP account. Only one of LDAP, Active Directory and RADIUS can be on.	Επιτρέπει στους χρήστες να συνδέονται στο BMC με τον λογαριασμό LDAP τους. Μόνο ένα από τα LDAP, Active Directory και RADIUS μπορεί να είναι ενεργό.
+Lets people sign in with their Windows domain account. Role groups decide what each AD group may do.	Επιτρέπει στους χρήστες να συνδέονται με τον λογαριασμό τομέα Windows τους. Οι ομάδες ρόλων καθορίζουν τι μπορεί να κάνει κάθε ομάδα AD.
+Level	Επίπεδο
+Licence	Άδεια χρήσης
+License	Άδεια χρήσης
+Light Appearance	Φωτεινή εμφάνιση
+Link	Ζεύξη
+Linux function keys	Πλήκτρα λειτουργιών Linux
+Liquid	Υγρό
+Load the settings from {name}? The BMC restarts and may come back on another address.	Φόρτωση των ρυθμίσεων από το {name}; Το BMC επανεκκινείται και μπορεί να επανέλθει σε άλλη διεύθυνση.
+Loading BMC Setting Information done	Η φόρτωση πληροφοριών ρυθμίσεων BMC ολοκληρώθηκε
+Loads settings from a .bin file saved earlier. The BMC restarts afterwards and may come back on another address.	Φορτώνει ρυθμίσεις από ένα αρχείο .bin που αποθηκεύτηκε νωρίτερα. Στη συνέχεια το BMC επανεκκινείται και μπορεί να επανέλθει σε άλλη διεύθυνση.
+Local drive connected for redirection	Η τοπική μονάδα συνδέθηκε για ανακατεύθυνση
+Locking the board for the update…	Κλείδωμα της πλακέτας για την ενημέρωση…
+Log in on the Login page first.	Συνδεθείτε πρώτα από τη σελίδα «Σύνδεση».
+Login	Σύνδεση
+Login ID	Αναγνωριστικό σύνδεσης
+Logout	Αποσύνδεση
+Logout successful	Η αποσύνδεση ολοκληρώθηκε
+Looking for IPMI devices…	Αναζήτηση συσκευών IPMI…
+Low	Χαμηλό
+Low Limit	Κατώτατο όριο
+Lower quality needs less bandwidth on slow links	Η χαμηλότερη ποιότητα απαιτεί λιγότερο εύρος ζώνης σε αργές συνδέσεις
+Lowest	Χαμηλότατο
+Lowest peak	Χαμηλότερη αιχμή
+MAC Address	Διεύθυνση MAC
+MAC address	Διεύθυνση MAC
+MIT License	Άδεια MIT
+Made by {author}	Δημιουργός: {author}
+Made by {author} · 	Δημιουργός: {author} · 
+Mail server for alerts	Διακομιστής αλληλογραφίας για ειδοποιήσεις
+Maintenance	Συντήρηση
+Maintenance event	Συμβάν συντήρησης
+Make a new one	Δημιουργία νέου
+Make it trusted	Ορισμός ως αξιόπιστου
+Make the web page trusted	Ορισμός της ιστοσελίδας ως αξιόπιστης
+Making the certificate, putting it on the board and waiting for the BMC to restart…	Δημιουργία του πιστοποιητικού, εγκατάσταση στην πλακέτα και αναμονή για επανεκκίνηση του BMC…
+Manage	Διαχείριση
+Manage Supermicro server BMCs: power, sensors, event log, remote console, virtual media, settings and firmware.	Διαχειριστείτε BMC διακομιστών Supermicro: τροφοδοσία, αισθητήρες, αρχείο συμβάντων, απομακρυσμένη κονσόλα, εικονικά μέσα, ρυθμίσεις και υλικολογισμικό.
+Manufacturer	Κατασκευαστής
+Max power	Μέγιστη ισχύς
+Max speed	Μέγιστη ταχύτητα
+Maximum	Μέγιστο
+May do	Επιτρέπεται
+Media Limits (from the original)	Όρια μέσων (από το πρωτότυπο)
+Media classes	Κατηγορίες μέσων
+Medium	Μεσαίο
+Memory ({n} modules)	Μνήμη ({n} μονάδες)
+Message	Μήνυμα
+Minimize	Ελαχιστοποίηση
+Minimum	Ελάχιστο
+Minimum and maximum	Ελάχιστο και μέγιστο
+Modify Group…	Τροποποίηση ομάδας…
+Modify System…	Τροποποίηση συστήματος…
+Module	Μονάδα
+Monitor and control your servers over IPMI 2.0 / 1.5 LAN	Παρακολουθήστε και ελέγξτε τους διακομιστές σας μέσω IPMI 2.0 / 1.5 LAN
+More combinations	Περισσότεροι συνδυασμοί
+Most operating systems stop or restart on an NMI.	Τα περισσότερα λειτουργικά συστήματα σταματούν ή επανεκκινούνται με ένα NMI.
+Motherboard	Μητρική πλακέτα
+Mount	Προσάρτηση
+Mount request	Αίτημα προσάρτησης
+Mounting {share} (up to {secs} s)…	Προσάρτηση του {share} (έως {secs} s)…
+Mouse Mode	Λειτουργία ποντικιού
+Mouse mode saved. Reopen the remote console to use it.	Η λειτουργία ποντικιού αποθηκεύτηκε. Ανοίξτε ξανά την απομακρυσμένη κονσόλα για να την εφαρμόσετε.
+N/A	Δ/Υ
+NMI	NMI
+NMI sent.	Το NMI στάλθηκε.
+Needs the board's licence	Απαιτεί την άδεια χρήσης της πλακέτας
+Needs the licence (step 1).	Απαιτεί την άδεια χρήσης (βήμα 1).
+Network	Δίκτυο
+Network Privileges	Δικαιώματα δικτύου
+Network privileges	Δικαιώματα δικτύου
+Network settings saved	Οι ρυθμίσεις δικτύου αποθηκεύτηκαν
+Network settings saved. The BMC now answers on {ip}; add it under that address.	Οι ρυθμίσεις δικτύου αποθηκεύτηκαν. Το BMC αποκρίνεται τώρα στη διεύθυνση {ip}· προσθέστε το με αυτή τη διεύθυνση.
+New Group…	Νέα ομάδα…
+New Password	Νέος κωδικός πρόσβασης
+New Privilege	Νέα δικαιώματα
+New System…	Νέο σύστημα…
+New firmware	Νέο υλικολογισμικό
+New group	Νέα ομάδα
+New rule	Νέος κανόνας
+Next Boot Option	Επιλογή επόμενης εκκίνησης
+No Access	Χωρίς πρόσβαση
+No BIOS firmware ID ($FID) in this file: it is not an AMI BIOS image. Use the BIOS file from Supermicro's download for this board.	Δεν υπάρχει αναγνωριστικό υλικολογισμικού BIOS ($FID) σε αυτό το αρχείο: δεν είναι εικόνα AMI BIOS. Χρησιμοποιήστε το αρχείο BIOS από τη λήψη της Supermicro για αυτή την πλακέτα.
+No ISO image selected	Δεν επιλέχθηκε εικόνα ISO
+No access	Χωρίς πρόσβαση
+No answer from the BMC for a long time. Do not cut the power; wait, then check whether it comes back.	Καμία απάντηση από το BMC για πολύ ώρα. Μη διακόψετε την τροφοδοσία· περιμένετε και ελέγξτε αν θα επανέλθει.
+No floppy image selected	Δεν επιλέχθηκε εικόνα δισκέτας
+No groups yet	Δεν υπάρχουν ακόμη ομάδες
+No media	Χωρίς μέσο
+No picture to copy yet	Δεν υπάρχει ακόμη εικόνα για αντιγραφή
+No picture to save yet	Δεν υπάρχει ακόμη εικόνα για αποθήκευση
+No picture yet.	Δεν υπάρχει ακόμη εικόνα.
+No rules yet.	Δεν υπάρχουν ακόμη κανόνες.
+No sensors of this kind	Δεν υπάρχουν αισθητήρες αυτού του είδους
+No system open	Κανένα ανοιχτό σύστημα
+No systems in this group yet. Select one under Show all, then Edit → Join Group.	Δεν υπάρχουν ακόμη συστήματα σε αυτή την ομάδα. Επιλέξτε ένα στην ενότητα «Εμφάνιση όλων» και μετά Επεξεργασία → Ένταξη σε ομάδα.
+No.	Α/Α
+Non-recoverable	Μη ανακτήσιμο
+None	Κανένα
+None yet	Κανένα ακόμη
+Not activated	Μη ενεργοποιημένο
+Not affiliated with Super Micro Computer, Inc.	Δεν συνδέεται με τη Super Micro Computer, Inc.
+Not affiliated with or endorsed by Super Micro Computer, Inc.	Δεν συνδέεται με τη Super Micro Computer, Inc. ούτε υποστηρίζεται από αυτήν.
+Not connected	Μη συνδεδεμένο
+Not enough history yet	Δεν υπάρχει ακόμη επαρκές ιστορικό
+Not now: the BIOS is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.	Όχι τώρα: γίνεται εγγραφή του BIOS. Η τροφοδοσία, οι επαναφορές και οι ρυθμίσεις είναι κλειδωμένες μέχρι να ολοκληρωθεί η ενημέρωση, ώστε να μη διακοπεί κατά λάθος.
+Not now: the BMC firmware is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.	Όχι τώρα: γίνεται εγγραφή του υλικολογισμικού BMC. Η τροφοδοσία, οι επαναφορές και οι ρυθμίσεις είναι κλειδωμένες μέχρι να ολοκληρωθεί η ενημέρωση, ώστε να μη διακοπεί κατά λάθος.
+Not read yet (press Refresh)	Δεν έχει διαβαστεί ακόμη (πατήστε «Ανανέωση»)
+Not saved.	Δεν αποθηκεύτηκε.
+Not signed in	Δεν έχετε συνδεθεί
+Now	Τώρα
+OFF	ΑΝΕΝΕΡΓΟ
+OK	OK
+ON	ΕΝΕΡΓΟ
+Obtain an IP address automatically (use DHCP)	Αυτόματη λήψη διεύθυνσης IP (χρήση DHCP)
+Off	Ανενεργό
+On	Ενεργό
+On the board now	Στην πλακέτα τώρα
+On the board until {until}, but not trusted on this computer yet.	Στην πλακέτα έως {until}, αλλά δεν είναι ακόμη αξιόπιστο σε αυτόν τον υπολογιστή.
+On-screen keyboard	Πληκτρολόγιο οθόνης
+Only the remote console of some older boards asks for it; everything else works without it. If you have IPMIView 2.25 or later, choose its folder once and BMC Studio keeps a copy.	Μόνο η απομακρυσμένη κονσόλα ορισμένων παλαιότερων πλακετών το ζητά· όλα τα άλλα λειτουργούν χωρίς αυτό. Αν έχετε IPMIView 2.25 ή νεότερο, επιλέξτε τον φάκελό του μία φορά και το BMC Studio θα κρατήσει ένα αντίγραφο.
+Open File	Άνοιγμα αρχείου
+Open License	Άνοιγμα άδειας χρήσης
+Open in its own window	Άνοιγμα σε ξεχωριστό παράθυρο
+Open the KVM Console page for the live screen.	Ανοίξτε τη σελίδα «Κονσόλα KVM» για τη ζωντανή οθόνη.
+Open the board's own web page in the browser, already signed in	Άνοιγμα της ιστοσελίδας της πλακέτας στο πρόγραμμα περιήγησης, με ήδη ενεργή σύνδεση
+Open the console in its own window	Άνοιγμα της κονσόλας σε ξεχωριστό παράθυρο
+Open web interface	Άνοιγμα διεπαφής web
+Opened the web interface of {host}, signing in as {user}	Άνοιξε η διεπαφή web του {host}, σύνδεση ως {user}
+Opened {url} in the browser (no saved password, so sign in there)	Άνοιξε το {url} στο πρόγραμμα περιήγησης (δεν υπάρχει αποθηκευμένος κωδικός πρόσβασης, οπότε συνδεθείτε εκεί)
+Opening the board's BIOS update page…	Άνοιγμα της σελίδας ενημέρωσης BIOS της πλακέτας…
+Opening the console on {host}:{port}…	Άνοιγμα της κονσόλας στο {host}:{port}…
+Opening the text console on {host}…	Άνοιγμα της κονσόλας κειμένου στο {host}…
+Operator	Χειριστής
+Optimal	Βέλτιστο
+Or load your own certificate	Ή φορτώστε το δικό σας πιστοποιητικό
+Other	Άλλο
+Over SSL	Μέσω SSL
+Over SSL (LDAPS)	Μέσω SSL (LDAPS)
+PEM file	Αρχείο PEM
+POST code	Κωδικός POST
+PS 1	PS 1
+PS 2	PS 2
+PSU	PSU
+PUE2 Opt	PUE2 Opt
+PUE3 Opt	PUE3 Opt
+Parameter	Παράμετρος
+Part number	Κωδικός εξαρτήματος
+Password	Κωδικός πρόσβασης
+Password Confirm	Επιβεβαίωση κωδικού πρόσβασης
+Past 24 h	Τελευταίες 24 h
+Past 7 days	Τελευταίες 7 ημέρες
+Paste	Επικόλληση
+Paste clipboard text	Επικόλληση κειμένου προχείρου
+Paste or write a command, a password…	Επικολλήστε ή γράψτε μια εντολή, έναν κωδικό πρόσβασης…
+Path to Image	Διαδρομή εικόνας
+Pause screen updates (the board stops sending video)	Παύση ενημερώσεων οθόνης (η πλακέτα σταματά να στέλνει βίντεο)
+Pick a page at the top: sensors, event log, remote console, maintenance and more.	Επιλέξτε μια σελίδα στο επάνω μέρος: αισθητήρες, αρχείο συμβάντων, απομακρυσμένη κονσόλα, συντήρηση και άλλα.
+Picture quality	Ποιότητα εικόνας
+Policy	Πολιτική
+Port	Θύρα
+Port already in use on the board: {ports}. Nothing was changed.	Η θύρα χρησιμοποιείται ήδη στην πλακέτα: {ports}. Δεν άλλαξε τίποτα.
+Ports	Θύρες
+Ports saved. If the web ports changed, the BMC's web server is restarting.	Οι θύρες αποθηκεύτηκαν. Αν άλλαξαν οι θύρες web, ο διακομιστής web του BMC επανεκκινείται.
+Post Snooping	Παρακολούθηση POST
+Power	Τροφοδοσία
+Power Consumption	Κατανάλωση ισχύος
+Power Control	Έλεγχος τροφοδοσίας
+Power Cycle	Κύκλος τροφοδοσίας
+Power Down	Απενεργοποίηση
+Power ON	Ενεργοποίηση
+Power Off	Απενεργοποίηση
+Power On	Ενεργοποίηση
+Power State	Κατάσταση τροφοδοσίας
+Power Status: 	Κατάσταση τροφοδοσίας: 
+Power Supplies	Τροφοδοτικά
+Power Supply	Τροφοδοτικό
+Power control	Έλεγχος τροφοδοσίας
+Power control needs a real board.	Ο έλεγχος τροφοδοσίας απαιτεί πραγματική πλακέτα.
+Power drawn by the whole server, as the board measures it. Updated every minute.	Ισχύς που καταναλώνει ολόκληρος ο διακομιστής, όπως τη μετρά η πλακέτα. Ενημερώνεται κάθε λεπτό.
+Power failed	Διακοπή τροφοδοσίας
+Power off (immediate)	Απενεργοποίηση (άμεση)
+Power on	Ενεργοποίηση
+Power supplies ({n})	Τροφοδοτικά ({n})
+Powering on the server.	Ενεργοποίηση του διακομιστή.
+Present	Παρόν
+Press Enter at the end	Πάτημα Enter στο τέλος
+Press {keys} to release the keyboard and mouse	Πατήστε {keys} για να αποδεσμεύσετε το πληκτρολόγιο και το ποντίκι
+Primary NTP server	Κύριος διακομιστής NTP
+Print Screen	Print Screen
+Privacy	Απόρρητο
+Privacy key	Κλειδί απορρήτου
+Private key (.pem)	Ιδιωτικό κλειδί (.pem)
+Privilege: {privilege}	Δικαιώματα: {privilege}
+Processor	Επεξεργαστής
+Processors ({n})	Επεξεργαστές ({n})
+Processors, memory, parts	Επεξεργαστές, μνήμη, εξαρτήματα
+Product	Προϊόν
+Product key	Κλειδί προϊόντος
+Put every BMC setting back	Επαναφορά όλων των ρυθμίσεων του BMC
+Put the console back into the KVM Console tab	Επαναφορά της κονσόλας στην καρτέλα «Κονσόλα KVM»
+Puts every BMC setting back as it left the factory: network, users, alerts, everything.	Επαναφέρει όλες τις ρυθμίσεις του BMC όπως ήταν από το εργοστάσιο: δίκτυο, χρήστες, ειδοποιήσεις, τα πάντα.
+Query	Ερώτημα
+Query done ({count} systems)	Το ερώτημα ολοκληρώθηκε ({count} συστήματα)
+Quit BMC Studio	Έξοδος από το BMC Studio
+RADIUS	RADIUS
+RADIUS settings saved.	Οι ρυθμίσεις RADIUS αποθηκεύτηκαν.
+RMCP Port	Θύρα RMCP
+RMCP+ Encryption	Κρυπτογράφηση RMCP+
+Re-plug keyboard and mouse	Επανασύνδεση πληκτρολογίου και ποντικιού
+Re-plugged the virtual keyboard and mouse	Το εικονικό πληκτρολόγιο και το ποντίκι επανασυνδέθηκαν
+Read again	Νέα ανάγνωση
+Read {n} events from the board	Αναγνώστηκαν {n} συμβάντα από την πλακέτα
+Read {n} sensors from the board	Αναγνώστηκαν {n} αισθητήρες από την πλακέτα
+Read {n} user slots from the board	Αναγνώστηκαν {n} θέσεις χρηστών από την πλακέτα
+Read-only community	Κοινότητα μόνο ανάγνωσης
+Read-write community	Κοινότητα ανάγνωσης-εγγραφής
+Reading	Ένδειξη
+Reading FRU data done	Η ανάγνωση δεδομένων FRU ολοκληρώθηκε
+Reading FRU data done ({n} areas)	Η ανάγνωση δεδομένων FRU ολοκληρώθηκε ({n} περιοχές)
+Reading from the board…	Ανάγνωση από την πλακέτα…
+Reading sensor values…	Ανάγνωση τιμών αισθητήρων…
+Reading the configuration from the board…	Ανάγνωση της διαμόρφωσης από την πλακέτα…
+Reading the fan mode	Ανάγνωση της λειτουργίας ανεμιστήρων
+Reading virtual media status…	Ανάγνωση κατάστασης εικονικών μέσων…
+Reading…	Ανάγνωση…
+Recent Entry Added:	Τελευταία προσθήκη καταχώρισης:
+Recent Entry Erased:	Τελευταία διαγραφή καταχωρίσεων:
+Record the screen to a movie (Movies folder)	Εγγραφή της οθόνης σε βίντεο (φάκελος «Ταινίες»)
+Recording not saved: {e}	Η εγγραφή δεν αποθηκεύτηκε: {e}
+Recording saved to {path}	Η εγγραφή αποθηκεύτηκε στο {path}
+Recording to {path}	Εγγραφή στο {path}
+Refresh	Ανανέωση
+Refresh Now	Ανανέωση τώρα
+Refresh done	Η ανανέωση ολοκληρώθηκε
+Refresh every	Ανανέωση κάθε
+Refresh picture	Ανανέωση εικόνας
+Refresh virtual media status	Ανανέωση κατάστασης εικονικών μέσων
+Refreshing sensors' status completed	Η ανανέωση της κατάστασης των αισθητήρων ολοκληρώθηκε
+Refreshing sensors' status completed ({n} sensors)	Η ανανέωση της κατάστασης των αισθητήρων ολοκληρώθηκε ({n} αισθητήρες)
+Register the BMC's name	Καταχώριση του ονόματος του BMC
+Registers the BMC's name with a DNS server that takes dynamic updates, optionally signed with a TSIG key.	Καταχωρίζει το όνομα του BMC σε διακομιστή DNS που δέχεται δυναμικές ενημερώσεις, προαιρετικά υπογεγραμμένες με κλειδί TSIG.
+Relative	Σχετική
+Relative (other Linux)	Σχετική (άλλα Linux)
+Release date	Ημερομηνία κυκλοφορίας
+Reload Configuration	Επαναφόρτωση διαμόρφωσης
+Reload configuration done	Η επαναφόρτωση της διαμόρφωσης ολοκληρώθηκε
+Remaining energy	Υπολειπόμενη ενέργεια
+Remember ID and password	Απομνημόνευση ID και κωδικού πρόσβασης
+Remote Console Reset	Επαναφορά απομακρυσμένης κονσόλας
+Remote console (iKVM)	Απομακρυσμένη κονσόλα (iKVM)
+Remote console mouse	Ποντίκι απομακρυσμένης κονσόλας
+Remote console preview	Προεπισκόπηση κονσόλας
+Remove	Αφαίρεση
+Remove from Group	Αφαίρεση από ομάδα
+Remove from {gname}	Αφαίρεση από {gname}
+Replace certificate	Αντικατάσταση πιστοποιητικού
+Replace the BMC's SSL certificate with these files? Its web server restarts with the new one.	Να αντικατασταθεί το πιστοποιητικό SSL του BMC με αυτά τα αρχεία; Ο διακομιστής web του επανεκκινείται με το νέο.
+Replace the board's certificate with a new one made for {host}? The BMC then restarts to use it (about two minutes; the server itself keeps running, and this app reconnects).{how}	Να αντικατασταθεί το πιστοποιητικό της πλακέτας με νέο, φτιαγμένο για το {host}; Στη συνέχεια το BMC επανεκκινείται για να το χρησιμοποιήσει (περίπου δύο λεπτά· ο ίδιος ο διακομιστής συνεχίζει να λειτουργεί και η εφαρμογή επανασυνδέεται).{how}
+Report a Problem…	Αναφορά προβλήματος…
+Report a problem	Αναφορά προβλήματος
+Request Confirmation	Αίτημα επιβεβαίωσης
+Requires SFT-OOB-LIC or SFT-DCMS-Single on the target device	Απαιτείται SFT-OOB-LIC ή SFT-DCMS-Single στη συσκευή προορισμού
+Reserved	Δεσμευμένο
+Reset	Επαναφορά
+Reset BMC	Επαναφορά BMC
+Reset remote console	Επαναφορά απομακρυσμένης κονσόλας
+Reset the server now? Unsaved work on it is lost.	Να γίνει επαναφορά του διακομιστή τώρα; Η μη αποθηκευμένη εργασία σε αυτόν θα χαθεί.
+Resets the warning the board keeps after the case was opened.	Επαναφέρει την προειδοποίηση που διατηρεί η πλακέτα μετά το άνοιγμα του περιβλήματος.
+Resetting the BMC	Επαναφορά του BMC
+Resetting…	Επαναφορά…
+Restart BMC	Επανεκκίνηση BMC
+Restart KVM, mouse, virtual media	Επανεκκίνηση KVM, ποντικιού, εικονικών μέσων
+Restart the BMC now? It leaves update mode and is unreachable for about a minute. The server keeps running.	Να γίνει επανεκκίνηση του BMC τώρα; Θα βγει από τη λειτουργία ενημέρωσης και δεν θα είναι προσβάσιμο για περίπου ένα λεπτό. Ο διακομιστής συνεχίζει να λειτουργεί.
+Restart the management controller	Επανεκκίνηση του ελεγκτή διαχείρισης
+Restart the management controller now? It will be unreachable for about a minute.	Να γίνει επανεκκίνηση του ελεγκτή διαχείρισης τώρα; Δεν θα είναι προσβάσιμος για περίπου ένα λεπτό.
+Restart the server	Επανεκκίνηση του διακομιστή
+Restart the server immediately? Unsaved work on it is lost.	Να γίνει άμεση επανεκκίνηση του διακομιστή; Η μη αποθηκευμένη εργασία σε αυτόν θα χαθεί.
+Restart the server now to start using the new BIOS, or later at a time that suits you.	Επανεκκινήστε τον διακομιστή τώρα για να αρχίσει να χρησιμοποιεί το νέο BIOS ή αργότερα, σε ώρα που σας εξυπηρετεί.
+Restart the server now? Anything running on it stops at once (like pressing the reset button).	Να γίνει επανεκκίνηση του διακομιστή τώρα; Ό,τι εκτελείται σε αυτόν σταματά αμέσως (σαν να πατάτε το κουμπί επαναφοράς).
+Restarting the BMC…	Επανεκκίνηση του BMC…
+Restarts the management controller. The server itself keeps running.	Επανεκκινεί τον ελεγκτή διαχείρισης. Ο ίδιος ο διακομιστής συνεχίζει να λειτουργεί.
+Restarts the remote console (KVM), its keyboard and mouse, and virtual media. Use it when the console picture freezes or the mouse stops.	Επανεκκινεί την απομακρυσμένη κονσόλα (KVM), το πληκτρολόγιο και το ποντίκι της, καθώς και τα εικονικά μέσα. Χρησιμοποιήστε το όταν η εικόνα της κονσόλας παγώνει ή το ποντίκι σταματά.
+Restore	Επαναφορά
+Restore configuration	Επαναφορά διαμόρφωσης
+Restore defaults	Επαναφορά προεπιλογών
+Restore factory defaults	Επαναφορά εργοστασιακών ρυθμίσεων
+Restore from file…	Επαναφορά από αρχείο…
+Restoring…	Επαναφορά…
+Resume screen updates	Συνέχιση ενημέρωσης οθόνης
+Revision	Αναθεώρηση
+Right Alt (AltGr)	Δεξί Alt (AltGr)
+Right Windows key	Δεξί πλήκτρο Windows
+Role groups	Ομάδες ρόλων
+Rule deleted.	Ο κανόνας διαγράφηκε.
+Rule saved.	Ο κανόνας αποθηκεύτηκε.
+Rule {no}	Κανόνας {no}
+Rules ({n} of 10)	Κανόνες ({n} από 10)
+Rules that allow (ACCEPT) or block (DROP) addresses from reaching the BMC, checked in order. Anything no rule matches is let in.	Κανόνες που επιτρέπουν (ACCEPT) ή αποκλείουν (DROP) την πρόσβαση διευθύνσεων στο BMC, με έλεγχο κατά σειρά. Ό,τι δεν ταιριάζει σε κανέναν κανόνα επιτρέπεται.
+SAME VERSION	ΙΔΙΑ ΕΚΔΟΣΗ
+SEL Information	Πληροφορίες SEL
+SEL Version:	Έκδοση SEL:
+SIM (WA) module	Μονάδα SIM (WA)
+SMC RAKP disabled. The session will be terminated.	Το SMC RAKP απενεργοποιήθηκε. Η περίοδος σύνδεσης θα τερματιστεί.
+SMC RAKP enabled. The session will be terminated.	Το SMC RAKP ενεργοποιήθηκε. Η περίοδος σύνδεσης θα τερματιστεί.
+SMTP	SMTP
+SMTP server	Διακομιστής SMTP
+SMTP settings saved. Send a test from Alerts to check them.	Οι ρυθμίσεις SMTP αποθηκεύτηκαν. Στείλτε μια δοκιμή από τις «Ειδοποιήσεις» για να τις ελέγξετε.
+SNMP Agent	Πράκτορας SNMP
+SNMP Trap Receivers	Δέκτες SNMP trap
+SNMP Traps	SNMP traps
+SNMP settings saved.	Οι ρυθμίσεις SNMP αποθηκεύτηκαν.
+SNMP trap to (IP)	SNMP trap προς (IP)
+SNMP v3 needs a user name.	Το SNMP v3 χρειάζεται όνομα χρήστη.
+SOL Enable/Disable	Ενεργοποίηση/Απενεργοποίηση SOL
+SOL Privileges	Δικαιώματα SOL
+SOL Successful	Επιτυχία SOL
+SOL disabled for user {id}	Το SOL απενεργοποιήθηκε για τον χρήστη {id}
+SOL enabled for user {id}	Το SOL ενεργοποιήθηκε για τον χρήστη {id}
+SOL privileges	Δικαιώματα SOL
+SSL Certificate	Πιστοποιητικό SSL
+Sample system: sign in with ADMIN / ADMIN.	Δείγμα συστήματος: συνδεθείτε με ADMIN / ADMIN.
+Sample system: the values are examples and Save needs a real board.	Δείγμα συστήματος: οι τιμές είναι παραδείγματα και η «Αποθήκευση» απαιτεί πραγματική πλακέτα.
+Sample system: these actions need a real board.	Δείγμα συστήματος: αυτές οι ενέργειες απαιτούν πραγματική πλακέτα.
+Save	Αποθήκευση
+Save Configuration	Αποθήκευση διαμόρφωσης
+Save Layout	Αποθήκευση διάταξης
+Save a screenshot to Pictures	Αποθήκευση στιγμιότυπου οθόνης στις «Εικόνες»
+Save certificate…	Αποθήκευση πιστοποιητικού…
+Save configuration successfully	Η διαμόρφωση αποθηκεύτηκε επιτυχώς
+Save group	Αποθήκευση ομάδας
+Save or restore all BMC settings	Αποθήκευση ή επαναφορά όλων των ρυθμίσεων BMC
+Save rule	Αποθήκευση κανόνα
+Save to file…	Αποθήκευση σε αρχείο…
+Saved to {saved}	Αποθηκεύτηκε στο {saved}
+Saved {bytes} bytes to {path}	Αποθηκεύτηκαν {bytes} byte στο {path}
+Saves all BMC settings to a file on this computer, or loads them back from one.	Αποθηκεύει όλες τις ρυθμίσεις BMC σε αρχείο σε αυτόν τον υπολογιστή ή τις φορτώνει ξανά από αυτό.
+Saving writes the network settings to the board; a new address or DHCP can end this session. Press Confirm Save to go ahead.	Η αποθήκευση γράφει τις ρυθμίσεις δικτύου στην πλακέτα· μια νέα διεύθυνση ή το DHCP μπορεί να τερματίσει αυτήν την περίοδο σύνδεσης. Πατήστε «Επιβεβαίωση αποθήκευσης» για να συνεχίσετε.
+Saving…	Αποθήκευση…
+Screen copied to the clipboard ({width}×{height})	Η οθόνη αντιγράφηκε στο πρόχειρο ({width}×{height})
+Screenshot failed: {e}	Αποτυχία στιγμιότυπου οθόνης: {e}
+Screenshot saved to {p}	Το στιγμιότυπο οθόνης αποθηκεύτηκε στο {p}
+Search base	Βάση αναζήτησης
+Search events	Αναζήτηση συμβάντων
+Search systems	Αναζήτηση συστημάτων
+Secondary NTP server	Δευτερεύων διακομιστής NTP
+Select a floppy image (max 1.44MB)	Επιλέξτε εικόνα δισκέτας (έως 1,44MB)
+Select a system in the list first	Επιλέξτε πρώτα ένα σύστημα στη λίστα
+Select a system in the sidebar first	Επιλέξτε πρώτα ένα σύστημα στην πλαϊνή στήλη
+Select one of your groups first (IPMI Domain holds every system and can't be changed)	Επιλέξτε πρώτα μία από τις ομάδες σας (το IPMI Domain περιέχει κάθε σύστημα και δεν μπορεί να αλλάξει)
+Select one of your groups first (IPMI Domain holds every system and can't be deleted)	Επιλέξτε πρώτα μία από τις ομάδες σας (το IPMI Domain περιέχει κάθε σύστημα και δεν μπορεί να διαγραφεί)
+Send HTTP visitors to HTTPS	Ανακατεύθυνση επισκεπτών HTTP σε HTTPS
+Send NMI	Αποστολή NMI
+Send a diagnostic interrupt	Αποστολή διακοπής διάγνωσης
+Send a non-maskable interrupt to the server now?	Να σταλεί τώρα μια μη αποκρύψιμη διακοπή στον διακομιστή;
+Send and check…	Αποστολή και έλεγχος…
+Send logs to a server	Αποστολή αρχείων καταγραφής σε διακομιστή
+Send logs to a syslog server	Αποστολή αρχείων καταγραφής σε διακομιστή syslog
+Send test alert	Αποστολή δοκιμαστικής ειδοποίησης
+Sender address	Διεύθυνση αποστολέα
+Sending RMCP+ Open Session Request to {host}…	Αποστολή αιτήματος RMCP+ Open Session στο {host}…
+Sending…	Αποστολή…
+Sends a non-maskable interrupt to the server. Operating systems usually answer it with a crash dump; use it to diagnose a server that hangs.	Στέλνει μια μη αποκρύψιμη διακοπή στον διακομιστή. Τα λειτουργικά συστήματα συνήθως απαντούν με ένα crash dump· χρησιμοποιήστε το για τη διάγνωση ενός διακομιστή που έχει κολλήσει.
+Sends the BMC's log lines to a syslog server.	Στέλνει τις γραμμές καταγραφής του BMC σε διακομιστή syslog.
+Sensor	Αισθητήρας
+Sensor Type	Τύπος αισθητήρα
+Sensors	Αισθητήρες
+Sent {keys}	Στάλθηκε {keys}
+Serial	Σειριακή
+Serial number	Σειριακός αριθμός
+Server / Group Management	Διαχείριση διακομιστών / ομάδων
+Server / group management	Διαχείριση διακομιστών / ομάδων
+Server address	Διεύθυνση διακομιστή
+Service	Υπηρεσία
+Services	Υπηρεσίες
+Services and their ports	Υπηρεσίες και οι θύρες τους
+Session	Περίοδος σύνδεσης
+Session Properties	Ιδιότητες περιόδου σύνδεσης
+Session for {name} was closed	Η περίοδος σύνδεσης για {name} έκλεισε
+Session time out saved.	Το χρονικό όριο περιόδου σύνδεσης αποθηκεύτηκε.
+Session token	Διακριτικό περιόδου σύνδεσης
+Set Boot Option failed: {error}	Αποτυχία ορισμού επιλογής εκκίνησης: {error}
+Set Boot Option succeeded	Η επιλογή εκκίνησης ορίστηκε επιτυχώς
+Setting the fan mode	Ορισμός λειτουργίας ανεμιστήρων
+Settings	Ρυθμίσεις
+Settings: {state}.	Ρυθμίσεις: {state}.
+Settings…	Ρυθμίσεις…
+Severity	Σοβαρότητα
+Share	Κοινόχρηστο
+Share Host	Διακομιστής κοινόχρηστου
+Shared secret	Κοινόχρηστο μυστικό
+Show All	Εμφάνιση όλων
+Show History	Εμφάνιση ιστορικού
+Show all	Εμφάνιση όλων
+Show it in this tab instead	Εμφάνιση σε αυτήν την καρτέλα
+Sign in first	Συνδεθείτε πρώτα
+Sign in to the board first.	Συνδεθείτε πρώτα στην πλακέτα.
+Sign in with AD, role groups	Σύνδεση με AD, ομάδες ρόλων
+Sign in with Active Directory	Σύνδεση με Active Directory
+Sign in with LDAP	Σύνδεση με LDAP
+Sign in with RADIUS	Σύνδεση με RADIUS
+Sign out after (minutes)	Αποσύνδεση μετά από (λεπτά)
+Sign updates with TSIG	Υπογραφή ενημερώσεων με TSIG
+Sign-out after idle time	Αποσύνδεση μετά από αδράνεια
+Signing in…	Σύνδεση…
+Since connected	Από τη σύνδεση
+Single mouse	Ενιαίο ποντίκι
+Size	Μέγεθος
+Slot	Υποδοχή
+Slot routing	Δρομολόγηση υποδοχών
+Slot {n} · Battery module	Υποδοχή {n} · Μονάδα μπαταρίας
+Slot {n} · Power supply	Υποδοχή {n} · Τροφοδοτικό
+Slots, input and output	Υποδοχές, είσοδος και έξοδος
+Smart	Έξυπνη
+Software shutdown	Τερματισμός μέσω λογισμικού
+Someone else is updating this board. Wait for the BMC to restart.	Κάποιος άλλος ενημερώνει αυτήν την πλακέτα. Περιμένετε να επανεκκινηθεί το BMC.
+Source code and documentation	Πηγαίος κώδικας και τεκμηρίωση
+Speed	Ταχύτητα
+Standard	Τυπική
+Standard VNC	Τυπικό VNC
+Start	Έναρξη
+Start the BMC update	Έναρξη ενημέρωσης BMC
+Start update…	Έναρξη ενημέρωσης…
+Start writing…	Έναρξη εγγραφής…
+Starting…	Έναρξη…
+Status	Κατάσταση
+Stop	Διακοπή
+Stop Drive 1	Διακοπή μονάδας 1
+Stop recording	Διακοπή εγγραφής
+Stopped after {asked} of {total} addresses  ·  {found} {word} found	Διακόπηκε μετά από {asked} από {total} διευθύνσεις  ·  βρέθηκαν {found} {word}
+Store share host, path, user and password on the board without mounting	Αποθήκευση διακομιστή, διαδρομής, χρήστη και κωδικού πρόσβασης κοινόχρηστου στην πλακέτα χωρίς προσάρτηση
+Storing the share settings on the board…	Αποθήκευση των ρυθμίσεων κοινόχρηστου στην πλακέτα…
+Subject	Θέμα
+Subject and message can only use English letters (ASCII).	Το θέμα και το μήνυμα μπορούν να περιέχουν μόνο αγγλικούς χαρακτήρες (ASCII).
+Subject and message: at most 63 characters, without # or %.	Θέμα και μήνυμα: έως 63 χαρακτήρες, χωρίς # ή %.
+Subnet Mask	Μάσκα υποδικτύου
+Summary	Σύνοψη
+Supermicro iKVM	Supermicro iKVM
+Supermicro iKVM (IVTP)	Supermicro iKVM (IVTP)
+Supermicro makes the key for one BMC MAC address: give them this one when you buy it.	Η Supermicro εκδίδει το κλειδί για μία διεύθυνση MAC του BMC: δώστε της αυτήν όταν το αγοράζετε.
+Supermicro sign-in mode	Λειτουργία σύνδεσης Supermicro
+Switch the server off immediately? Unsaved work on it is lost, like pulling the plug.	Να απενεργοποιηθεί αμέσως ο διακομιστής; Η μη αποθηκευμένη εργασία σε αυτόν θα χαθεί, σαν να βγάζετε το καλώδιο από την πρίζα.
+Switch the server on?	Να ενεργοποιηθεί ο διακομιστής;
+Switch to dark appearance	Εναλλαγή σε σκούρα εμφάνιση
+Switch to light appearance	Εναλλαγή σε ανοιχτόχρωμη εμφάνιση
+Syslog	Syslog
+Syslog settings saved.	Οι ρυθμίσεις Syslog αποθηκεύτηκαν.
+System	Σύστημα
+System Name	Όνομα συστήματος
+System added	Το σύστημα προστέθηκε
+System joined {group}	Το σύστημα προστέθηκε στην ομάδα {group}
+System name and IP address are required	Απαιτούνται το όνομα συστήματος και η διεύθυνση IP
+System removed from the group	Το σύστημα αφαιρέθηκε από την ομάδα
+Systems	Συστήματα
+TSIG .key file	Αρχείο TSIG .key
+TSIG .private file	Αρχείο TSIG .private
+Taking a picture of the screen…	Λήψη εικόνας της οθόνης…
+Temperature	Θερμοκρασία
+Temperatures	Θερμοκρασίες
+Text Console	Κονσόλα κειμένου
+Text view	Προβολή κειμένου
+That date does not exist.	Αυτή η ημερομηνία δεν υπάρχει.
+That file is too large for a key or certificate.	Το αρχείο είναι πολύ μεγάλο για κλειδί ή πιστοποιητικό.
+That is {count} addresses; scan at most 4096 (a /20) at a time.	Πρόκειται για {count} διευθύνσεις· σαρώστε έως 4096 (ένα /20) κάθε φορά.
+That system is already in the group	Το σύστημα υπάρχει ήδη στην ομάδα
+That text is {count} characters; at most {max} can be typed at once	Το κείμενο έχει {count} χαρακτήρες· μπορούν να πληκτρολογηθούν έως {max} κάθε φορά
+The BMC did not restart. Use Maintenance → BMC Reset to leave update mode.	Το BMC δεν επανεκκινήθηκε. Χρησιμοποιήστε Συντήρηση → Επαναφορά BMC για έξοδο από τη λειτουργία ενημέρωσης.
+The BMC is restarting with the new firmware…	Το BMC επανεκκινείται με το νέο υλικολογισμικό…
+The BMC is restarting. Wait about a minute, then Connect again.	Το BMC επανεκκινείται. Περιμένετε περίπου ένα λεπτό και πατήστε ξανά «Σύνδεση».
+The BMC is restarting. Wait about a minute, then sign in again.	Το BMC επανεκκινείται. Περιμένετε περίπου ένα λεπτό και συνδεθείτε ξανά.
+The BMC is restarting…	Το BMC επανεκκινείται…
+The BMC may still be in update mode. Resetting it brings it back to normal with the old firmware.	Το BMC ίσως είναι ακόμη σε λειτουργία ενημέρωσης. Η επαναφορά του το επιστρέφει σε κανονική λειτουργία με το παλιό υλικολογισμικό.
+The BMC needs its clock in step with NTP before it can update DNS. Turn NTP on under Date & Time first.	Το BMC χρειάζεται το ρολόι του συγχρονισμένο με NTP για να ενημερώσει το DNS. Ενεργοποιήστε πρώτα το NTP στην ενότητα «Ημερομηνία και ώρα».
+The BMC stopped answering while writing. Do not cut the power; wait and check the board's own BIOS update page.	Το BMC σταμάτησε να αποκρίνεται κατά την εγγραφή. Μην διακόψετε την τροφοδοσία· περιμένετε και ελέγξτε τη σελίδα ενημέρωσης BIOS της ίδιας της πλακέτας.
+The BMC's IP address may change and its users and passwords are reset, so this app may lose the connection for good. Save a configuration backup first.	Η διεύθυνση IP του BMC μπορεί να αλλάξει και οι χρήστες και οι κωδικοί πρόσβασής του επαναφέρονται, οπότε η εφαρμογή μπορεί να χάσει οριστικά τη σύνδεση. Αποθηκεύστε πρώτα ένα αντίγραφο ασφαλείας της διαμόρφωσης.
+The BMC's clock: set it by hand or keep it in step with NTP servers. Event log times come from this clock.	Το ρολόι του BMC: ορίστε το χειροκίνητα ή κρατήστε το συγχρονισμένο με διακομιστές NTP. Οι ώρες του αρχείου συμβάντων προέρχονται από αυτό το ρολόι.
+The BMC's own SNMP agent, for monitoring tools that read it: SNMP v2c with communities, or v3 with a user and keys. Where traps go is set under Alerts.	Ο πράκτορας SNMP του ίδιου του BMC, για εργαλεία παρακολούθησης που τον διαβάζουν: SNMP v2c με κοινότητες ή v3 με χρήστη και κλειδιά. Ο προορισμός των traps ορίζεται στις «Ειδοποιήσεις».
+The Login ID cannot be empty	Το ID σύνδεσης δεν μπορεί να είναι κενό
+The address part is not an IPv4 address.	Το τμήμα διεύθυνσης δεν είναι διεύθυνση IPv4.
+The board accepted the certificate. It uses it after a BMC reset (Maintenance → BMC Reset).	Η πλακέτα δέχτηκε το πιστοποιητικό. Θα το χρησιμοποιήσει μετά από επαναφορά του BMC (Συντήρηση → Επαναφορά BMC).
+The board accepted the file. Start writing, or cancel (nothing has been written).	Η πλακέτα δέχτηκε το αρχείο. Ξεκινήστε την εγγραφή ή ακυρώστε (δεν έχει γραφτεί τίποτα).
+The board accepts at most 17 MB.	Η πλακέτα δέχεται έως 17 MB.
+The board accepts at most 33 MB.	Η πλακέτα δέχεται έως 33 MB.
+The board already runs this version.	Η πλακέτα εκτελεί ήδη αυτήν την έκδοση.
+The board answered the upload with HTTP {status}.	Η πλακέτα απάντησε στη μεταφόρτωση με HTTP {status}.
+The board checked the file. Start the update, or cancel (nothing has been written).	Η πλακέτα έλεγξε το αρχείο. Ξεκινήστε την ενημέρωση ή ακυρώστε (δεν έχει γραφτεί τίποτα).
+The board checks the file first and shows both versions. Nothing is written until you press Start; Cancel restarts the BMC on its old firmware.	Η πλακέτα ελέγχει πρώτα το αρχείο και εμφανίζει και τις δύο εκδόσεις. Δεν γράφεται τίποτα μέχρι να πατήσετε «Έναρξη»· το «Άκυρο» επανεκκινεί το BMC με το παλιό υλικολογισμικό του.
+The board checks the file first; nothing is written until you press Start. Writing takes about 5–10 minutes. The server keeps running meanwhile and must restart afterwards to use the new BIOS, so plan for that.	Η πλακέτα ελέγχει πρώτα το αρχείο· δεν γράφεται τίποτα μέχρι να πατήσετε «Έναρξη». Η εγγραφή διαρκεί περίπου 5–10 λεπτά. Ο διακομιστής συνεχίζει να λειτουργεί στο μεταξύ και πρέπει να επανεκκινηθεί μετά για να χρησιμοποιήσει το νέο BIOS, οπότε προγραμματίστε το.
+The board did not accept the file (HTTP {status}; its answer is below). Nothing was written.	Η πλακέτα δεν δέχτηκε το αρχείο (HTTP {status}· η απάντησή της είναι παρακάτω). Δεν γράφτηκε τίποτα.
+The board did not report it.	Η πλακέτα δεν το ανέφερε.
+The board does not allow going back to this older version.	Η πλακέτα δεν επιτρέπει επιστροφή σε αυτήν την παλαιότερη έκδοση.
+The board does not report its progress ({e}). Wait a minute, then reset the BMC if it does not come back.	Η πλακέτα δεν αναφέρει την πρόοδό της ({e}). Περιμένετε ένα λεπτό και, αν δεν επανέλθει, κάντε επαναφορά του BMC.
+The board does not say.	Η πλακέτα δεν το αναφέρει.
+The board gave no answer to the key.	Η πλακέτα δεν έδωσε απάντηση για το κλειδί.
+The board had an internal error with the upload. Nothing was written.	Η πλακέτα παρουσίασε εσωτερικό σφάλμα κατά τη μεταφόρτωση. Δεν γράφτηκε τίποτα.
+The board has not reported any (older firmware does not).	Η πλακέτα δεν έχει αναφέρει τίποτα (το παλαιότερο υλικολογισμικό δεν το κάνει).
+The board has not reported the end after 30 minutes. Do not cut the power; check the board's own BIOS update page.	Η πλακέτα δεν έχει αναφέρει την ολοκλήρωση μετά από 30 λεπτά. Μην διακόψετε την τροφοδοσία· ελέγξτε τη σελίδα ενημέρωσης BIOS της ίδιας της πλακέτας.
+The board has the new certificate but has not come back yet; give it a minute, or use Maintenance → BMC Reset.	Η πλακέτα έχει το νέο πιστοποιητικό αλλά δεν έχει επανέλθει ακόμη· δώστε της ένα λεπτό ή χρησιμοποιήστε Συντήρηση → Επαναφορά BMC.
+The board never shows the bind password: enter it again when you save.	Η πλακέτα δεν εμφανίζει ποτέ τον κωδικό πρόσβασης bind: πληκτρολογήστε τον ξανά κατά την αποθήκευση.
+The board never shows the keys: enter both on every save (8+ characters, with upper case, lower case and a digit).	Η πλακέτα δεν εμφανίζει ποτέ τα κλειδιά: πληκτρολογήστε και τα δύο σε κάθε αποθήκευση (8+ χαρακτήρες, με κεφαλαία, πεζά και ένα ψηφίο).
+The board refused the file (HTTP {status}).	Η πλακέτα απέρριψε το αρχείο (HTTP {status}).
+The board refused the file (failure {n}).	Η πλακέτα απέρριψε το αρχείο (αποτυχία {n}).
+The board refused the file: it says the configuration file is damaged.	Η πλακέτα απέρριψε το αρχείο: αναφέρει ότι το αρχείο διαμόρφωσης είναι κατεστραμμένο.
+The board refused the file: {why}	Η πλακέτα απέρριψε το αρχείο: {why}
+The board refused the settings (HTTP {status}).	Η πλακέτα απέρριψε τις ρυθμίσεις (HTTP {status}).
+The board refused the upload (security token). Nothing was written.	Η πλακέτα απέρριψε τη μεταφόρτωση (διακριτικό ασφαλείας). Δεν γράφτηκε τίποτα.
+The board refused this key. Check that it was bought for this board's BMC MAC address and typed correctly.	Η πλακέτα απέρριψε αυτό το κλειδί. Βεβαιωθείτε ότι αγοράστηκε για τη διεύθυνση MAC του BMC αυτής της πλακέτας και ότι πληκτρολογήθηκε σωστά.
+The board refused: {error}	Η πλακέτα αρνήθηκε: {error}
+The board reported no processors.	Η πλακέτα δεν ανέφερε επεξεργαστές.
+The board restarted and is using the new certificate.	Η πλακέτα επανεκκινήθηκε και χρησιμοποιεί το νέο πιστοποιητικό.
+The board says a BIOS update is already running.	Η πλακέτα αναφέρει ότι εκτελείται ήδη ενημέρωση BIOS.
+The board says its licence is not active (Maintenance → License).	Η πλακέτα αναφέρει ότι η άδεια χρήσης της δεν είναι ενεργή (Συντήρηση → Άδεια χρήσης).
+The board says the firmware file is damaged (verification failed).	Η πλακέτα αναφέρει ότι το αρχείο υλικολογισμικού είναι κατεστραμμένο (η επαλήθευση απέτυχε).
+The board says this firmware is not compatible with it.	Η πλακέτα αναφέρει ότι αυτό το υλικολογισμικό δεν είναι συμβατό με αυτήν.
+The board says this is the wrong kind of firmware for it.	Η πλακέτα αναφέρει ότι αυτός είναι λάθος τύπος υλικολογισμικού για αυτήν.
+The board sends: {quality} ({now})	Η πλακέτα στέλνει: {quality} ({now})
+The board sent no RADIUS settings.	Η πλακέτα δεν έστειλε ρυθμίσεις RADIUS.
+The board sent no date and time.	Η πλακέτα δεν έστειλε ημερομηνία και ώρα.
+The board stopped the update: {why} Do not restart the server until the BIOS is checked; try the update again first.	Η πλακέτα διέκοψε την ενημέρωση: {why} Μην επανεκκινήσετε τον διακομιστή μέχρι να ελεγχθεί το BIOS· δοκιμάστε πρώτα ξανά την ενημέρωση.
+The board's BIOS update page is not the one the app knows, so it stops here. Nothing was sent.	Η σελίδα ενημέρωσης BIOS της πλακέτας δεν είναι αυτή που γνωρίζει η εφαρμογή, οπότε η διαδικασία σταματά εδώ. Δεν στάλθηκε τίποτα.
+The board's addresses, firmware versions and power, with a picture of the server's screen.	Οι διευθύνσεις, οι εκδόσεις υλικολογισμικού και η τροφοδοσία της πλακέτας, με μια εικόνα της οθόνης του διακομιστή.
+The board's answer to the upload was not the update page, so the app stops here.	Η απάντηση της πλακέτας στη μεταφόρτωση δεν ήταν η σελίδα ενημέρωσης, οπότε η εφαρμογή σταματά εδώ.
+The board's page does not say.	Η σελίδα της πλακέτας δεν το αναφέρει.
+The certificate file is not a PEM certificate.	Το αρχείο πιστοποιητικού δεν είναι πιστοποιητικό PEM.
+The certificate the BMC's web page uses, and how to make browsers trust it.	Το πιστοποιητικό που χρησιμοποιεί η σελίδα web του BMC και πώς να το εμπιστεύονται τα προγράμματα περιήγησης.
+The certificate was not kept.	Το πιστοποιητικό δεν διατηρήθηκε.
+The clipboard has no text to paste	Το πρόχειρο δεν περιέχει κείμενο για επικόλληση
+The clipboard has no text to paste.	Το πρόχειρο δεν περιέχει κείμενο για επικόλληση.
+The code the server is booting at	Ο κωδικός του σταδίου εκκίνησης όπου βρίσκεται ο διακομιστής
+The configuration file must end with .bin	Το αρχείο διαμόρφωσης πρέπει να τελειώνει σε .bin
+The console is not open. Press Launch to see the server's screen.	Η κονσόλα δεν είναι ανοιχτή. Πατήστε «Εκκίνηση» για να δείτε την οθόνη του διακομιστή.
+The controller is unreachable for about a minute while it restarts. Every session to it (this one, the web page, remote consoles) closes; connect again afterwards.	Ο ελεγκτής δεν είναι προσβάσιμος για περίπου ένα λεπτό όσο επανεκκινείται. Κάθε περίοδος σύνδεσης προς αυτόν (αυτή, η σελίδα web, οι απομακρυσμένες κονσόλες) κλείνει· συνδεθείτε ξανά μετά.
+The e-mail address does not look right.	Η διεύθυνση e-mail δεν φαίνεται σωστή.
+The file is larger than 1 MB; it is not a BMC configuration.	Το αρχείο είναι μεγαλύτερο από 1 MB· δεν είναι διαμόρφωση BMC.
+The history fills in as the readings refresh.	Το ιστορικό συμπληρώνεται καθώς ανανεώνονται οι ενδείξεις.
+The host did not shut down; its operating system may have ignored the request.	Ο διακομιστής δεν τερματίστηκε· το λειτουργικό του σύστημα ίσως αγνόησε το αίτημα.
+The host is off	Ο διακομιστής είναι απενεργοποιημένος
+The host is on	Ο διακομιστής είναι ενεργοποιημένος
+The key file is not an unencrypted PEM private key.	Το αρχείο κλειδιού δεν είναι μη κρυπτογραφημένο ιδιωτικό κλειδί PEM.
+The last power-on self-test (POST) code the BIOS reported. A code that stays put while the server will not boot tells you where it is stuck.	Ο τελευταίος κωδικός αυτοελέγχου εκκίνησης (POST) που ανέφερε το BIOS. Ένας κωδικός που δεν αλλάζει ενώ ο διακομιστής δεν εκκινεί δείχνει πού έχει κολλήσει.
+The mail server the BMC sends alert e-mails through.	Ο διακομιστής αλληλογραφίας μέσω του οποίου το BMC στέλνει e-mail ειδοποιήσεων.
+The mask must be 0 to 32 or a dotted mask such as 255.255.255.0.	Η μάσκα πρέπει να είναι από 0 έως 32 ή σε μορφή με τελείες, όπως 255.255.255.0.
+The port must be a number from 1 to 65535.	Η θύρα πρέπει να είναι αριθμός από 1 έως 65535.
+The power action did not take effect. Check the board's front-panel cables.	Η ενέργεια τροφοδοσίας δεν είχε αποτέλεσμα. Ελέγξτε τα καλώδια του μπροστινού πίνακα της πλακέτας.
+The remote console service is off on this board.	Η υπηρεσία απομακρυσμένης κονσόλας είναι ανενεργή σε αυτήν την πλακέτα.
+The remote console service is turned off on this board.	Η υπηρεσία απομακρυσμένης κονσόλας έχει απενεργοποιηθεί σε αυτήν την πλακέτα.
+The remote console was reset. Open it again in a few seconds.	Έγινε επαναφορά της απομακρυσμένης κονσόλας. Ανοίξτε την ξανά σε λίγα δευτερόλεπτα.
+The rules are in force.	Οι κανόνες ισχύουν.
+The rules are kept but not used.	Οι κανόνες διατηρούνται αλλά δεν εφαρμόζονται.
+The screen picture comes from a real board.	Η εικόνα της οθόνης προέρχεται από πραγματική πλακέτα.
+The sender address does not look right.	Η διεύθυνση αποστολέα δεν φαίνεται σωστή.
+The server is restarting with the new BIOS.	Ο διακομιστής επανεκκινείται με το νέο BIOS.
+The server's screen has no signal (it may be off or asleep).	Η οθόνη του διακομιστή δεν έχει σήμα (ίσως είναι απενεργοποιημένος ή σε αναστολή).
+The text is typed as key presses on a US keyboard layout, so it also works in a BIOS, an installer or a login prompt.	Το κείμενο πληκτρολογείται ως πατήματα πλήκτρων σε διάταξη πληκτρολογίου ΗΠΑ, οπότε λειτουργεί και σε BIOS, πρόγραμμα εγκατάστασης ή προτροπή σύνδεσης.
+The time out must be 10 to 30 seconds.	Το χρονικό όριο πρέπει να είναι από 10 έως 30 δευτερόλεπτα.
+The trap address is not an IPv4 address.	Η διεύθυνση trap δεν είναι διεύθυνση IPv4.
+The upload failed: {e}	Η μεταφόρτωση απέτυχε: {e}
+The virtual media job stopped without an answer	Η εργασία εικονικών μέσων σταμάτησε χωρίς απάντηση
+The web page's certificate	Το πιστοποιητικό της σελίδας web
+Third NTP server	Τρίτος διακομιστής NTP
+This app's web pages need HTTPS on port 443; IPMI itself (port 623) is not on this list and keeps working.	Οι σελίδες web αυτής της εφαρμογής χρειάζονται HTTPS στη θύρα 443· το ίδιο το IPMI (θύρα 623) δεν βρίσκεται σε αυτήν τη λίστα και συνεχίζει να λειτουργεί.
+This board	Αυτή η πλακέτα
+This board does not measure the server's power consumption.	Αυτή η πλακέτα δεν μετρά την κατανάλωση ισχύος του διακομιστή.
+This board is already licensed. Enter a key here only to add another licence.	Αυτή η πλακέτα έχει ήδη άδεια χρήσης. Εισαγάγετε κλειδί εδώ μόνο για να προσθέσετε άλλη άδεια.
+This board reports no power supply over its management bus (PMBus).	Αυτή η πλακέτα δεν αναφέρει τροφοδοτικό μέσω του διαύλου διαχείρισης (PMBus).
+This board's console needs a certificate from Supermicro's IPMIView	Η κονσόλα αυτής της πλακέτας χρειάζεται πιστοποιητικό από το IPMIView της Supermicro
+This board's encrypted console needs the client certificate that comes with Supermicro's IPMIView	Η κρυπτογραφημένη κονσόλα αυτής της πλακέτας χρειάζεται το πιστοποιητικό πελάτη που συνοδεύει το IPMIView της Supermicro
+This file is larger than the 17 MB the board accepts.	Το αρχείο είναι μεγαλύτερο από τα 17 MB που δέχεται η πλακέτα.
+This file is too large to be a BMC firmware image.	Το αρχείο είναι πολύ μεγάλο για εικόνα υλικολογισμικού BMC.
+This file is too small to be a BIOS image.	Το αρχείο είναι πολύ μικρό για εικόνα BIOS.
+This file is too small to be a BMC firmware image.	Το αρχείο είναι πολύ μικρό για εικόνα υλικολογισμικού BMC.
+This firmware has room for two NTP servers.	Αυτό το υλικολογισμικό έχει χώρο για δύο διακομιστές NTP.
+This is not a Supermicro BMC firmware image (no firmware header found). Use the .bin from Supermicro's BMC firmware download for this board.	Αυτή δεν είναι εικόνα υλικολογισμικού BMC της Supermicro (δεν βρέθηκε κεφαλίδα υλικολογισμικού). Χρησιμοποιήστε το .bin από τη λήψη υλικολογισμικού BMC της Supermicro για αυτήν την πλακέτα.
+This may change the BMC's IP address and resets its users and passwords; you may lose the connection. The BMC restarts afterwards. Continue?	Αυτό μπορεί να αλλάξει τη διεύθυνση IP του BMC και επαναφέρει τους χρήστες και τους κωδικούς πρόσβασής του· ενδέχεται να χάσετε τη σύνδεση. Το BMC επανεκκινείται στη συνέχεια. Συνέχεια;
+This network	Αυτό το δίκτυο
+Time	Ώρα
+Time (hours:min:sec)	Ώρα (ώρες:λεπτά:δευτ.)
+Time out (seconds)	Χρονικό όριο (δευτερόλεπτα)
+Time zone	Ζώνη ώρας
+Timeout / retry	Χρονικό όριο / επανάληψη
+Timeout…	Χρονικό όριο…
+To	Έως
+To trust it on another computer as well	Για να το εμπιστεύεται και άλλος υπολογιστής
+Too many sessions opened!	Υπάρχουν πάρα πολλές ανοιχτές περίοδοι σύνδεσης!
+Total Entries:	Σύνολο καταχωρίσεων:
+Trap Receiver	Δέκτης trap
+Trap Receiver listening on UDP {port}	Ο δέκτης trap ακούει στη θύρα UDP {port}
+Trap Receiver stopped	Ο δέκτης trap σταμάτησε
+Trap Receiver…	Δέκτης trap…
+Trap to	Trap προς
+Trust on this computer	Εμπιστοσύνη σε αυτόν τον υπολογιστή
+Trusted web page	Αξιόπιστη σελίδα web
+Try again	Δοκιμάστε ξανά
+Turn IP access control off? Every address can reach the BMC again.	Να απενεργοποιηθεί ο έλεγχος πρόσβασης IP; Κάθε διεύθυνση θα μπορεί ξανά να φτάσει στο BMC.
+Turn IP access control on? Make sure no DROP rule matches this computer, or you lock yourself out until the BMC is reset from the server's own console.	Να ενεργοποιηθεί ο έλεγχος πρόσβασης IP; Βεβαιωθείτε ότι κανένας κανόνας DROP δεν ταιριάζει με αυτόν τον υπολογιστή, αλλιώς θα κλειδωθείτε έξω μέχρι να γίνει επαναφορά του BMC από την κονσόλα του ίδιου του διακομιστή.
+Turn off	Απενεργοποίηση
+Turn on	Ενεργοποίηση
+Turn the SNMP agent on	Ενεργοποίηση του πράκτορα SNMP
+Turn the server on?	Να ενεργοποιηθεί ο διακομιστής;
+Two services cannot share a port.	Δύο υπηρεσίες δεν μπορούν να μοιράζονται την ίδια θύρα.
+Type	Τύπος
+Type it	Πληκτρολόγηση
+Type or paste the 24-character key; dashes and spaces are optional.	Πληκτρολογήστε ή επικολλήστε το κλειδί 24 χαρακτήρων· οι παύλες και τα κενά είναι προαιρετικά.
+Type text on the server	Πληκτρολόγηση κειμένου στον διακομιστή
+Type text…	Πληκτρολόγηση κειμένου…
+Typed {count} characters on the server	Πληκτρολογήθηκαν {count} χαρακτήρες στον διακομιστή
+Typed {count} characters on the server ({skipped} not on a US keyboard were skipped)	Πληκτρολογήθηκαν {count} χαρακτήρες στον διακομιστή (παραλείφθηκαν {skipped} που δεν υπάρχουν σε πληκτρολόγιο ΗΠΑ)
+Types the Mac's clipboard on the server as key presses. Cmd+V does the same while the console has the keyboard.	Πληκτρολογεί το πρόχειρο του Mac στον διακομιστή ως πατήματα πλήκτρων. Το Cmd+V κάνει το ίδιο όταν η κονσόλα έχει το πληκτρολόγιο.
+Types this computer's clipboard on the server as key presses.	Πληκτρολογεί το πρόχειρο αυτού του υπολογιστή στον διακομιστή ως πατήματα πλήκτρων.
+UDP port	Θύρα UDP
+UEFI BIOS Setup	Ρυθμίσεις UEFI BIOS
+UEFI CD/DVD	UEFI CD/DVD
+UEFI Diagnostic	Διαγνωστικά UEFI
+UEFI Hard Disk	Σκληρός δίσκος UEFI
+UEFI PXE	UEFI PXE
+UEFI Removable Media	Αφαιρούμενα μέσα UEFI
+UID Control	Έλεγχος UID
+UID LED	LED UID
+Unable to activate a session, please check ID and Password.	Δεν είναι δυνατή η ενεργοποίηση περιόδου σύνδεσης. Ελέγξτε το ID και τον κωδικό πρόσβασης.
+Unable to clear System Event Log	Δεν είναι δυνατή η εκκαθάριση του αρχείου συμβάντων συστήματος
+Unit	Μονάδα
+Unknown	Άγνωστο
+Unknown level	Άγνωστο επίπεδο
+Unmount	Αποπροσάρτηση
+Unmounting the ISO image…	Αποπροσάρτηση της εικόνας ISO…
+Unplugs and plugs back the board's virtual USB keyboard and mouse. Use it when the server stops reacting to them.	Αποσυνδέει και επανασυνδέει το εικονικό πληκτρολόγιο και ποντίκι USB της πλακέτας. Χρησιμοποιήστε το όταν ο διακομιστής σταματά να ανταποκρίνεται σε αυτά.
+Unticked, the BMC starts with factory settings: its IP address and passwords may change and you may lose the connection.	Αν δεν είναι επιλεγμένο, το BMC ξεκινά με εργοστασιακές ρυθμίσεις: η διεύθυνση IP και οι κωδικοί πρόσβασής του μπορεί να αλλάξουν και ενδέχεται να χάσετε τη σύνδεση.
+Up to 16 destinations. Each gets events at or above its level, as an SNMP trap to its IP address and/or an e-mail (through the SMTP server).	Έως 16 προορισμοί. Ο καθένας λαμβάνει συμβάντα στο επίπεδό του ή υψηλότερα, ως SNMP trap στη διεύθυνση IP του ή/και ως e-mail (μέσω του διακομιστή SMTP).
+Update	Ενημέρωση
+Update DNS	Ενημέρωση DNS
+Updating	Ενημέρωση
+Updating the BIOS	Ενημέρωση του BIOS
+Upload	Μεταφόρτωση
+Upload BMC firmware	Μεταφόρτωση υλικολογισμικού BMC
+Upload envelope	Φάκελος μεταφόρτωσης
+Upload firmware {v} to {ip}? The BMC enters update mode (consoles and web sessions to it close) and checks the file. You then see both versions and choose Start or Cancel. The server keeps running.	Να μεταφορτωθεί το υλικολογισμικό {v} στο {ip}; Το BMC μπαίνει σε λειτουργία ενημέρωσης (οι κονσόλες και οι περίοδοι σύνδεσης web προς αυτό κλείνουν) και ελέγχει το αρχείο. Στη συνέχεια βλέπετε και τις δύο εκδόσεις και επιλέγετε «Έναρξη» ή «Άκυρο». Ο διακομιστής συνεχίζει να λειτουργεί.
+Upload firmware…	Μεταφόρτωση υλικολογισμικού…
+Uploading the BIOS; the board checks it (nothing is written yet)…	Μεταφόρτωση του BIOS· η πλακέτα το ελέγχει (δεν γράφεται τίποτα ακόμη)…
+Uploading the firmware (the board checks it before writing)…	Μεταφόρτωση του υλικολογισμικού (η πλακέτα το ελέγχει πριν από την εγγραφή)…
+Uploading the firmware; the board checks it (nothing is written yet)…	Μεταφόρτωση του υλικολογισμικού· η πλακέτα το ελέγχει (δεν γράφεται τίποτα ακόμη)…
+Uploading…	Μεταφόρτωση…
+Use SMC RAKP	Χρήση SMC RAKP
+Use SSL	Χρήση SSL
+Use System Appearance	Χρήση εμφάνισης συστήματος
+Use the following IP address	Χρήση της παρακάτω διεύθυνσης IP
+Use this computer's time	Χρήση της ώρας αυτού του υπολογιστή
+User	Χρήστης
+User / Password	Χρήστης / Κωδικός πρόσβασης
+User Account	Λογαριασμός χρήστη
+User ID	ID χρήστη
+User Name	Όνομα χρήστη
+User account updated	Ο λογαριασμός χρήστη ενημερώθηκε
+User deleted	Ο χρήστης διαγράφηκε
+User domain	Τομέας χρήστη
+User name	Όνομα χρήστη
+User name and password cannot contain # or %.	Το όνομα χρήστη και ο κωδικός πρόσβασης δεν μπορούν να περιέχουν # ή %.
+User {id} deleted	Ο χρήστης {id} διαγράφηκε
+User {id} disabled	Ο χρήστης {id} απενεργοποιήθηκε
+User {id} enabled	Ο χρήστης {id} ενεργοποιήθηκε
+User {name} saved	Ο χρήστης {name} αποθηκεύτηκε
+User {name} saved (the board did not accept the SOL setting)	Ο χρήστης {name} αποθηκεύτηκε (η πλακέτα δεν δέχτηκε τη ρύθμιση SOL)
+Users	Χρήστες
+VLAN ID	ID VLAN
+Valid from	Ισχύει από
+Valid until	Ισχύει έως
+Vendor	Κατασκευαστής
+Version	Έκδοση
+Version in the file	Έκδοση στο αρχείο
+Version {version}	Έκδοση {version}
+Versions, addresses, power	Εκδόσεις, διευθύνσεις, τροφοδοσία
+View	Προβολή
+View only	Μόνο προβολή
+View only is on — turn it off to type on the server	Η «Μόνο προβολή» είναι ενεργή — απενεργοποιήστε την για να πληκτρολογήσετε στον διακομιστή
+View only is on: nothing you type or click reaches the server. Click to allow control.	Η «Μόνο προβολή» είναι ενεργή: τίποτα από όσα πληκτρολογείτε ή κάνετε κλικ δεν φτάνει στον διακομιστή. Κάντε κλικ για να επιτρέψετε τον έλεγχο.
+View only: keyboard and mouse stay on this computer	Μόνο προβολή: το πληκτρολόγιο και το ποντίκι μένουν σε αυτόν τον υπολογιστή
+View only: watch the screen without sending any keyboard or mouse input	Μόνο προβολή: παρακολούθηση της οθόνης χωρίς αποστολή εισόδου πληκτρολογίου ή ποντικιού
+Virtual CD-ROM	Εικονικό CD-ROM
+Virtual CD-ROM mounted	Το εικονικό CD-ROM προσαρτήθηκε
+Virtual Media	Εικονικά μέσα
+Virtual Media Status	Κατάσταση εικονικών μέσων
+Virtual media	Εικονικά μέσα
+Virtual media mounted: POST {tag}	Τα εικονικά μέσα προσαρτήθηκαν: POST {tag}
+Virtual media unmounted	Τα εικονικά μέσα αποπροσαρτήθηκαν
+Voltage	Τάση
+Voltages	Τάσεις
+W average, 24 h	W μέσος όρος, 24 h
+W average, 7 days	W μέσος όρος, 7 ημέρες
+W average, last hour	W μέσος όρος, τελευταία ώρα
+W in	W είσοδος
+W now	W τώρα
+W out	W έξοδος
+Waiting for the BMC to answer…	Αναμονή για απάντηση από το BMC…
+Waiting for the BMC to restart…	Αναμονή για επανεκκίνηση του BMC…
+Waiting for the last answers…  ·  {found} found	Αναμονή για τις τελευταίες απαντήσεις…  ·  βρέθηκαν {found}
+Warning	Προειδοποίηση
+Warning and above	Προειδοποίηση και άνω
+Watts now and over time	Watt τώρα και διαχρονικά
+Web (HTTP)	Web (HTTP)
+Web (HTTPS)	Web (HTTPS)
+Web Session	Περίοδος σύνδεσης web
+What the BIOS reported about the parts in the server (SMBIOS).	Τι ανέφερε το BIOS για τα εξαρτήματα του διακομιστή (SMBIOS).
+What the board answered	Τι απάντησε η πλακέτα
+Which network services the BMC runs and on which port.	Ποιες υπηρεσίες δικτύου εκτελεί το BMC και σε ποια θύρα.
+Who hears about events	Ποιος ενημερώνεται για συμβάντα
+Window	Παράθυρο
+Windows key	Πλήκτρο Windows
+Windows then asks you to confirm trusting it.	Στη συνέχεια τα Windows σάς ζητούν να επιβεβαιώσετε ότι το εμπιστεύεστε.
+Wire encryption	Κρυπτογράφηση μετάδοσης
+With SSL the port must be 636 or 3269.	Με SSL η θύρα πρέπει να είναι 636 ή 3269.
+Without SSL the port must be 389 or 3268.	Χωρίς SSL η θύρα πρέπει να είναι 389 ή 3268.
+Write the BIOS	Εγγραφή του BIOS
+Write the new BIOS now? It takes about 5–10 minutes. Do not power off the server or reset the BMC meanwhile. The server keeps running and uses the new BIOS from its next start.	Να γραφτεί τώρα το νέο BIOS; Διαρκεί περίπου 5–10 λεπτά. Μην απενεργοποιήσετε τον διακομιστή και μην κάνετε επαναφορά του BMC στο μεταξύ. Ο διακομιστής συνεχίζει να λειτουργεί και χρησιμοποιεί το νέο BIOS από την επόμενη εκκίνησή του.
+Write the new firmware now? It takes about 5–10 minutes and the BMC restarts at the end. Do not power off the server or reset the BMC meanwhile. The server and Proxmox keep running.	Να γραφτεί τώρα το νέο υλικολογισμικό; Διαρκεί περίπου 5–10 λεπτά και το BMC επανεκκινείται στο τέλος. Μην απενεργοποιήσετε τον διακομιστή και μην κάνετε επαναφορά του BMC στο μεταξύ. Ο διακομιστής και το Proxmox συνεχίζουν να λειτουργούν.
+Write the rule as address/mask, for example 192.168.20.0/24.	Γράψτε τον κανόνα ως διεύθυνση/μάσκα, για παράδειγμα 192.168.20.0/24.
+Writes a new BIOS through the BMC, without starting an operating system on the server. The board only allows this once its licence is active.	Γράφει νέο BIOS μέσω του BMC, χωρίς εκκίνηση λειτουργικού συστήματος στον διακομιστή. Η πλακέτα το επιτρέπει μόνο όταν η άδεια χρήσης της είναι ενεργή.
+Writing the BIOS — do not power off the server or reset the BMC…	Εγγραφή του BIOS — μην απενεργοποιήσετε τον διακομιστή και μην κάνετε επαναφορά του BMC…
+Writing the firmware — do not power off the server or reset the BMC…	Εγγραφή του υλικολογισμικού — μην απενεργοποιήσετε τον διακομιστή και μην κάνετε επαναφορά του BMC…
+Writing the firmware — do not turn off the server or the BMC…	Εγγραφή του υλικολογισμικού — μην απενεργοποιήσετε τον διακομιστή ή το BMC…
+Written. The BMC has not answered yet; give it a few more minutes before anything else.	Η εγγραφή ολοκληρώθηκε. Το BMC δεν έχει απαντήσει ακόμη· δώστε του λίγα λεπτά ακόμη πριν κάνετε οτιδήποτε άλλο.
+Written. The BMC has not answered yet; give it a few more minutes, then connect again.	Η εγγραφή ολοκληρώθηκε. Το BMC δεν έχει απαντήσει ακόμη· δώστε του λίγα λεπτά ακόμη και συνδεθείτε ξανά.
+XXXX-XXXX-XXXX-XXXX-XXXX-XXXX	XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+Your board needs a Supermicro licence key for BIOS updates through the BMC (SFT-OOB-LIC, or SFT-DCMS-SINGLE). Buy it for this board's BMC MAC address, then enter it under Maintenance → License.	Η πλακέτα σας χρειάζεται κλειδί άδειας χρήσης Supermicro για ενημερώσεις BIOS μέσω του BMC (SFT-OOB-LIC ή SFT-DCMS-SINGLE). Αγοράστε το για τη διεύθυνση MAC του BMC αυτής της πλακέτας και εισαγάγετέ το στο Συντήρηση → Άδεια χρήσης.
+Your macros	Οι μακροεντολές σας
+Zoom	Ζουμ
+Zoom in	Μεγέθυνση
+Zoom out	Σμίκρυνση
+a user named {name} already exists	υπάρχει ήδη χρήστης με όνομα {name}
+abnormal BIOS region size in the flash.	μη φυσιολογικό μέγεθος περιοχής BIOS στη μνήμη flash.
+ask the board	ερώτηση στην πλακέτα
+asking the board which console certificate it wants…	ερώτηση στην πλακέτα για το πιστοποιητικό κονσόλας που απαιτεί…
+at most 6 keys at once	έως 6 πλήκτρα ταυτόχρονα
+attempts	προσπάθειες
+blink the UID LED	αναβόσβημα του LED UID
+cannot reach {host}:{port} ({e}). Is the board's remote console enabled?	δεν είναι δυνατή η σύνδεση με {host}:{port} ({e}). Είναι ενεργή η απομακρυσμένη κονσόλα της πλακέτας;
+cannot resolve {host}:{port}: {e}	δεν είναι δυνατή η επίλυση του {host}:{port}: {e}
+cannot save the macros: {e}	δεν είναι δυνατή η αποθήκευση των μακροεντολών: {e}
+cannot send version: {e}	δεν είναι δυνατή η αποστολή έκδοσης: {e}
+cannot start a worker: {e}	δεν είναι δυνατή η εκκίνηση εργασίας: {e}
+certificate {name}	πιστοποιητικό {name}
+checking the console port {host}:{port}…	έλεγχος της θύρας κονσόλας {host}:{port}…
+connected to {name} — {width}×{height}, {version}	συνδέθηκε στο {name} — {width}×{height}, {version}
+connecting to {host}:{port}	σύνδεση στο {host}:{port}
+console closed	η κονσόλα έκλεισε
+console closed by the board	η κονσόλα έκλεισε από την πλακέτα
+console login failed{suffix}	η σύνδεση στην κονσόλα απέτυχε{suffix}
+console lost: {e}	η κονσόλα χάθηκε: {e}
+could not start the console thread	δεν ήταν δυνατή η εκκίνηση του νήματος κονσόλας
+demo data  ·	δεδομένα επίδειξης  ·
+device	συσκευή
+devices	συσκευές
+event(s)	συμβάν(τα)
+graceful shutdown	ομαλός τερματισμός
+graceful shutdown command was sent	η εντολή ομαλού τερματισμού στάλθηκε
+hard reset	σκληρή επαναφορά
+kept (network, users, alerts)	διατηρούνται (δίκτυο, χρήστες, ειδοποιήσεις)
+listening on UDP {port}	ακρόαση στη θύρα UDP {port}
+live, from the open KVM console	ζωντανά, από την ανοιχτή κονσόλα KVM
+logged in, but the first command (Get Device ID) failed: {error}	συνδέθηκε, αλλά η πρώτη εντολή (Get Device ID) απέτυχε: {error}
+macOS then asks for your password to trust it.	Στη συνέχεια το macOS ζητά τον κωδικό πρόσβασής σας για να το εμπιστευτεί.
+minutes	λεπτά
+no answer from the console port: {e}	καμία απάντηση από τη θύρα κονσόλας: {e}
+no battery in the system	δεν υπάρχει μπαταρία στο σύστημα
+no board address	καμία διεύθυνση πλακέτας
+no client certificate	κανένα πιστοποιητικό πελάτη
+no console picture yet	καμία εικόνα κονσόλας ακόμη
+no progress in the answer	καμία πρόοδος στην απάντηση
+no settings folder	κανένας φάκελος ρυθμίσεων
+no signal	χωρίς σήμα
+no signal — the host is off or its screen is asleep	χωρίς σήμα — ο διακομιστής είναι απενεργοποιημένος ή η οθόνη του σε αναστολή
+none chosen	καμία επιλογή
+not an RFB server: {answer} (a BMC's console port speaks RFB; check the port number)	δεν είναι διακομιστής RFB: {answer} (η θύρα κονσόλας ενός BMC χρησιμοποιεί RFB· ελέγξτε τον αριθμό θύρας)
+not connected	μη συνδεδεμένο
+not connected to a board	δεν υπάρχει σύνδεση με πλακέτα
+now	τώρα
+only some older boards need it	μόνο ορισμένες παλαιότερες πλακέτες το χρειάζονται
+opening the console through the board's HTML5 route (web port 443)…	άνοιγμα της κονσόλας μέσω της διαδρομής HTML5 της πλακέτας (θύρα web 443)…
+opening the encrypted console on {host}:{port} ({what})…	άνοιγμα της κρυπτογραφημένης κονσόλας στο {host}:{port} ({what})…
+password	κωδικός πρόσβασης
+picture decode problem: {e}	πρόβλημα αποκωδικοποίησης εικόνας: {e}
+port	θύρα
+power cycle	κύκλος τροφοδοσίας
+power down	απενεργοποίηση
+power up	ενεργοποίηση
+power-cycle command was sent	η εντολή κύκλου τροφοδοσίας στάλθηκε
+power-down command was sent	η εντολή απενεργοποίησης στάλθηκε
+power-up command was sent	η εντολή ενεργοποίησης στάλθηκε
+protocol error: {e}	σφάλμα πρωτοκόλλου: {e}
+reset command was sent	η εντολή επαναφοράς στάλθηκε
+reset to factory defaults	επαναφορά εργοστασιακών ρυθμίσεων
+sample data	δεδομένα δείγματος
+save ID and Password	αποθήκευση ID και κωδικού πρόσβασης
+seconds	δευτερόλεπτα
+signing in to the board's web page for a console login…	σύνδεση στη σελίδα web της πλακέτας για σύνδεση στην κονσόλα…
+socket error: {e}	σφάλμα υποδοχής: {e}
+stop blinking UID LED	διακοπή αναβοσβησίματος του LED UID
+stop console redirection succeeded	η διακοπή ανακατεύθυνσης κονσόλας ολοκληρώθηκε επιτυχώς
+taken {time} ago	λήφθηκε πριν από {time}
+taking a picture…	λήψη εικόνας…
+the BIOS image size does not match this board's flash.	το μέγεθος της εικόνας BIOS δεν αντιστοιχεί στη μνήμη flash αυτής της πλακέτας.
+the BIOS is for a different board (board ID mismatch).	το BIOS είναι για άλλη πλακέτα (αναντιστοιχία ID πλακέτας).
+the BMC could not force the Management Engine (ME) into recovery mode.	το BMC δεν μπόρεσε να θέσει τη Management Engine (ME) σε λειτουργία ανάκτησης.
+the BMC could not return the Management Engine (ME) to normal mode.	το BMC δεν μπόρεσε να επαναφέρει τη Management Engine (ME) σε κανονική λειτουργία.
+the VLAN id is not a number	το ID VLAN δεν είναι αριθμός
+the board closed the console for a BIOS update	η πλακέτα έκλεισε την κονσόλα για ενημέρωση BIOS
+the board closed the console for a firmware update	η πλακέτα έκλεισε την κονσόλα για ενημέρωση υλικολογισμικού
+the board closed the console: the user was signed out	η πλακέτα έκλεισε την κονσόλα: ο χρήστης αποσυνδέθηκε
+the board closed the console: too many console sessions are open	η πλακέτα έκλεισε την κονσόλα: υπάρχουν πάρα πολλές ανοιχτές περίοδοι κονσόλας
+the board could not load its flash descriptor.	η πλακέτα δεν μπόρεσε να φορτώσει τον περιγραφέα flash.
+the board did not hand out its configuration file	η πλακέτα δεν παρέδωσε το αρχείο διαμόρφωσής της
+the board has no free user slot	η πλακέτα δεν έχει ελεύθερη θέση χρήστη
+the board is still answering the previous request; try again in a moment	η πλακέτα απαντά ακόμη στο προηγούμενο αίτημα· δοκιμάστε ξανά σε λίγο
+the board offers only security types {types}; this client supports None (1) and VNC password (2)	η πλακέτα προσφέρει μόνο τους τύπους ασφαλείας {types}· αυτό το πρόγραμμα-πελάτης υποστηρίζει None (1) και κωδικό πρόσβασης VNC (2)
+the board read stopped unexpectedly; log in again	η ανάγνωση από την πλακέτα σταμάτησε απροσδόκητα· συνδεθείτε ξανά
+the board refused the connection: {reason}	η πλακέτα απέρριψε τη σύνδεση: {reason}
+the board reported an unusable screen {width}×{height}	η πλακέτα ανέφερε μη χρησιμοποιήσιμη οθόνη {width}×{height}
+the board sent no picture	η πλακέτα δεν έστειλε εικόνα
+the board's small snapshot	το μικρό στιγμιότυπο της πλακέτας
+the file has no firmware ID (FID) string.	το αρχείο δεν έχει συμβολοσειρά ID υλικολογισμικού (FID).
+the file has no firmware volume header (it is not a BIOS image for this board).	το αρχείο δεν έχει κεφαλίδα τόμου υλικολογισμικού (δεν είναι εικόνα BIOS για αυτήν την πλακέτα).
+the session attempt stopped	η απόπειρα σύνδεσης σταμάτησε
+the user name is empty	το όνομα χρήστη είναι κενό
+this board sends {video} (format {code}), which this console cannot draw yet	αυτή η πλακέτα στέλνει {video} (μορφή {code}), την οποία αυτή η κονσόλα δεν μπορεί ακόμη να σχεδιάσει
+this fan mode has no known code for this board	αυτή η λειτουργία ανεμιστήρων δεν έχει γνωστό κωδικό για αυτήν την πλακέτα
+this is the user you are logged in as	αυτός είναι ο χρήστης με τον οποίο έχετε συνδεθεί
+to	έως
+too many console sessions on this board{suffix}	πάρα πολλές περίοδοι κονσόλας σε αυτήν την πλακέτα{suffix}
+type a key combination, for example Ctrl+Shift+F5	πληκτρολογήστε συνδυασμό πλήκτρων, για παράδειγμα Ctrl+Shift+F5
+unexpected console message {code}	απροσδόκητο μήνυμα κονσόλας {code}
+unsupported RFB 3.3 security type {other}	μη υποστηριζόμενος τύπος ασφαλείας RFB 3.3 {other}
+unsupported RFB version {version}	μη υποστηριζόμενη έκδοση RFB {version}
+updating…	ενημέρωση…
+use SMC RAKP	χρήση SMC RAKP
+user	χρήστης
+user 1 is the board's anonymous user and cannot be changed	ο χρήστης 1 είναι ο ανώνυμος χρήστης της πλακέτας και δεν μπορεί να αλλάξει
+user 1 is the board's anonymous user and cannot be deleted	ο χρήστης 1 είναι ο ανώνυμος χρήστης της πλακέτας και δεν μπορεί να διαγραφεί
+v2c communities, v3 user	κοινότητες v2c, χρήστης v3
+virtual media	εικονικά μέσα
+{action} sent to {count} systems	{action}: στάλθηκε σε {count} συστήματα
+{board} Trusted on this computer: reload the web page in your browser.	{board} Αξιόπιστο σε αυτόν τον υπολογιστή: φορτώστε ξανά τη σελίδα web στο πρόγραμμα περιήγησης.
+{board} Use Save certificate… and import it in your browser to trust it.	{board} Χρησιμοποιήστε «Αποθήκευση πιστοποιητικού…» και εισαγάγετέ το στο πρόγραμμα περιήγησής σας για να το εμπιστευτεί.
+{board} {error} Use Trust on this computer to try again.	{board} {error} Χρησιμοποιήστε «Εμπιστοσύνη σε αυτόν τον υπολογιστή» για να δοκιμάσετε ξανά.
+{bytes} bytes	{bytes} byte
+{count} system(s) selected	{count} επιλεγμένα συστήματα
+{earlier}; HTML5 route: {e}	{earlier}· διαδρομή HTML5: {e}
+{e} Nothing was written; the update was cancelled.	{e} Δεν γράφτηκε τίποτα· η ενημέρωση ακυρώθηκε.
+{e}; trying the IPMI login instead	{e}· δοκιμή σύνδεσης μέσω IPMI
+{fail}: not connected to a board	{fail}: δεν υπάρχει σύνδεση με πλακέτα
+{found} {word} found in {total} addresses  ·  {secs} s	βρέθηκαν {found} {word} σε {total} διευθύνσεις  ·  {secs} s
+{fps} fps  ·  {rate} KB/s  ·  {keys} keys	{fps} fps  ·  {rate} KB/s  ·  {keys} πλήκτρα
+{host}:{port} has no address	το {host}:{port} δεν έχει διεύθυνση
+{hours} h {mins} min ago	πριν από {hours} h {mins} min
+{ip} is restarting its BMC; connect again in about a minute.	Το {ip} επανεκκινεί το BMC του· συνδεθείτε ξανά σε περίπου ένα λεπτό.
+{ip}: its open session is closed and its saved password is forgotten. Nothing changes on the server itself.	{ip}: η ανοιχτή περίοδος σύνδεσής του κλείνει και ο αποθηκευμένος κωδικός πρόσβασης διαγράφεται. Τίποτα δεν αλλάζει στον ίδιο τον διακομιστή.
+{key} is held down on the server until you untick it	Το {key} παραμένει πατημένο στον διακομιστή μέχρι να το αποεπιλέξετε
+{key} released	Το {key} αφέθηκε
+{label}: waiting for the board…	{label}: αναμονή για την πλακέτα…
+{last}  ·  {done} of {total}  ·  {found} found	{last}  ·  {done} από {total}  ·  βρέθηκαν {found}
+{mins} min ago	πριν από {mins} min
+{msg} Nothing was written; reset the BMC to leave update mode.	{msg} Δεν γράφτηκε τίποτα· κάντε επαναφορά του BMC για έξοδο από τη λειτουργία ενημέρωσης.
+{msg}. Connect the console again.	{msg}. Συνδέστε ξανά την κονσόλα.
+{name} was deleted	Το {name} διαγράφηκε
+{needs}. Choose an IPMIView folder (version 2.25 or later; free from Supermicro) and connect again. ({error})	{needs}. Επιλέξτε φάκελο IPMIView (έκδοση 2.25 ή νεότερη, δωρεάν από τη Supermicro) και συνδεθείτε ξανά. ({error})
+{n} console users	{n} χρήστες κονσόλας
+{n} of 24 characters.	{n} από 24 χαρακτήρες.
+{other} is on. Turn it off first.	Το {other} είναι ενεργό. Απενεργοποιήστε το πρώτα.
+{path}: not an ISO 9660 image	{path}: δεν είναι εικόνα ISO 9660
+{path}: shorter than a boot sector	{path}: μικρότερο από έναν τομέα εκκίνησης
+{path}: shorter than an ISO volume descriptor	{path}: μικρότερο από έναν περιγραφέα τόμου ISO
+{secs} s ago	πριν από {secs} s
+{shown} of {total} events match	{shown} από {total} συμβάντα ταιριάζουν
+{v} ({kind} image)	{v} (εικόνα {kind})
+© 2026 {author}. Released under the MIT License.	© 2026 {author}. Διατίθεται με την άδεια MIT.
+• BIOS updates over the network need Supermicro's SFT-OOB-LIC licence (Maintenance → License).	• Οι ενημερώσεις BIOS μέσω δικτύου απαιτούν την άδεια SFT-OOB-LIC της Supermicro (Συντήρηση → Άδεια χρήσης).
+• Passwords are kept in the system keychain, never in plain files.	• Οι κωδικοί πρόσβασης φυλάσσονται στην κλειδοθήκη του συστήματος, ποτέ σε απλά αρχεία.
+• The BMC needs UDP port 623 (IPMI) and HTTPS (443) reachable from this computer.	• Το BMC χρειάζεται να είναι προσβάσιμα από αυτόν τον υπολογιστή η θύρα UDP 623 (IPMI) και το HTTPS (443).
+• The bmcstudio command-line tool does the same jobs from a terminal: bmcstudio --help.	• Το εργαλείο γραμμής εντολών bmcstudio κάνει τις ίδιες εργασίες από τερματικό: bmcstudio --help.
+⚠  BMC firmware is being written. Power, resets and settings are locked until it has finished. Do not power off the server or unplug it.	⚠  Γράφεται υλικολογισμικό BMC. Η τροφοδοσία, οι επαναφορές και οι ρυθμίσεις είναι κλειδωμένες μέχρι να ολοκληρωθεί. Μην απενεργοποιήσετε τον διακομιστή και μην τον αποσυνδέσετε από το ρεύμα.
+✔  Trusted on this computer, until {until}	✔  Αξιόπιστο σε αυτόν τον υπολογιστή, έως {until}
+✔ Added	✔ Προστέθηκε
+Wait for an answer	Αναμονή απάντησης
+Ask again	Επανάληψη
+time	φορά
+times	φορές

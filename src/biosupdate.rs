@@ -23,6 +23,7 @@
 //! Cancelling before Start is the board's own cancel:
 //! `op.cgi op=main_biosupdate&cancel_bu=y`, then `BIOS_UPDATE_DONE.XML` (1,0).
 
+use crate::i18n::t;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -42,13 +43,13 @@ const MAX_BIOS: usize = 17 * 1024 * 1024;
 /// (after `$FID`, e.g. the board name and version), or why it is refused.
 pub fn bios_image(data: &[u8]) -> Result<String, String> {
     if data.len() < 4 << 20 {
-        return Err("This file is too small to be a BIOS image.".into());
+        return Err(t("This file is too small to be a BIOS image.").into());
     }
     if data.len() > MAX_BIOS {
-        return Err("This file is larger than the 17 MB the board accepts.".into());
+        return Err(t("This file is larger than the 17 MB the board accepts.").into());
     }
     let Some(at) = data.windows(4).position(|w| w == b"$FID") else {
-        return Err("No BIOS firmware ID ($FID) in this file: it is not an AMI BIOS image. Use the BIOS file from Supermicro's download for this board.".into());
+        return Err(t("No BIOS firmware ID ($FID) in this file: it is not an AMI BIOS image. Use the BIOS file from Supermicro's download for this board.").into());
     };
     // Printable text after the marker: board name and version.
     let tail = &data[at + 4..(at + 4 + 96).min(data.len())];
@@ -58,22 +59,22 @@ pub fn bios_image(data: &[u8]) -> Result<String, String> {
         .filter(|w| w.len() >= 3)
         .take(3)
         .collect();
-    Ok(if words.is_empty() { "AMI BIOS image".into() } else { words.join(" ") })
+    Ok(if words.is_empty() { t("AMI BIOS image").into() } else { words.join(" ") })
 }
 
 /// The board's words for a failed BIOS update (`LANG_BIOS_UPDATE_FAILn`).
 fn fail_text(n: u32) -> Option<&'static str> {
     Some(match n {
-        1 => "BIOS upload failed.",
-        2 => "the file has no firmware volume header (it is not a BIOS image for this board).",
-        3 => "the file has no firmware ID (FID) string.",
-        4 => "the BIOS is for a different board (board ID mismatch).",
-        5 => "the board could not load its flash descriptor.",
-        6 => "abnormal BIOS region size in the flash.",
-        7 => "BIOS update failed.",
-        8 => "the BIOS image size does not match this board's flash.",
-        14 => "the BMC could not force the Management Engine (ME) into recovery mode.",
-        15 => "the BMC could not return the Management Engine (ME) to normal mode.",
+        1 => t("BIOS upload failed."),
+        2 => t("the file has no firmware volume header (it is not a BIOS image for this board)."),
+        3 => t("the file has no firmware ID (FID) string."),
+        4 => t("the BIOS is for a different board (board ID mismatch)."),
+        5 => t("the board could not load its flash descriptor."),
+        6 => t("abnormal BIOS region size in the flash."),
+        7 => t("BIOS update failed."),
+        8 => t("the BIOS image size does not match this board's flash."),
+        14 => t("the BMC could not force the Management Engine (ME) into recovery mode."),
+        15 => t("the BMC could not return the Management Engine (ME) to normal mode."),
         _ => return None,
     })
 }
@@ -85,14 +86,14 @@ pub fn upload_answer(page: &str) -> Result<(), String> {
         let digits: String = page[i + 21..].chars().take_while(|c| c.is_ascii_digit()).collect();
         let n = digits.parse().unwrap_or(0);
         return Err(match fail_text(n) {
-            Some(t) => format!("The board refused the file: {t}"),
-            None => format!("The board refused the file (failure {n})."),
+            Some(why) => crate::tr!("The board refused the file: {why}", why = why),
+            None => crate::tr!("The board refused the file (failure {n}).", n = n),
         });
     }
     if page.contains("main_bios_update") {
         return Ok(());
     }
-    Err("The board's answer to the upload was not the update page, so the app stops here.".into())
+    Err(t("The board's answer to the upload was not the update page, so the app stops here.").into())
 }
 
 /// The text of `<tag>…</tag>` in an answer.
@@ -123,7 +124,7 @@ fn cancel(web: &Web) {
 
 /// Runs the update on a worker; the page reads the shared state.
 pub fn start(web: Web, image: Vec<u8>, file_name: String) -> Arc<Mutex<Flash>> {
-    let state = Arc::new(Mutex::new(Flash { stage: "Starting…".into(), ..Default::default() }));
+    let state = Arc::new(Mutex::new(Flash { stage: t("Starting…").into(), ..Default::default() }));
     let st = state.clone();
     let _ = std::thread::Builder::new().name("bios-flash".into()).spawn(move || {
         let set = |f: &dyn Fn(&mut Flash)| {
@@ -153,30 +154,30 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
         set(&move |s: &mut Flash| s.stage = t.clone())
     };
     if image.len() > MAX_BIOS {
-        return Err("The board accepts at most 17 MB.".into());
+        return Err(t("The board accepts at most 17 MB.").into());
     }
-    stage("Checking that no other update is running…");
+    stage(t("Checking that no other update is running…"));
     crate::websettings::not_upgrading(web)?;
     if misc_res(web)? == "0" {
-        return Err("The board says a BIOS update is already running.".into());
+        return Err(t("The board says a BIOS update is already running.").into());
     }
 
-    stage("Opening the board's BIOS update page…");
+    stage(t("Opening the board's BIOS update page…"));
     let upload_page = web.redirect("main_bios_upload", None)?.text();
     match crate::webpages::license_active(&upload_page) {
         Some(true) => {}
-        Some(false) => return Err("The board says its licence is not active (Maintenance → License).".into()),
-        None => return Err("The board's BIOS update page is not the one the app knows, so it stops here. Nothing was sent.".into()),
+        Some(false) => return Err(t("The board says its licence is not active (Maintenance → License).").into()),
+        None => return Err(t("The board's BIOS update page is not the one the app knows, so it stops here. Nothing was sent.").into()),
     }
 
-    stage("Locking the board for the update…");
+    stage(t("Locking the board for the update…"));
     let lock = web.read("BIOS_UPLOAD.XML", "(0,0)")?;
     if lock.first("LOCK_FW_UPLOAD").map(|e| e.get("RES").to_string()).as_deref() != Some("1") {
-        return Err("Another user is updating this board (the update lock is taken).".into());
+        return Err(t("Another user is updating this board (the update lock is taken).").into());
     }
     set(&|s| s.in_update_mode = true);
 
-    stage("Uploading the BIOS; the board checks it (nothing is written yet)…");
+    stage(t("Uploading the BIOS; the board checks it (nothing is written yet)…"));
     let base = std::path::Path::new(file_name).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or("bios.rom".into());
     let referer = format!("https://{}/cgi/url_redirect.cgi?url_name=main_bios_upload", web.host());
     let reply = web.upload_files_with("/cgi/bios_upload.cgi", &[], &[("bios_rom", &base, image)], &[("Referer", referer)], Some(Duration::from_secs(600)), true);
@@ -188,24 +189,24 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
                 .map(|d| d.join(format!("bios-check-{}.html", chrono::Local::now().format("%Y%m%d-%H%M%S"))))
                 .and_then(|p| std::fs::write(&p, &text).ok().map(|_| p.display().to_string()))
                 .unwrap_or_default();
-            let res = if r.status != 200 { Err(format!("The board answered the upload with HTTP {}.", r.status)) } else { upload_answer(&text) };
+            let res = if r.status != 200 { Err(crate::tr!("The board answered the upload with HTTP {status}.", status = r.status)) } else { upload_answer(&text) };
             if res.is_err() {
                 let shown: String = text.chars().take(4000).collect();
                 set(&|s| s.report = Some((shown.clone(), saved.clone())));
             }
             res
         }
-        Err(e) => Err(format!("The upload failed: {e}")),
+        Err(e) => Err(crate::tr!("The upload failed: {e}", e = e)),
     };
     if let Err(e) = checked {
-        stage("Cancelling the update on the board…");
+        stage(t("Cancelling the update on the board…"));
         cancel(web);
-        return Err(format!("{e} Nothing was written; the update was cancelled."));
+        return Err(crate::tr!("{e} Nothing was written; the update was cancelled.", e = e));
     }
 
     set(&|s| {
         s.awaiting = true;
-        s.stage = "The board accepted the file. Start writing, or cancel (nothing has been written).".into();
+        s.stage = t("The board accepted the file. Start writing, or cancel (nothing has been written).").into();
     });
     let mut start = false;
     for _ in 0..(15 * 60 * 4) {
@@ -219,9 +220,9 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
     }
     set(&|s| s.awaiting = false);
     if !start {
-        stage("Cancelling the update on the board…");
+        stage(t("Cancelling the update on the board…"));
         cancel(web);
-        stage("Cancelled. Nothing was written.");
+        stage(t("Cancelled. Nothing was written."));
         return Ok(());
     }
 
@@ -235,13 +236,13 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
         s.writing = true;
         s.percent = Some(0);
     });
-    stage("Writing the BIOS — do not power off the server or reset the BMC…");
+    stage(t("Writing the BIOS — do not power off the server or reset the BMC…"));
 
     let started = std::time::Instant::now();
     let mut misses = 0;
     loop {
         if started.elapsed() > Duration::from_secs(30 * 60) {
-            stage("The board has not reported the end after 30 minutes. Do not cut the power; check the board's own BIOS update page.");
+            stage(t("The board has not reported the end after 30 minutes. Do not cut the power; check the board's own BIOS update page."));
             return Ok(());
         }
         std::thread::sleep(Duration::from_secs(1));
@@ -250,7 +251,7 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
             Err(_) => {
                 misses += 1;
                 if misses > 60 {
-                    return Err("The BMC stopped answering while writing. Do not cut the power; wait and check the board's own BIOS update page.".into());
+                    return Err(t("The BMC stopped answering while writing. Do not cut the power; wait and check the board's own BIOS update page.").into());
                 }
                 continue;
             }
@@ -260,8 +261,8 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
         let status = tag_text(&t, "status").and_then(|p| p.parse::<u32>().ok()).unwrap_or(0);
         if matches!(status, 6 | 7 | 14) {
             finish(web);
-            let why = fail_text(status).unwrap_or("BIOS update failed.");
-            return Err(format!("The board stopped the update: {why} Do not restart the server until the BIOS is checked; try the update again first."));
+            let why = fail_text(status).unwrap_or(crate::i18n::t("BIOS update failed."));
+            return Err(crate::tr!("The board stopped the update: {why} Do not restart the server until the BIOS is checked; try the update again first.", why = why));
         }
         if let Some(p) = pct {
             set(&|s| s.percent = Some(p.min(100)));
@@ -271,15 +272,15 @@ fn run(web: &Web, image: &[u8], file_name: &str, state: &Arc<Mutex<Flash>>, set:
         }
     }
     finish(web);
-    stage("BIOS written. The server uses it from its next start.");
+    stage(t("BIOS written. The server uses it from its next start."));
     Ok(())
 }
 
 pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     heading(
         ui,
-        "BIOS Update",
-        "Writes a new BIOS through the BMC, without starting an operating system on the server. The board only allows this once its licence is active.",
+        t("BIOS Update"),
+        t("Writes a new BIOS through the BMC, without starting an operating system on the server. The board only allows this once its licence is active."),
     );
     let demo = sys.demo;
 
@@ -291,13 +292,13 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
 
     crate::webpages::read_license_status(&mut sess.web, demo);
     let active = sess.web.xml.get("lic-status").and_then(|x| x.first("LICENSE")).map(|e| e.get("ACTIVE").to_string());
-    card(ui, "1 · Licence", |ui| {
+    card(ui, t("1 · Licence"), |ui| {
         ui.horizontal(|ui| {
             match active.as_deref() {
-                Some("1") => pill(ui, "Activated", GREEN()),
-                Some("0") => pill(ui, "Not activated", DIM()),
+                Some("1") => pill(ui, t("Activated"), GREEN()),
+                Some("0") => pill(ui, t("Not activated"), DIM()),
                 Some(_) => {
-                    ui.label(RichText::new("The board does not say.").color(AMBER()));
+                    ui.label(RichText::new(t("The board does not say.")).color(AMBER()));
                 }
                 None => {
                     ui.spinner();
@@ -306,19 +307,19 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         });
         if active.as_deref() != Some("1") {
             ui.add_space(8.0);
-            ui.label("Your board needs a Supermicro licence key for BIOS updates through the BMC (SFT-OOB-LIC, or SFT-DCMS-SINGLE). Buy it for this board's BMC MAC address, then enter it under Maintenance → License.");
+            ui.label(t("Your board needs a Supermicro licence key for BIOS updates through the BMC (SFT-OOB-LIC, or SFT-DCMS-SINGLE). Buy it for this board's BMC MAC address, then enter it under Maintenance → License."));
             ui.add_space(8.0);
-            if secondary(ui, "Open License", true) {
+            if secondary(ui, t("Open License"), true) {
                 sess.web.tab.insert("maintenance", 6);
             }
         }
     });
     ui.add_space(12.0);
-    card(ui, "2 · BIOS file", |ui| {
-        ui.label("Download the BIOS for this exact board from Supermicro and unzip it. The image is the large file (often named like the board, e.g. X10DRi9.B22, or ending in .rom/.bin).");
+    card(ui, t("2 · BIOS file"), |ui| {
+        ui.label(t("Download the BIOS for this exact board from Supermicro and unzip it. The image is the large file (often named like the board, e.g. X10DRi9.B22, or ending in .rom/.bin)."));
         ui.add_space(10.0);
         ui.horizontal(|ui| {
-            if secondary(ui, "Choose BIOS file…", !demo) {
+            if secondary(ui, t("Choose BIOS file…"), !demo) {
                 if let Some(path) = rfd::FileDialog::new().pick_file() {
                     match std::fs::read(&path) {
                         Ok(data) => match bios_image(&data) {
@@ -333,7 +334,7 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                                 sess.web.note = Some((false, e));
                             }
                         },
-                        Err(e) => sess.web.note = Some((false, format!("Could not read the file: {e}"))),
+                        Err(e) => sess.web.note = Some((false, crate::tr!("Could not read the file: {e}", e = e))),
                     }
                 }
             }
@@ -344,19 +345,19 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         });
         if let Some(id) = sess.web.form.get("bios.id").cloned() {
             ui.add_space(6.0);
-            row(ui, "BIOS in the file", &id);
-            row(ui, "BIOS on the board", &sys.bmc.bios);
+            row(ui, t("BIOS in the file"), &id);
+            row(ui, t("BIOS on the board"), &sys.bmc.bios);
         }
         note(ui, &sess.web);
     });
     ui.add_space(12.0);
-    card(ui, "3 · Write the BIOS", |ui| {
-        ui.label("The board checks the file first; nothing is written until you press Start. Writing takes about 5–10 minutes. The server keeps running meanwhile and must restart afterwards to use the new BIOS, so plan for that.");
+    card(ui, t("3 · Write the BIOS"), |ui| {
+        ui.label(t("The board checks the file first; nothing is written until you press Start. Writing takes about 5–10 minutes. The server keeps running meanwhile and must restart afterwards to use the new BIOS, so plan for that."));
         ui.add_space(6.0);
-        ui.label(RichText::new("BIOS settings may go back to their defaults with a new BIOS. Note any you changed (boot order, RAID mode, virtualisation).").color(AMBER()));
+        ui.label(RichText::new(t("BIOS settings may go back to their defaults with a new BIOS. Note any you changed (boot order, RAID mode, virtualisation).")).color(AMBER()));
         ui.add_space(10.0);
         let ready = !demo && active.as_deref() == Some("1") && sess.web.bytes.contains_key("bios.image") && sess.web.web.is_some();
-        if primary(ui, "Send and check…", ready) {
+        if primary(ui, t("Send and check…"), ready) {
             if let (Some(web), Some(image)) = (sess.web.web.clone(), sess.web.bytes.get("bios.image").cloned()) {
                 let name = sess.web.form.get("bios.path").cloned().unwrap_or_default();
                 sess.web.note = None;
@@ -365,11 +366,11 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         }
         if !ready && !demo {
             let why = if active.as_deref() != Some("1") {
-                "Needs the licence (step 1)."
+                t("Needs the licence (step 1).")
             } else if !sess.web.bytes.contains_key("bios.image") {
-                "Choose the BIOS file first (step 2)."
+                t("Choose the BIOS file first (step 2).")
             } else {
-                "Sign in to the board first."
+                t("Sign in to the board first.")
             };
             ui.label(RichText::new(why).color(DIM()).size(11.5));
         }
@@ -380,7 +381,7 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
 fn job_card(ui: &mut egui::Ui, sess: &mut Session, job: &Arc<Mutex<Flash>>) {
     let f = job.lock().map(|f| f.clone()).unwrap_or_default();
     ui.ctx().request_repaint_after(Duration::from_millis(500));
-    card(ui, "Updating the BIOS", |ui| {
+    card(ui, t("Updating the BIOS"), |ui| {
         ui.horizontal(|ui| {
             if !f.done && !f.awaiting {
                 ui.spinner();
@@ -393,23 +394,23 @@ fn job_card(ui: &mut egui::Ui, sess: &mut Session, job: &Arc<Mutex<Flash>>) {
         }
         if f.writing && !f.done {
             ui.add_space(10.0);
-            ui.label(RichText::new("Do not close this window, power off the server or reset the BMC while it writes. A BIOS written halfway leaves the server unable to start.").color(AMBER()));
+            ui.label(RichText::new(t("Do not close this window, power off the server or reset the BMC while it writes. A BIOS written halfway leaves the server unable to start.")).color(AMBER()));
         }
         if f.awaiting {
             if let Some(id) = sess.web.form.get("bios.id") {
                 ui.add_space(8.0);
-                row(ui, "BIOS in the file", id);
+                row(ui, t("BIOS in the file"), id);
             }
             ui.add_space(10.0);
             ui.horizontal(|ui| {
-                if danger(ui, "Start writing…", true) {
+                if danger(ui, t("Start writing…"), true) {
                     sess.web.ask(
-                        "Write the BIOS",
-                        "Write the new BIOS now? It takes about 5–10 minutes. Do not power off the server or reset the BMC meanwhile. The server keeps running and uses the new BIOS from its next start.",
+                        t("Write the BIOS"),
+                        t("Write the new BIOS now? It takes about 5–10 minutes. Do not power off the server or reset the BMC meanwhile. The server keeps running and uses the new BIOS from its next start."),
                         "flash-start-bios",
                     );
                 }
-                if secondary(ui, "Cancel", true) {
+                if secondary(ui, t("Cancel"), true) {
                     if let Ok(mut g) = job.lock() {
                         g.choice = Some(false);
                     }
@@ -423,12 +424,12 @@ fn job_card(ui: &mut egui::Ui, sess: &mut Session, job: &Arc<Mutex<Flash>>) {
         }
         if let Some((text, saved)) = &f.report {
             ui.add_space(10.0);
-            ui.label(RichText::new("What the board answered").color(DIM()).size(11.5));
+            ui.label(RichText::new(t("What the board answered")).color(DIM()).size(11.5));
             egui::ScrollArea::vertical().max_height(160.0).id_salt("biosreport").show(ui, |ui| {
-                ui.label(RichText::new(if text.is_empty() { "(an empty page)" } else { text.as_str() }).color(TEXT()).monospace().size(11.0));
+                ui.label(RichText::new(if text.is_empty() { t("(an empty page)") } else { text.as_str() }).color(TEXT()).monospace().size(11.0));
             });
             if !saved.is_empty() {
-                ui.label(RichText::new(format!("Saved to {saved}")).color(DIM()).size(11.0));
+                ui.label(RichText::new(crate::tr!("Saved to {saved}", saved = saved)).color(DIM()).size(11.0));
             }
         }
         if let Some(e) = &f.error {
@@ -439,31 +440,31 @@ fn job_card(ui: &mut egui::Ui, sess: &mut Session, job: &Arc<Mutex<Flash>>) {
             let written = f.writing && f.error.is_none();
             ui.add_space(12.0);
             if written {
-                ui.label("Restart the server now to start using the new BIOS, or later at a time that suits you.");
+                ui.label(t("Restart the server now to start using the new BIOS, or later at a time that suits you."));
                 ui.add_space(8.0);
             }
             let w = &mut sess.web;
             let mut close = false;
             ui.horizontal(|ui| {
                 if written {
-                    if danger(ui, "Restart the server", !w.busy("bios-power")) {
-                        w.ask("Restart the server", "Restart the server now? Anything running on it stops at once (like pressing the reset button).", "bios-reset");
+                    if danger(ui, t("Restart the server"), !w.busy("bios-power")) {
+                        w.ask(t("Restart the server"), t("Restart the server now? Anything running on it stops at once (like pressing the reset button)."), "bios-reset");
                     }
-                    if secondary(ui, "Power on", !w.busy("bios-power")) {
+                    if secondary(ui, t("Power on"), !w.busy("bios-power")) {
                         w.action("bios-power", &[], |web| {
                             web.read("SET_POWER_INFO.XML", "(1,1)")?;
-                            Ok("Powering on the server.".into())
+                            Ok(t("Powering on the server.").into())
                         });
                     }
                 }
-                if secondary(ui, if written { "Later" } else { "Close" }, true) {
+                if secondary(ui, if written { t("Later") } else { t("Close") }, true) {
                     close = true;
                 }
             });
             if w.take_confirmed("bios-reset") {
                 w.action("bios-power", &[], |web| {
                     web.read("SET_POWER_INFO.XML", "(1,3)")?;
-                    Ok("The server is restarting with the new BIOS.".into())
+                    Ok(t("The server is restarting with the new BIOS.").into())
                 });
             }
             note(ui, w);

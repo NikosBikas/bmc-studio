@@ -3,6 +3,7 @@
 //! licence). Every read and change runs on a worker (`WebState`), so the
 //! window keeps drawing while the board answers.
 
+use crate::i18n::t;
 use eframe::egui::{self, Color32, Rect, RichText, Stroke, Vec2};
 
 use crate::model::System;
@@ -168,13 +169,13 @@ pub(crate) fn read(ui: &mut egui::Ui, sys: &System, w: &mut WebState, key: &str,
     }
     if let Some(e) = w.errors.get(key).cloned() {
         ui.horizontal(|ui| {
-            ui.label(RichText::new(format!("Could not read from the board: {e}")).color(RED()));
-            if ui.button("Try again").clicked() {
+            ui.label(RichText::new(crate::tr!("Could not read from the board: {e}", e = e)).color(RED()));
+            if ui.button(t("Try again")).clicked() {
                 w.refresh(key, op, r);
             }
         });
     } else {
-        spinner_line(ui, "Reading from the board…");
+        spinner_line(ui, t("Reading from the board…"));
     }
     None
 }
@@ -226,11 +227,11 @@ pub fn confirm_window(ctx: &egui::Context, w: &mut WebState) {
             ui.label(text);
             ui.add_space(12.0);
             ui.horizontal(|ui| {
-                if ui.add(egui::Button::new(RichText::new("OK").strong().color(Color32::WHITE)).fill(SELECT()).min_size(Vec2::new(80.0, 28.0))).clicked() {
+                if ui.add(egui::Button::new(RichText::new(t("OK")).strong().color(Color32::WHITE)).fill(SELECT()).min_size(Vec2::new(80.0, 28.0))).clicked() {
                     w.confirmed = Some(action.clone());
                     close = true;
                 }
-                if ui.add(egui::Button::new("Cancel").min_size(Vec2::new(80.0, 28.0))).clicked() {
+                if ui.add(egui::Button::new(t("Cancel")).min_size(Vec2::new(80.0, 28.0))).clicked() {
                     close = true;
                 }
             });
@@ -273,7 +274,7 @@ pub fn system(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         taken: sess.preview_tex.as_ref().map(|t| t.1),
         grabbing: sess.preview_kvm.as_ref().map(|k| {
             let st = k.0.shared().lock().map(|s| s.status.clone()).unwrap_or_default();
-            if st.is_empty() { "taking a picture…".to_string() } else { st }
+            if st.is_empty() { t("taking a picture…").to_string() } else { st }
         }),
         error: sess.preview_err.clone(),
     };
@@ -285,10 +286,10 @@ pub fn system(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     let w = &mut sess.web;
     confirm_window(ui.ctx(), w);
     let items = [
-        ("Summary", "Versions, addresses, power"),
-        ("Hardware", "Processors, memory, parts"),
-        ("Power Supplies", "Slots, input and output"),
-        ("Power Consumption", "Watts now and over time"),
+        (t("Summary"), t("Versions, addresses, power")),
+        (t("Hardware"), t("Processors, memory, parts")),
+        (t("Power Supplies"), t("Slots, input and output")),
+        (t("Power Consumption"), t("Watts now and over time")),
     ];
     with_nav(ui, w, "system", &items, |ui, w, sel| match sel {
         0 => summary(ui, sys, w, &pic, &mut refresh, ipmi_on, &mut force_off),
@@ -300,8 +301,8 @@ pub fn system(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         crate::live::start_action(
             sys,
             sess,
-            "Force Off",
-            "Force Off failed",
+            t("Force Off"),
+            t("Force Off failed"),
             Box::new(|sys, sess| crate::live::power(sys, sess, crate::live::Power::Down)),
         );
     }
@@ -351,7 +352,7 @@ fn grab_step(ctx: &egui::Context, sess: &mut Session) {
     let full = s.connected && s.width > 0 && s.rgba.len() == s.width * s.height * 4 && s.updates > 0;
     if s.no_signal && s.connected {
         drop(s);
-        sess.preview_err = Some("The server's screen has no signal (it may be off or asleep).".into());
+        sess.preview_err = Some(t("The server's screen has no signal (it may be off or asleep).").into());
         sess.preview_kvm = None;
         return;
     }
@@ -373,13 +374,13 @@ fn grab_step(ctx: &egui::Context, sess: &mut Session) {
     if started.elapsed().as_secs() > 25 {
         let why = s.status.clone();
         drop(s);
-        sess.preview_err = Some(format!("Could not take a picture through the console: {why}"));
+        sess.preview_err = Some(crate::tr!("Could not take a picture through the console: {why}", why = why));
         sess.preview_kvm = None;
     }
 }
 
 fn summary(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture, refresh: &mut bool, ipmi_on: Option<bool>, force_off: &mut bool) {
-    heading(ui, "Summary", "The board's addresses, firmware versions and power, with a picture of the server's screen.");
+    heading(ui, t("Summary"), t("The board's addresses, firmware versions and power, with a picture of the server's screen."));
 
     // Power + preview side by side, information underneath.
     let power = read(ui, sys, w, "POWER_INFO.XML", "POWER_INFO.XML", "(0,0)");
@@ -399,12 +400,12 @@ fn summary(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture, ref
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.set_width(half);
-            card(ui, "Power", |ui| {
+            card(ui, t("Power"), |ui| {
                 ui.horizontal(|ui| {
                     let (txt, col) = match on {
-                        Some(true) => ("Host is on", GREEN()),
-                        Some(false) => ("Host is off", RED()),
-                        None => ("Unknown", DIM()),
+                        Some(true) => (t("Host is on"), GREEN()),
+                        Some(false) => (t("Host is off"), RED()),
+                        None => (t("Unknown"), DIM()),
                     };
                     let (r, _) = ui.allocate_exact_size(Vec2::splat(14.0), egui::Sense::hover());
                     ui.painter().circle_filled(r.center(), 6.0, col);
@@ -417,30 +418,30 @@ fn summary(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture, ref
                 ui.add_space(12.0);
                 let busy = w.busy("power") || sys.demo;
                 ui.horizontal_wrapped(|ui| {
-                    if primary(ui, "Power On", on == Some(false) && !busy) {
-                        w.ask("Power On", "Turn the server on?", "power:1");
+                    if primary(ui, t("Power On"), on == Some(false) && !busy) {
+                        w.ask(t("Power On"), t("Turn the server on?"), "power:1");
                     }
-                    if secondary(ui, "Power Down", on == Some(true) && !busy) {
-                        w.ask("Power Down", "Ask the operating system to shut down (soft power off)?", "power:5");
+                    if secondary(ui, t("Power Down"), on == Some(true) && !busy) {
+                        w.ask(t("Power Down"), t("Ask the operating system to shut down (soft power off)?"), "power:5");
                     }
-                    if secondary(ui, "Reset", on == Some(true) && !busy) {
-                        w.ask("Reset", "Reset the server now? Unsaved work on it is lost.", "power:3");
+                    if secondary(ui, t("Reset"), on == Some(true) && !busy) {
+                        w.ask(t("Reset"), t("Reset the server now? Unsaved work on it is lost."), "power:3");
                     }
                 });
                 if sys.demo {
                     ui.add_space(6.0);
-                    ui.label(RichText::new("Power control needs a real board.").color(DIM()).size(11.5));
+                    ui.label(RichText::new(t("Power control needs a real board.")).color(DIM()).size(11.5));
                 }
                 // A soft power-off the host ignored: offer the hard one.
-                let ignored = matches!(&w.note, Some((false, m)) if m.contains("did not shut down"));
+                let ignored = matches!(&w.note, Some((false, m)) if m.contains("did not shut down") || m == t("The host did not shut down; its operating system may have ignored the request."));
                 if ignored && on == Some(true) {
                     ui.add_space(8.0);
                     ui.horizontal_wrapped(|ui| {
-                        if danger(ui, "Force Off", ipmi_on.is_some() && !busy) {
-                            w.ask("Force Off", "Cut the server's power now, like holding its power button? Anything unsaved on it is lost.", "power:force");
+                        if danger(ui, t("Force Off"), ipmi_on.is_some() && !busy) {
+                            w.ask(t("Force Off"), t("Cut the server's power now, like holding its power button? Anything unsaved on it is lost."), "power:force");
                         }
                         if ipmi_on.is_none() {
-                            ui.label(RichText::new("Force Off needs the IPMI connection (Login).").color(DIM()).size(11.5));
+                            ui.label(RichText::new(t("Force Off needs the IPMI connection (Login).")).color(DIM()).size(11.5));
                         }
                     });
                 }
@@ -460,19 +461,19 @@ fn summary(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture, ref
                             let x = web.read("POWER_INFO.XML", r)?;
                             let is_on = |x: &Xml| x.first("POWER").map(|p| !p.get("STATUS").eq_ignore_ascii_case("OFF"));
                             if is_on(&x) == Some(expect_on) {
-                                return Ok("Done".into());
+                                return Ok(t("Done").into());
                             }
                             for _ in 0..6 {
                                 std::thread::sleep(std::time::Duration::from_secs(if expect_on { 10 } else { 8 }));
                                 let x = web.read("POWER_INFO.XML", "(0,0)")?;
                                 if is_on(&x) == Some(expect_on) {
-                                    return Ok(if expect_on { "The host is on".into() } else { "The host is off".into() });
+                                    return Ok(if expect_on { t("The host is on").into() } else { t("The host is off").into() });
                                 }
                             }
                             Err(if expect_on {
-                                "The power action did not take effect. Check the board's front-panel cables.".into()
+                                t("The power action did not take effect. Check the board's front-panel cables.").into()
                             } else {
-                                "The host did not shut down; its operating system may have ignored the request.".into()
+                                t("The host did not shut down; its operating system may have ignored the request.").into()
                             })
                         });
                     }
@@ -493,32 +494,32 @@ fn summary(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture, ref
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.set_width(half);
-            card(ui, "BMC", |ui| {
+            card(ui, t("BMC"), |ui| {
                 if let Some(g) = generic.as_ref().and_then(|x| x.first("GENERIC")) {
-                    row(ui, "IP address", g.get("BMC_IP"));
-                    row(ui, "MAC address", g.get("BMC_MAC"));
-                    row(ui, "Firmware revision", &fw_version(g.get("IPMIFW_VERSION")));
-                    row(ui, "Firmware build time", g.get("IPMIFW_BLDTIME"));
+                    row(ui, t("IP address"), g.get("BMC_IP"));
+                    row(ui, t("MAC address"), g.get("BMC_MAC"));
+                    row(ui, t("Firmware revision"), &fw_version(g.get("IPMIFW_VERSION")));
+                    row(ui, t("Firmware build time"), g.get("IPMIFW_BLDTIME"));
                 }
             });
         });
         ui.add_space(12.0);
         ui.vertical(|ui| {
             ui.set_width(half);
-            card(ui, "Motherboard", |ui| {
+            card(ui, t("Motherboard"), |ui| {
                 if let Some(p) = platform.as_ref().and_then(|x| x.first("PLATFORM_INFO")) {
                     if p.get("BIOS_VERSION_EXIST") != "0" {
-                        row(ui, "BIOS version", p.get("BIOS_VERSION"));
+                        row(ui, t("BIOS version"), p.get("BIOS_VERSION"));
                     }
                     if p.get("BIOS_BUILD_DATE_EXIST") != "0" {
-                        row(ui, "BIOS build time", p.get("BIOS_BUILD_DATE"));
+                        row(ui, t("BIOS build time"), p.get("BIOS_BUILD_DATE"));
                     }
                     if p.get("CPLD_REV_EXIST") == "1" {
-                        row(ui, "CPLD version", p.get("CPLD_REV"));
+                        row(ui, t("CPLD version"), p.get("CPLD_REV"));
                     }
                     let n = parse_num(p.get("MB_MAC_NUM")).clamp(0, 8);
                     for (lan, attr) in lan_mac_attrs(n as usize, |a| !p.get(a).trim().is_empty()) {
-                        row(ui, &format!("LAN{lan} MAC address"), p.get(&attr));
+                        row(ui, &crate::tr!("LAN{lan} MAC address", lan = lan), p.get(&attr));
                     }
                 }
             });
@@ -536,7 +537,7 @@ pub(crate) fn fw_version(v: &str) -> String {
 }
 
 fn preview_card(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture, refresh: &mut bool) {
-    card(ui, "Remote console preview", |ui| {
+    card(ui, t("Remote console preview"), |ui| {
         let width = ui.available_width();
         let size = Vec2::new(width, width * 0.75);
         let ports = read_quiet(sys, w, "GETPORTSINFO.XML", "GETPORTSINFO.XML", "(0,0)");
@@ -569,37 +570,37 @@ fn preview_card(ui: &mut egui::Ui, sys: &System, w: &mut WebState, pic: &Picture
             }
             None => {
                 let msg = if sys.demo {
-                    "The screen picture comes from a real board."
+                    t("The screen picture comes from a real board.")
                 } else if pic.grabbing.is_some() || w.busy("snapshot") {
-                    "Taking a picture of the screen…"
+                    t("Taking a picture of the screen…")
                 } else if !ikvm && ports.is_some() {
-                    "The remote console service is off on this board."
+                    t("The remote console service is off on this board.")
                 } else if let Some(e) = pic.error.as_ref().or(w.errors.get("snapshot")) {
                     e.as_str()
                 } else {
-                    "No picture yet."
+                    t("No picture yet.")
                 };
                 let galley = ui.painter().layout(msg.to_string(), egui::FontId::proportional(12.0), Color32::from_gray(170), rect.width() - 40.0);
                 ui.painter().galley(rect.center() - galley.size() / 2.0, galley, Color32::from_gray(170));
             }
         }
         if pic.grabbing.is_some() && tex.is_some() {
-            ui.painter().text(rect.right_bottom() - Vec2::new(10.0, 10.0), egui::Align2::RIGHT_BOTTOM, "updating…", egui::FontId::proportional(11.0), Color32::from_gray(190));
+            ui.painter().text(rect.right_bottom() - Vec2::new(10.0, 10.0), egui::Align2::RIGHT_BOTTOM, t("updating…"), egui::FontId::proportional(11.0), Color32::from_gray(190));
         }
-        let _ = resp.on_hover_text("Open the KVM Console page for the live screen.");
+        let _ = resp.on_hover_text(t("Open the KVM Console page for the live screen."));
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            if secondary(ui, "Refresh picture", ikvm && !sys.demo && pic.grabbing.is_none() && !pic.console_open) {
+            if secondary(ui, t("Refresh picture"), ikvm && !sys.demo && pic.grabbing.is_none() && !pic.console_open) {
                 *refresh = true;
             }
             let caption = if pic.console_open {
-                "live, from the open KVM console".to_string()
+                t("live, from the open KVM console").to_string()
             } else if let Some(g) = &pic.grabbing {
                 g.clone()
             } else if let Some(t) = pic.taken {
-                format!("taken {} ago", ago(t.elapsed().as_secs()))
+                crate::tr!("taken {time} ago", time = ago(t.elapsed().as_secs()))
             } else if small && tex.is_some() {
-                "the board's small snapshot".to_string()
+                crate::i18n::t("the board's small snapshot").to_string()
             } else {
                 String::new()
             };
@@ -633,7 +634,7 @@ fn take_snapshot(w: &mut WebState) {
         std::thread::sleep(std::time::Duration::from_secs(3));
         let reply = web.redirect("Snapshot", Some("img"))?;
         if reply.status != 200 || reply.body.len() < 64 {
-            return Err("the board sent no picture".into());
+            return Err(t("the board sent no picture").into());
         }
         Ok(Done::Bytes(reply.body))
     });
@@ -665,9 +666,9 @@ fn snapshot_texture(ctx: &egui::Context, w: &WebState) -> Option<egui::TextureHa
 }
 
 fn hardware(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
-    heading(ui, "Hardware", "What the BIOS reported about the parts in the server (SMBIOS).");
+    heading(ui, t("Hardware"), t("What the BIOS reported about the parts in the server (SMBIOS)."));
     let Some(x) = read(ui, sys, w, "SMBIOS_INFO.XML", "SMBIOS_INFO.XML", "(0,0)") else { return };
-    if ui.button("Read again").clicked() && !sys.demo {
+    if ui.button(t("Read again")).clicked() && !sys.demo {
         w.refresh("SMBIOS_INFO.XML", "SMBIOS_INFO.XML", "(0,0)");
     }
     ui.add_space(8.0);
@@ -675,22 +676,22 @@ fn hardware(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.set_width(half);
-            card(ui, "System", |ui| {
+            card(ui, t("System"), |ui| {
                 for s in x.all("SYSTEM") {
-                    row(ui, "Manufacturer", s.get("MANUFACTURER"));
-                    row(ui, "Product", s.get("PN"));
-                    row(ui, "Serial number", s.get("SN"));
+                    row(ui, t("Manufacturer"), s.get("MANUFACTURER"));
+                    row(ui, t("Product"), s.get("PN"));
+                    row(ui, t("Serial number"), s.get("SN"));
                 }
             });
         });
         ui.add_space(12.0);
         ui.vertical(|ui| {
             ui.set_width(half);
-            card(ui, "BIOS", |ui| {
+            card(ui, t("BIOS"), |ui| {
                 for b in x.all("BIOS") {
-                    row(ui, "Vendor", b.get("VENDOR"));
-                    row(ui, "Version", b.get("VER"));
-                    row(ui, "Release date", b.get("REL_DATE"));
+                    row(ui, t("Vendor"), b.get("VENDOR"));
+                    row(ui, t("Version"), b.get("VER"));
+                    row(ui, t("Release date"), b.get("REL_DATE"));
                 }
             });
         });
@@ -698,26 +699,26 @@ fn hardware(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
     ui.add_space(12.0);
 
     let cpus = x.all("CPU");
-    card(ui, &format!("Processors ({})", cpus.len()), |ui| {
+    card(ui, &crate::tr!("Processors ({n})", n = cpus.len()), |ui| {
         if cpus.is_empty() {
-            ui.label(RichText::new("The board reported no processors.").color(DIM()));
+            ui.label(RichText::new(t("The board reported no processors.")).color(DIM()));
         }
         for (i, c) in cpus.iter().enumerate() {
             if i > 0 {
                 ui.separator();
             }
             ui.label(RichText::new(c.get("SOCKET")).family(semibold()).color(TEXT()));
-            row(ui, "Processor", c.get("VER"));
-            row(ui, "Speed", c.get("SPEED"));
-            row(ui, "Cores (active)", &format!("{} ({})", c.get("CORE"), c.get("CORE_ENABLED")));
-            row(ui, "Manufacturer", c.get("MANUFACTURER"));
+            row(ui, t("Processor"), c.get("VER"));
+            row(ui, t("Speed"), c.get("SPEED"));
+            row(ui, t("Cores (active)"), &format!("{} ({})", c.get("CORE"), c.get("CORE_ENABLED")));
+            row(ui, t("Manufacturer"), c.get("MANUFACTURER"));
         }
     });
     ui.add_space(12.0);
 
     let dimms = x.all("DIMM");
-    card(ui, &format!("Memory ({} modules)", dimms.len()), |ui| {
-        let cols = ["Slot", "Size", "Speed", "Max speed", "Manufacturer", "Part number", "Serial"];
+    card(ui, &crate::tr!("Memory ({n} modules)", n = dimms.len()), |ui| {
+        let cols = [t("Slot"), t("Size"), t("Speed"), t("Max speed"), t("Manufacturer"), t("Part number"), t("Serial")];
         egui::Grid::new("dimms").striped(true).spacing([18.0, 6.0]).show(ui, |ui| {
             for c in cols {
                 ui.label(RichText::new(c).color(DIM()).size(11.5));
@@ -739,23 +740,23 @@ fn hardware(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
     let psus = x.all("PowerSupply");
     if !psus.is_empty() {
         ui.add_space(12.0);
-        card(ui, &format!("Power supplies ({})", psus.len()), |ui| {
+        card(ui, &crate::tr!("Power supplies ({n})", n = psus.len()), |ui| {
             for (i, p) in psus.iter().enumerate() {
                 if i > 0 {
                     ui.separator();
                 }
                 ui.label(RichText::new(p.get("LOCATION")).family(semibold()));
                 for (l, a) in [
-                    ("Device name", "NAME"),
-                    ("Manufacturer", "MANUFACTURER"),
-                    ("Part number", "PN"),
-                    ("Serial number", "SN"),
-                    ("Revision", "REV"),
-                    ("Max power", "MAXPOWER"),
-                    ("Status", "STATUS"),
-                    ("Type", "TYPE"),
-                    ("Hot replaceable", "HOTREP"),
-                    ("Present", "PRESENT"),
+                    (t("Device name"), "NAME"),
+                    (t("Manufacturer"), "MANUFACTURER"),
+                    (t("Part number"), "PN"),
+                    (t("Serial number"), "SN"),
+                    (t("Revision"), "REV"),
+                    (t("Max power"), "MAXPOWER"),
+                    (t("Status"), "STATUS"),
+                    (t("Type"), "TYPE"),
+                    (t("Hot replaceable"), "HOTREP"),
+                    (t("Present"), "PRESENT"),
                 ] {
                     if p.has(a) {
                         row(ui, l, p.get(a));
@@ -767,9 +768,9 @@ fn hardware(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
 }
 
 fn power_supplies(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
-    heading(ui, "Power Supplies", "Each power supply slot: its state, input and output, temperatures and fans.");
+    heading(ui, t("Power Supplies"), t("Each power supply slot: its state, input and output, temperatures and fans."));
     let Some(x) = read(ui, sys, w, "Get_PSInfoReadings.XML", "Get_PSInfoReadings.XML", "(0,0)") else { return };
-    if ui.button("Read again").clicked() && !sys.demo {
+    if ui.button(t("Read again")).clicked() && !sys.demo {
         w.refresh("Get_PSInfoReadings.XML", "Get_PSInfoReadings.XML", "(0,0)");
     }
     ui.add_space(8.0);
@@ -781,8 +782,8 @@ fn power_supplies(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
         .collect();
     if present.is_empty() {
         card(ui, "", |ui| {
-            ui.label(RichText::new("This board reports no power supply over its management bus (PMBus).").color(DIM()));
-            ui.label(RichText::new("Boards without PMBus power supplies cannot show their readings here.").color(DIM()).size(11.5));
+            ui.label(RichText::new(t("This board reports no power supply over its management bus (PMBus).")).color(DIM()));
+            ui.label(RichText::new(t("Boards without PMBus power supplies cannot show their readings here.")).color(DIM()).size(11.5));
         });
         return;
     }
@@ -795,51 +796,51 @@ fn power_supplies(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
                     card(ui, "", |ui| {
                         let status = hex_num(p.get("a_b_PS_Status_I2C"));
                         let (txt, col) = match status {
-                            1 => ("OK", GREEN()),
-                            4 => ("Battery OK", GREEN()),
-                            2 => ("Battery failed", RED()),
-                            3 => ("Power failed", RED()),
-                            0xB => ("AC lost", AMBER()),
-                            _ => ("Error", RED()),
+                            1 => (t("OK"), GREEN()),
+                            4 => (t("Battery OK"), GREEN()),
+                            2 => (t("Battery failed"), RED()),
+                            3 => (t("Power failed"), RED()),
+                            0xB => (t("AC lost"), AMBER()),
+                            _ => (t("Error"), RED()),
                         };
                         let bbp = hex_num(p.get("psType")) == 4;
                         ui.horizontal(|ui| {
-                            let title = if bbp { format!("Slot {} · Battery module", i + 1) } else { format!("Slot {} · Power supply", i + 1) };
+                            let title = if bbp { crate::tr!("Slot {n} · Battery module", n = i + 1) } else { crate::tr!("Slot {n} · Power supply", n = i + 1) };
                             ui.label(RichText::new(title).size(13.5).family(semibold()));
                             pill(ui, txt, col);
                         });
                         ui.add_space(6.0);
                         if bbp {
-                            row(ui, "Module", p.get("name"));
-                            row(ui, "Temperature", &format!("{} °C", hex_num(p.get("temp"))));
-                            row(ui, "Remaining energy", &format!("{} %", hex_num(p.get("remainEnergy"))));
-                            row(ui, "Voltage", &format!("{:.3} V", hex_num(p.get("wVoltage")) as f64 / 1000.0));
+                            row(ui, t("Module"), p.get("name"));
+                            row(ui, t("Temperature"), &format!("{} °C", hex_num(p.get("temp"))));
+                            row(ui, t("Remaining energy"), &format!("{} %", hex_num(p.get("remainEnergy"))));
+                            row(ui, t("Voltage"), &format!("{:.3} V", hex_num(p.get("wVoltage")) as f64 / 1000.0));
                             let mut c = hex_num(p.get("wCurrent"));
                             if c & 0x8000 != 0 {
                                 c -= 0x10000;
                             }
-                            row(ui, "Current", &format!("{} mA", c * 10));
-                            row(ui, "Cycle count", &format!("{}", hex_num(p.get("wCycleCount")) * 10));
+                            row(ui, t("Current"), &format!("{} mA", c * 10));
+                            row(ui, t("Cycle count"), &format!("{}", hex_num(p.get("wCycleCount")) * 10));
                         } else {
                             let ac_w = hex_num(p.get("acInPower"));
                             let dc_w = hex_num(p.get("dcOutPower"));
                             ui.horizontal(|ui| {
-                                big_number(ui, &format!("{ac_w}"), "W in");
+                                big_number(ui, &format!("{ac_w}"), t("W in"));
                                 ui.add_space(18.0);
-                                big_number(ui, &format!("{dc_w}"), "W out");
+                                big_number(ui, &format!("{dc_w}"), t("W out"));
                                 if ac_w > 0 && dc_w > 0 {
                                     ui.add_space(18.0);
-                                    big_number(ui, &format!("{:.0}", dc_w as f64 * 100.0 / ac_w as f64), "% efficient");
+                                    big_number(ui, &format!("{:.0}", dc_w as f64 * 100.0 / ac_w as f64), t("% efficient"));
                                 }
                             });
                             ui.add_space(6.0);
-                            row(ui, "Serial number", p.get("name"));
-                            row(ui, "AC input", &format!("{} V · {:.2} A", hex_num(p.get("acInVoltage")), hex_num(p.get("acInCurrent")) as f64 / 1000.0));
-                            row(ui, "DC 12 V output", &format!("{:.1} V · {:.2} A", hex_num(p.get("dc12OutVoltage")) as f64 / 10.0, hex_num(p.get("dc12OutCurrent")) as f64 / 1000.0));
+                            row(ui, t("Serial number"), p.get("name"));
+                            row(ui, t("AC input"), &format!("{} V · {:.2} A", hex_num(p.get("acInVoltage")), hex_num(p.get("acInCurrent")) as f64 / 1000.0));
+                            row(ui, t("DC 12 V output"), &format!("{:.1} V · {:.2} A", hex_num(p.get("dc12OutVoltage")) as f64 / 10.0, hex_num(p.get("dc12OutCurrent")) as f64 / 1000.0));
                             let t1 = hex_num(p.get("temp1"));
                             let t2 = hex_num(p.get("temp2"));
-                            row(ui, "Temperatures", &format!("{t1} °C · {t2} °C"));
-                            row(ui, "Fans", &format!("{} · {} RPM", hex_num(p.get("fan1")), hex_num(p.get("fan2"))));
+                            row(ui, t("Temperatures"), &format!("{t1} °C · {t2} °C"));
+                            row(ui, t("Fans"), &format!("{} · {} RPM", hex_num(p.get("fan1")), hex_num(p.get("fan2"))));
                         }
                     });
                 });
@@ -859,7 +860,7 @@ fn big_number(ui: &mut egui::Ui, value: &str, unit: &str) {
 }
 
 fn power_consumption(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
-    heading(ui, "Power Consumption", "Power drawn by the whole server, as the board measures it. Updated every minute.");
+    heading(ui, t("Power Consumption"), t("Power drawn by the whole server, as the board measures it. Updated every minute."));
     let key = "POWER_CONSUMPTION.XML";
     if !sys.demo && w.when.get(key).map(|t| t.elapsed().as_secs() >= 60).unwrap_or(false) && !w.busy(key) {
         w.refresh(key, key, "(0,0)");
@@ -875,16 +876,16 @@ fn power_consumption(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
     let now = watts(peak.get("Current"));
     if now == 0 && p.num("HAVERAGE") == 0 && x.all("FMINS0").is_empty() {
         card(ui, "", |ui| {
-            ui.label(RichText::new("This board does not measure the server's power consumption.").color(DIM()));
+            ui.label(RichText::new(t("This board does not measure the server's power consumption.")).color(DIM()));
         });
         return;
     }
     ui.horizontal(|ui| {
         for (value, label) in [
-            (now, "W now"),
-            (watts(p.get("HAVERAGE")), "W average, last hour"),
-            (watts(p.get("DAVERAGE")), "W average, 24 h"),
-            (watts(p.get("WAVERAGE")), "W average, 7 days"),
+            (now, t("W now")),
+            (watts(p.get("HAVERAGE")), t("W average, last hour")),
+            (watts(p.get("DAVERAGE")), t("W average, 24 h")),
+            (watts(p.get("WAVERAGE")), t("W average, 7 days")),
         ] {
             card_small(ui, &value.to_string(), label);
             ui.add_space(10.0);
@@ -895,9 +896,9 @@ fn power_consumption(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
     let range = *w.tab.get("pwc-range").unwrap_or(&0);
     card(ui, "", |ui| {
         ui.horizontal(|ui| {
-            ui.label(RichText::new("History").size(13.5).family(semibold()));
+            ui.label(RichText::new(t("History")).size(13.5).family(semibold()));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let items = [("Last hour", true), ("Last day", true), ("Last week", true)];
+                let items = [(t("Last hour"), true), (t("Last day"), true), (t("Last week"), true)];
                 if let Some(i) = theme::segmented(ui, &items, range) {
                     w.tab.insert("pwc-range", i);
                 }
@@ -921,13 +922,13 @@ fn power_consumption(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
         power_chart(ui, &pts, unit);
     });
     ui.add_space(12.0);
-    card(ui, "Minimum and maximum", |ui| {
+    card(ui, t("Minimum and maximum"), |ui| {
         egui::Grid::new("pwc").striped(true).spacing([24.0, 6.0]).show(ui, |ui| {
-            for h in ["", "Last hour", "Past 24 h", "Past 7 days"] {
+            for h in ["", t("Last hour"), t("Past 24 h"), t("Past 7 days")] {
                 ui.label(RichText::new(h).color(DIM()).size(11.5));
             }
             ui.end_row();
-            for (label, k, t) in [("Minimum", "MINIMUM", "MINTIME"), ("Maximum", "MAXIMUM", "MAXTIME")] {
+            for (label, k, t) in [(t("Minimum"), "MINIMUM", "MINTIME"), (t("Maximum"), "MAXIMUM", "MAXTIME")] {
                 ui.label(RichText::new(label).family(semibold()));
                 for span in ["H", "D", "W"] {
                     let v = watts(p.get(&format!("{span}{k}")));
@@ -938,18 +939,18 @@ fn power_consumption(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
             }
         });
         ui.add_space(8.0);
-        row(ui, "Highest peak", &format!("{} W  · {}", watts(peak.get("MAX")), peak.get("PMAXTIME")));
-        row(ui, "Lowest peak", &format!("{} W  · {}", watts(peak.get("MIN")), peak.get("PMINTIME")));
+        row(ui, t("Highest peak"), &format!("{} W  · {}", watts(peak.get("MAX")), peak.get("PMAXTIME")));
+        row(ui, t("Lowest peak"), &format!("{} W  · {}", watts(peak.get("MIN")), peak.get("PMINTIME")));
         if let Some(b) = x.first("BBP") {
-            let t = b.num("TIMEOUT");
-            let text = if t != 0 {
-                format!("{t} s")
+            let secs = b.num("TIMEOUT");
+            let text = if secs != 0 {
+                format!("{secs} s")
             } else if b.num("BBPSUPPORT") == 0 {
-                "no battery in the system".into()
+                t("no battery in the system").into()
             } else {
                 "0 s".into()
             };
-            row(ui, "Battery run time", &text);
+            row(ui, t("Battery run time"), &text);
         }
     });
 }
@@ -967,7 +968,7 @@ fn power_chart(ui: &mut egui::Ui, pts: &[(f32, f32, f32, f32)], unit: &str) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), h), egui::Sense::hover());
     let p = ui.painter_at(rect);
     if pts.len() < 2 {
-        p.text(rect.center(), egui::Align2::CENTER_CENTER, "Not enough history yet", egui::FontId::proportional(12.0), DIM());
+        p.text(rect.center(), egui::Align2::CENTER_CENTER, t("Not enough history yet"), egui::FontId::proportional(12.0), DIM());
         return;
     }
     let plot = Rect::from_min_max(rect.min + Vec2::new(44.0, 6.0), rect.max - Vec2::new(8.0, 22.0));
@@ -985,7 +986,7 @@ fn power_chart(ui: &mut egui::Ui, pts: &[(f32, f32, f32, f32)], unit: &str) {
     sorted.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
     for t in [xmin, xmin / 2.0, 0.0] {
         let a = to(t, 0.0);
-        let label = if t == 0.0 { "now".to_string() } else { format!("{:.0} {unit}", t) };
+        let label = if t == 0.0 { crate::i18n::t("now").to_string() } else { format!("{:.0} {unit}", t) };
         p.text(egui::pos2(a.x, plot.bottom() + 6.0), egui::Align2::CENTER_TOP, label, egui::FontId::proportional(10.0), DIM());
     }
     let accent = Color32::from_rgb(0x5A, 0x82, 0xC0);
@@ -1009,21 +1010,21 @@ fn power_chart(ui: &mut egui::Ui, pts: &[(f32, f32, f32, f32)], unit: &str) {
 pub fn maintenance(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     confirm_window(ui.ctx(), &mut sess.web);
     let items = [
-        ("BMC Reset", "Restart the management controller"),
-        ("Remote Console Reset", "Restart KVM, mouse, virtual media"),
-        ("Configuration Backup", "Save or restore all BMC settings"),
-        ("Factory Default", "Put every BMC setting back"),
-        ("Post Snooping", "The code the server is booting at"),
-        ("NMI", "Send a diagnostic interrupt"),
-        ("License", "Activate a product key"),
-        ("Firmware Update", "Install new BMC firmware"),
-        ("BIOS Update", "Needs the board's licence"),
+        (t("BMC Reset"), t("Restart the management controller")),
+        (t("Remote Console Reset"), t("Restart KVM, mouse, virtual media")),
+        (t("Configuration Backup"), t("Save or restore all BMC settings")),
+        (t("Factory Default"), t("Put every BMC setting back")),
+        (t("Post Snooping"), t("The code the server is booting at")),
+        ("NMI", t("Send a diagnostic interrupt")),
+        (t("License"), t("Activate a product key")),
+        (t("Firmware Update"), t("Install new BMC firmware")),
+        (t("BIOS Update"), t("Needs the board's licence")),
     ];
     let demo = sys.demo;
     let mut state = (sys, sess);
     nav_page(ui, &mut state, |s| &mut s.1.web, "maintenance", &items, |ui, (sys, sess), sel| {
         if demo && sel != 4 {
-            ui.label(RichText::new("Sample system: these actions need a real board.").color(DIM()).size(11.5));
+            ui.label(RichText::new(t("Sample system: these actions need a real board.")).color(DIM()).size(11.5));
             ui.add_space(6.0);
         }
         if sel == 7 {
@@ -1047,57 +1048,57 @@ pub fn maintenance(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
 }
 
 fn bmc_reset(ui: &mut egui::Ui, w: &mut WebState, demo: bool) {
-    heading(ui, "BMC Reset", "Restarts the management controller. The server itself keeps running.");
+    heading(ui, t("BMC Reset"), t("Restarts the management controller. The server itself keeps running."));
     card(ui, "", |ui| {
-        ui.label("The controller is unreachable for about a minute while it restarts. Every session to it (this one, the web page, remote consoles) closes; connect again afterwards.");
+        ui.label(t("The controller is unreachable for about a minute while it restarts. Every session to it (this one, the web page, remote consoles) closes; connect again afterwards."));
         ui.add_space(12.0);
-        if danger(ui, "Restart BMC", !demo && !w.busy("bmcreset")) {
-            w.ask("Restart BMC", "Restart the management controller now? It will be unreachable for about a minute.", "bmcreset");
+        if danger(ui, t("Restart BMC"), !demo && !w.busy("bmcreset")) {
+            w.ask(t("Restart BMC"), t("Restart the management controller now? It will be unreachable for about a minute."), "bmcreset");
         }
         if w.take_confirmed("bmcreset") {
             w.action("bmcreset", &[], |web| {
                 web.op("main_bmcreset", &[])?;
-                Ok("The BMC is restarting. Wait about a minute, then Connect again.".into())
+                Ok(t("The BMC is restarting. Wait about a minute, then Connect again.").into())
             });
         }
         if w.busy("bmcreset") {
-            spinner_line(ui, "Sending…");
+            spinner_line(ui, t("Sending…"));
         }
         note(ui, w);
     });
 }
 
 fn kvm_reset(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
-    heading(ui, "Remote Console Reset", "Restarts the remote console (KVM), its keyboard and mouse, and virtual media. Use it when the console picture freezes or the mouse stops.");
+    heading(ui, t("Remote Console Reset"), t("Restarts the remote console (KVM), its keyboard and mouse, and virtual media. Use it when the console picture freezes or the mouse stops."));
     let ports = read_quiet(sys, w, "GETPORTSINFO.XML", "GETPORTSINFO.XML", "(0,0)");
     let on = ports.as_ref().and_then(|x| x.first("PORT_INFO").map(|p| p.get("IKVM_SERVICE") == "1")).unwrap_or(false);
     card(ui, "", |ui| {
         if ports.is_some() && !on {
-            ui.label(RichText::new("The remote console service is turned off on this board.").color(DIM()));
+            ui.label(RichText::new(t("The remote console service is turned off on this board.")).color(DIM()));
             ui.add_space(8.0);
         }
-        if primary(ui, "Reset remote console", on && !sys.demo && !w.busy("kvmreset")) {
+        if primary(ui, t("Reset remote console"), on && !sys.demo && !w.busy("kvmreset")) {
             w.action("kvmreset", &[], |web| {
                 web.op("main_resetkvm", &[])?;
-                Ok("The remote console was reset. Open it again in a few seconds.".into())
+                Ok(t("The remote console was reset. Open it again in a few seconds.").into())
             });
         }
         if w.busy("kvmreset") {
-            spinner_line(ui, "Resetting…");
+            spinner_line(ui, t("Resetting…"));
         }
         note(ui, w);
     });
 }
 
 fn factory_default(ui: &mut egui::Ui, w: &mut WebState, demo: bool) {
-    heading(ui, "Factory Default", "Puts every BMC setting back as it left the factory: network, users, alerts, everything.");
+    heading(ui, t("Factory Default"), t("Puts every BMC setting back as it left the factory: network, users, alerts, everything."));
     card(ui, "", |ui| {
-        ui.label(RichText::new("The BMC's IP address may change and its users and passwords are reset, so this app may lose the connection for good. Save a configuration backup first.").color(AMBER()));
+        ui.label(RichText::new(t("The BMC's IP address may change and its users and passwords are reset, so this app may lose the connection for good. Save a configuration backup first.")).color(AMBER()));
         ui.add_space(12.0);
-        if danger(ui, "Restore factory defaults", !demo && !w.busy("factory")) {
+        if danger(ui, t("Restore factory defaults"), !demo && !w.busy("factory")) {
             w.ask(
-                "Restore factory defaults",
-                "This may change the BMC's IP address and resets its users and passwords; you may lose the connection. The BMC restarts afterwards. Continue?",
+                t("Restore factory defaults"),
+                t("This may change the BMC's IP address and resets its users and passwords; you may lose the connection. The BMC restarts afterwards. Continue?"),
                 "factory",
             );
         }
@@ -1105,62 +1106,62 @@ fn factory_default(ui: &mut egui::Ui, w: &mut WebState, demo: bool) {
             w.action("factory", &[], |web| {
                 not_upgrading(web)?;
                 web.op("main_factorydefault", &[])?;
-                Ok("Factory defaults restored. The BMC restarts; wait about a minute and connect again (its address may have changed).".into())
+                Ok(t("Factory defaults restored. The BMC restarts; wait about a minute and connect again (its address may have changed).").into())
             });
         }
         if w.busy("factory") {
-            spinner_line(ui, "Restoring…");
+            spinner_line(ui, t("Restoring…"));
         }
         note(ui, w);
     });
 }
 
 fn config_backup(ui: &mut egui::Ui, w: &mut WebState, demo: bool) {
-    heading(ui, "Configuration Backup", "Saves all BMC settings to a file on this computer, or loads them back from one.");
-    card(ui, "Save", |ui| {
-        ui.label("Downloads the BMC's settings as a .bin file.");
+    heading(ui, t("Configuration Backup"), t("Saves all BMC settings to a file on this computer, or loads them back from one."));
+    card(ui, t("Save"), |ui| {
+        ui.label(t("Downloads the BMC's settings as a .bin file."));
         ui.add_space(10.0);
-        if primary(ui, "Save to file…", !demo && !w.busy("saveconf")) {
+        if primary(ui, t("Save to file…"), !demo && !w.busy("saveconf")) {
             w.spawn("saveconf", &[], |web| {
                 web.op("main_saveipmi", &[])?;
                 let r = web.redirect("save_config.bin", Some("file"))?;
                 if r.status != 200 || r.body.is_empty() || r.content_type.contains("html") {
-                    return Err("the board did not hand out its configuration file".into());
+                    return Err(t("the board did not hand out its configuration file").into());
                 }
                 Ok(Done::Bytes(r.body))
             });
         }
         if w.busy("saveconf") {
-            spinner_line(ui, "Reading the configuration from the board…");
+            spinner_line(ui, t("Reading the configuration from the board…"));
         }
         if let Some(bytes) = w.bytes.remove("saveconf") {
             let host = w.web.as_ref().map(|x| x.host().replace([':', '.'], "-")).unwrap_or_default();
             let name = format!("bmc-config-{host}-{}.bin", chrono::Local::now().format("%Y%m%d-%H%M"));
-            match rfd::FileDialog::new().set_file_name(&name).add_filter("BMC configuration", &["bin"]).save_file() {
+            match rfd::FileDialog::new().set_file_name(&name).add_filter(t("BMC configuration"), &["bin"]).save_file() {
                 Some(path) => match std::fs::write(&path, &bytes) {
-                    Ok(()) => w.note = Some((true, format!("Saved {} bytes to {}", bytes.len(), path.display()))),
-                    Err(e) => w.note = Some((false, format!("Could not write the file: {e}"))),
+                    Ok(()) => w.note = Some((true, crate::tr!("Saved {bytes} bytes to {path}", bytes = bytes.len(), path = path.display()))),
+                    Err(e) => w.note = Some((false, crate::tr!("Could not write the file: {e}", e = e))),
                 },
-                None => w.note = Some((false, "Not saved.".into())),
+                None => w.note = Some((false, t("Not saved.").into())),
             }
         }
     });
     ui.add_space(12.0);
-    card(ui, "Restore", |ui| {
-        ui.label("Loads settings from a .bin file saved earlier. The BMC restarts afterwards and may come back on another address.");
+    card(ui, t("Restore"), |ui| {
+        ui.label(t("Loads settings from a .bin file saved earlier. The BMC restarts afterwards and may come back on another address."));
         ui.add_space(10.0);
-        if secondary(ui, "Restore from file…", !demo && !w.busy("reloadconf")) {
-            if let Some(path) = rfd::FileDialog::new().add_filter("BMC configuration", &["bin"]).pick_file() {
+        if secondary(ui, t("Restore from file…"), !demo && !w.busy("reloadconf")) {
+            if let Some(path) = rfd::FileDialog::new().add_filter(t("BMC configuration"), &["bin"]).pick_file() {
                 let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
                 match std::fs::read(&path) {
-                    Ok(b) if b.len() > 1024 * 1024 => w.note = Some((false, "The file is larger than 1 MB; it is not a BMC configuration.".into())),
-                    Ok(_) if !name.ends_with(".bin") => w.note = Some((false, "The configuration file must end with .bin".into())),
+                    Ok(b) if b.len() > 1024 * 1024 => w.note = Some((false, t("The file is larger than 1 MB; it is not a BMC configuration.").into())),
+                    Ok(_) if !name.ends_with(".bin") => w.note = Some((false, t("The configuration file must end with .bin").into())),
                     Ok(b) => {
                         w.form.insert("reload-path".into(), path.display().to_string());
                         w.bytes.insert("reload-file".into(), b);
-                        w.ask("Restore configuration", &format!("Load the settings from {name}? The BMC restarts and may come back on another address."), "reloadconf");
+                        w.ask(t("Restore configuration"), &crate::tr!("Load the settings from {name}? The BMC restarts and may come back on another address.", name = name), "reloadconf");
                     }
-                    Err(e) => w.note = Some((false, format!("Could not read the file: {e}"))),
+                    Err(e) => w.note = Some((false, crate::tr!("Could not read the file: {e}", e = e))),
                 }
             }
         }
@@ -1172,22 +1173,22 @@ fn config_backup(ui: &mut egui::Ui, w: &mut WebState, demo: bool) {
                     not_upgrading(web)?;
                     let r = web.upload("/cgi/load_IPMI_preserve_config.cgi", &[], "form1", &fname, &data)?;
                     match r.cookie("RELOAD").as_deref() {
-                        Some("0") => Err("The board refused the file: it says the configuration file is damaged.".into()),
-                        _ if r.status >= 400 => Err(format!("The board refused the file (HTTP {}).", r.status)),
-                        _ => Ok("Configuration loaded. The BMC restarts; wait about a minute and connect again.".into()),
+                        Some("0") => Err(t("The board refused the file: it says the configuration file is damaged.").into()),
+                        _ if r.status >= 400 => Err(crate::tr!("The board refused the file (HTTP {status}).", status = r.status)),
+                        _ => Ok(t("Configuration loaded. The BMC restarts; wait about a minute and connect again.").into()),
                     }
                 });
             }
         }
         if w.busy("reloadconf") {
-            spinner_line(ui, "Uploading…");
+            spinner_line(ui, t("Uploading…"));
         }
     });
     note(ui, w);
 }
 
 fn post_snooping(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
-    heading(ui, "Post Snooping", "The last power-on self-test (POST) code the BIOS reported. A code that stays put while the server will not boot tells you where it is stuck.");
+    heading(ui, t("Post Snooping"), t("The last power-on self-test (POST) code the BIOS reported. A code that stays put while the server will not boot tells you where it is stuck."));
     let key = "SNOOPING.XML";
     let live = *w.tab.get("snoop-live").unwrap_or(&0) == 1;
     if live && !sys.demo && !w.busy(key) && w.when.get(key).map(|t| t.elapsed().as_millis() >= 2000).unwrap_or(true) {
@@ -1205,16 +1206,16 @@ fn post_snooping(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
         ui.vertical_centered(|ui| {
             ui.add_space(6.0);
             ui.label(RichText::new(if code.is_empty() { "—" } else { &code }).size(54.0).family(semibold()).monospace().color(TEXT()));
-            ui.label(RichText::new("POST code").color(DIM()));
+            ui.label(RichText::new(t("POST code")).color(DIM()));
             ui.add_space(6.0);
         });
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            if secondary(ui, "Refresh", !sys.demo && !w.busy(key)) {
+            if secondary(ui, t("Refresh"), !sys.demo && !w.busy(key)) {
                 w.refresh(key, key, "(0,0)");
             }
             let mut on = live;
-            if ui.checkbox(&mut on, "Follow live (every 2 s)").changed() {
+            if ui.checkbox(&mut on, t("Follow live (every 2 s)")).changed() {
                 w.tab.insert("snoop-live", on as usize);
             }
         });
@@ -1222,25 +1223,22 @@ fn post_snooping(ui: &mut egui::Ui, sys: &System, w: &mut WebState) {
 }
 
 fn nmi(ui: &mut egui::Ui, w: &mut WebState, demo: bool) {
-    heading(ui, "NMI", "Sends a non-maskable interrupt to the server. Operating systems usually answer it with a crash dump; use it to diagnose a server that hangs.");
+    heading(ui, t("NMI"), t("Sends a non-maskable interrupt to the server. Operating systems usually answer it with a crash dump; use it to diagnose a server that hangs."));
     card(ui, "", |ui| {
-        ui.label(RichText::new("Most operating systems stop or restart on an NMI.").color(AMBER()));
+        ui.label(RichText::new(t("Most operating systems stop or restart on an NMI.")).color(AMBER()));
         ui.add_space(12.0);
-        if danger(ui, "Send NMI", !demo && !w.busy("nmi")) {
-            w.ask("Send NMI", "Send a non-maskable interrupt to the server now?", "nmi");
+        if danger(ui, t("Send NMI"), !demo && !w.busy("nmi")) {
+            w.ask(t("Send NMI"), t("Send a non-maskable interrupt to the server now?"), "nmi");
         }
         if w.take_confirmed("nmi") {
             w.action("nmi", &[], |web| {
                 web.op("misc_nmi", &[])?;
-                Ok("NMI sent.".into())
+                Ok(t("NMI sent.").into())
             });
         }
         note(ui, w);
     });
 }
-
-/// The note shown when the board's answer does not say whether the key took.
-const LICENSE_UNKNOWN: &str = "Key sent, but the board's answer does not say whether it was accepted. The licensed features appear once it is.";
 
 /// The product key's 24 hexadecimal digits, found in whatever was typed or
 /// pasted: a bare key, one with dashes or spaces, or a line such as
@@ -1317,26 +1315,26 @@ pub(crate) fn read_license_status(w: &mut WebState, demo: bool) {
 }
 
 fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
-    heading(ui, "License", "A Supermicro product key unlocks extra BMC features such as BIOS update from the web and RAID management.");
+    heading(ui, t("License"), t("A Supermicro product key unlocks extra BMC features such as BIOS update from the web and RAID management."));
     read_license_status(w, demo);
-    card(ui, "This board", |ui| {
-        ui.label(RichText::new("Supermicro makes the key for one BMC MAC address: give them this one when you buy it.").color(DIM()));
+    card(ui, t("This board"), |ui| {
+        ui.label(RichText::new(t("Supermicro makes the key for one BMC MAC address: give them this one when you buy it.")).color(DIM()));
         ui.add_space(8.0);
         let Some(x) = read(ui, sys, w, "GENERIC_INFO.XML", "GENERIC_INFO.XML", "(0,0)") else { return };
         let mac = x.first("GENERIC").map(|g| g.get("BMC_MAC").trim().to_ascii_uppercase()).unwrap_or_default();
         // A row as tall as the button, so the text sits on its middle.
         ui.allocate_ui_with_layout(Vec2::new(ui.available_width(), 32.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
-            let label = ui.label(RichText::new("BMC MAC address").color(DIM()));
+            let label = ui.label(RichText::new(t("BMC MAC address")).color(DIM()));
             ui.add_space((150.0 - label.rect.width()).max(12.0));
             if mac.is_empty() {
-                ui.label(RichText::new("The board did not report it.").color(AMBER()));
+                ui.label(RichText::new(t("The board did not report it.")).color(AMBER()));
             } else {
                 ui.add(egui::Label::new(RichText::new(&mac).monospace().size(15.0).color(TEXT())).selectable(true));
                 ui.add_space(8.0);
                 let copied_at = ui.ctx().data(|d| d.get_temp::<f64>(egui::Id::new("lic-mac-copied")));
                 let now = ui.input(|i| i.time);
                 let recently = copied_at.is_some_and(|t| now - t < 1.5);
-                if ui.add(egui::Button::new(if recently { "Copied" } else { "Copy" }).min_size(Vec2::new(72.0, 32.0))).clicked() {
+                if ui.add(egui::Button::new(if recently { t("Copied") } else { t("Copy") }).min_size(Vec2::new(72.0, 32.0))).clicked() {
                     ui.ctx().copy_text(mac.clone());
                     ui.ctx().data_mut(|d| d.insert_temp(egui::Id::new("lic-mac-copied"), now));
                 }
@@ -1346,21 +1344,21 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
             }
         });
         ui.allocate_ui_with_layout(Vec2::new(ui.available_width(), 28.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
-            let label = ui.label(RichText::new("Licence").color(DIM()));
+            let label = ui.label(RichText::new(t("Licence")).color(DIM()));
             ui.add_space((150.0 - label.rect.width()).max(12.0));
             match w.xml.get("lic-status").and_then(|x| x.first("LICENSE")).map(|e| e.get("ACTIVE").to_string()) {
-                Some(a) if a == "1" => pill(ui, "Activated", GREEN()),
-                Some(a) if a == "0" => pill(ui, "Not activated", DIM()),
+                Some(a) if a == "1" => pill(ui, t("Activated"), GREEN()),
+                Some(a) if a == "0" => pill(ui, t("Not activated"), DIM()),
                 Some(_) => {
-                    ui.label(RichText::new("The board's page does not say.").color(AMBER()));
+                    ui.label(RichText::new(t("The board's page does not say.")).color(AMBER()));
                 }
                 None if w.busy("lic-status") => {
                     ui.spinner();
                 }
                 None => {
                     let e = w.errors.get("lic-status").cloned().unwrap_or_default();
-                    ui.label(RichText::new(format!("Could not read it: {e}")).color(RED()));
-                    if ui.button("Try again").clicked() {
+                    ui.label(RichText::new(crate::tr!("Could not read it: {e}", e = e)).color(RED()));
+                    if ui.button(t("Try again")).clicked() {
                         w.errors.remove("lic-status");
                     }
                 }
@@ -1369,9 +1367,9 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
     });
     ui.add_space(12.0);
     let active = w.xml.get("lic-status").and_then(|x| x.first("LICENSE")).is_some_and(|e| e.get("ACTIVE") == "1");
-    card(ui, "Product key", |ui| {
+    card(ui, t("Product key"), |ui| {
         if active {
-            ui.label(RichText::new("This board is already licensed. Enter a key here only to add another licence.").color(DIM()));
+            ui.label(RichText::new(t("This board is already licensed. Enter a key here only to add another licence.")).color(DIM()));
             ui.add_space(8.0);
         }
         let mut paste = false;
@@ -1383,7 +1381,7 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
                 // As tall as the buttons beside it, the placeholder faint so it
                 // does not read as a filled-in key.
                 let mut out = egui::TextEdit::singleline(f)
-                    .hint_text(RichText::new("XXXX-XXXX-XXXX-XXXX-XXXX-XXXX").monospace().size(15.0).color(DIM().gamma_multiply(0.6)))
+                    .hint_text(RichText::new(t("XXXX-XXXX-XXXX-XXXX-XXXX-XXXX")).monospace().size(15.0).color(DIM().gamma_multiply(0.6)))
                     .font(egui::FontId::monospace(15.0))
                     .desired_width(300.0)
                     .min_size(Vec2::new(300.0, 32.0))
@@ -1401,15 +1399,15 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
                     }
                 }
                 let small = |ui: &mut egui::Ui, text: &str, on: bool| ui.add_enabled(on, egui::Button::new(text).min_size(Vec2::new(72.0, 32.0))).clicked();
-                paste = small(ui, "Paste", true);
-                clear = small(ui, "Clear", !f.is_empty());
+                paste = small(ui, t("Paste"), true);
+                clear = small(ui, t("Clear"), !f.is_empty());
             });
             key_digits(f)
         };
         if paste {
             match arboard::Clipboard::new().and_then(|mut c| c.get_text()) {
                 Ok(t) => *w.field("lic", String::new) = key_grouped(&key_digits(&t)),
-                Err(_) => w.note = Some((false, "The clipboard has no text to paste.".into())),
+                Err(_) => w.note = Some((false, t("The clipboard has no text to paste.").into())),
             }
         }
         if clear {
@@ -1423,11 +1421,12 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
         let hint = if !bad.is_empty() {
             let mut shown: Vec<char> = bad.clone();
             shown.dedup();
-            Some((format!("A product key has only 0–9 and A–F; this one has {}.", shown.iter().map(|c| format!("“{c}”")).collect::<Vec<_>>().join(", ")), RED()))
+            let chars = shown.iter().map(|c| format!("“{c}”")).collect::<Vec<_>>().join(", ");
+            Some((crate::tr!("A product key has only 0–9 and A–F; this one has {chars}.", chars = chars), RED()))
         } else if digits.is_empty() {
-            Some(("Type or paste the 24-character key; dashes and spaces are optional.".to_string(), DIM()))
+            Some((t("Type or paste the 24-character key; dashes and spaces are optional.").to_string(), DIM()))
         } else if digits.len() < 24 {
-            Some((format!("{} of 24 characters.", digits.len()), DIM()))
+            Some((crate::tr!("{n} of 24 characters.", n = digits.len()), DIM()))
         } else {
             None
         };
@@ -1436,7 +1435,7 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
         }
 
         ui.add_space(10.0);
-        if primary(ui, "Activate", complete && !demo && !w.busy("license")) {
+        if primary(ui, t("Activate"), complete && !demo && !w.busy("license")) {
             let groups: Vec<String> = digits.as_bytes().chunks(4).map(|g| String::from_utf8_lossy(g).into_owned()).collect();
             w.action("license", &["lic-status"], move |web| {
                 let stamp = chrono::Local::now().format("%a %b %d %Y %H:%M:%S").to_string();
@@ -1446,18 +1445,19 @@ fn license(ui: &mut egui::Ui, sys: &System, w: &mut WebState, demo: bool) {
                 }
                 let x = web.ipmi_raw(&params)?;
                 if x.is_empty() {
-                    return Err("The board gave no answer to the key.".into());
+                    return Err(t("The board gave no answer to the key.").into());
                 }
                 match license_verdict(&x) {
-                    Some(true) => Ok("Key accepted. The licensed features are now available.".into()),
-                    Some(false) => Err("The board refused this key. Check that it was bought for this board's BMC MAC address and typed correctly.".into()),
-                    None => Ok(LICENSE_UNKNOWN.into()),
+                    Some(true) => Ok(t("Key accepted. The licensed features are now available.").into()),
+                    Some(false) => Err(t("The board refused this key. Check that it was bought for this board's BMC MAC address and typed correctly.").into()),
+                    None => Ok(t("Key sent, but the board's answer does not say whether it was accepted. The licensed features appear once it is.").into()),
                 }
             });
         }
         match &w.note {
             // No verdict from the board is not a success: say so in amber.
-            Some((true, t)) if t == LICENSE_UNKNOWN => {
+            // The note shown when the answer does not say whether the key took.
+            Some((true, t)) if t == crate::i18n::t("Key sent, but the board's answer does not say whether it was accepted. The licensed features appear once it is.") => {
                 ui.add_space(8.0);
                 ui.label(RichText::new(t).color(AMBER()));
             }

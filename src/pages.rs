@@ -1,5 +1,6 @@
 //! The pages of a session: Login, Event Log, Sensors, IPMI Device.
 
+use crate::i18n::t;
 use eframe::egui::{self, Rect, RichText, Stroke, Vec2};
 use crate::model::{self, Kind, Status, System};
 use crate::theme::{self, *};
@@ -14,15 +15,15 @@ pub fn login(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         ui.add_space(18.0);
         // One left-aligned form: system facts, then the sign-in fields, on a
         // shared 150-pixel label column.
-        theme::kv(ui, "System Name", &sys.name);
+        theme::kv(ui, t("System Name"), &sys.name);
         ui.add_space(4.0);
-        theme::kv(ui, "IP Address", &sys.ip);
+        theme::kv(ui, t("IP Address"), &sys.ip);
         ui.add_space(4.0);
-        theme::kv(ui, "Description", &sys.description);
+        theme::kv(ui, t("Description"), &sys.description);
         ui.add_space(14.0);
         ui.vertical(|ui| {
             ui.horizontal(|ui| {
-                theme::form_label(ui, "Login ID");
+                theme::form_label(ui, t("Login ID"));
                 ui.add(
                     egui::TextEdit::singleline(&mut sess.login_id)
                         .desired_width(180.0)
@@ -30,7 +31,7 @@ pub fn login(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 );
             });
             ui.horizontal(|ui| {
-                theme::form_label(ui, "Password");
+                theme::form_label(ui, t("Password"));
                 ui.add(
                     egui::TextEdit::singleline(&mut sess.password)
                         .password(true)
@@ -40,25 +41,25 @@ pub fn login(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             });
             ui.horizontal(|ui| {
                 ui.add_space(150.0);
-                ui.checkbox(&mut sess.save_credentials, "save ID and Password");
+                ui.checkbox(&mut sess.save_credentials, t("save ID and Password"));
             });
             ui.horizontal(|ui| {
                 ui.add_space(150.0);
-                ui.checkbox(&mut sess.use_rakp, "use SMC RAKP")
-                    .on_hover_text(
+                ui.checkbox(&mut sess.use_rakp, t("use SMC RAKP"))
+                    .on_hover_text(t(
                         "SMC RAKP should be enabled only if the BMC has SMC RAKP enabled, otherwise the connection will fail.",
-                    );
+                    ));
             });
             ui.add_space(10.0);
             ui.horizontal(|ui| {
                 ui.add_space(150.0);
                 let login = ui.add_sized(
                     [96.0, 32.0],
-                    egui::Button::new(RichText::new("Login").strong().color(egui::Color32::WHITE)).fill(SELECT()),
+                    egui::Button::new(RichText::new(t("Login")).strong().color(egui::Color32::WHITE)).fill(SELECT()),
                 );
                 let logout = ui.add_enabled(
                     sess.logged_in,
-                    egui::Button::new("Logout").min_size(Vec2::new(96.0, 32.0)),
+                    egui::Button::new(t("Logout")).min_size(Vec2::new(96.0, 32.0)),
                 );
                 if login.clicked() {
                     start_login(sys, sess);
@@ -73,10 +74,10 @@ pub fn login(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             ui.separator();
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                ui.label(RichText::new("CONNECTED").color(GREEN()).strong());
-                ui.label(format!("Privilege: {}", sess.privilege));
+                ui.label(RichText::new(t("CONNECTED")).color(GREEN()).strong());
+                ui.label(crate::tr!("Privilege: {privilege}", privilege = crate::i18n::t_owned(&sess.privilege)));
             });
-            theme::kv(ui, "IPMI Version", &sys.bmc.ipmi_rev);
+            theme::kv(ui, t("IPMI Version"), &sys.bmc.ipmi_rev);
             // The suite the original starts with: CipherSuite id 3
             // (RAKP-HMAC-SHA1, HMAC-SHA1-96, AES-CBC-128), from
             // IPMIInterfaceConfig.<init>.
@@ -84,28 +85,28 @@ pub fn login(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             let line = crate::mechanics::cipher_suite(suite)
                 .map(|s| s.line())
                 .unwrap_or_else(|| suite.to_string());
-            theme::kv(ui, "Cipher Suite", &line);
+            theme::kv(ui, t("Cipher Suite"), &line);
             theme::kv(
                 ui,
-                "Session",
-                &format!(
-                    "RMCP+ active, session header payload type 0x{:02X} (encrypted + authenticated)",
-                    crate::mechanics::PAYLOAD_ENCRYPTED | crate::mechanics::PAYLOAD_AUTHENTICATED
+                t("Session"),
+                &crate::tr!(
+                    "RMCP+ active, session header payload type {payload_type} (encrypted + authenticated)",
+                    payload_type = format!("0x{:02X}", crate::mechanics::PAYLOAD_ENCRYPTED | crate::mechanics::PAYLOAD_AUTHENTICATED)
                 ),
             );
             theme::kv(
                 ui,
-                "BMC key (KG)",
-                &format!(
-                    "default {} bytes; privilege {} = {}",
-                    crate::mechanics::DEFAULT_KG.len(),
-                    crate::mechanics::DEFAULT_PRIVILEGE,
-                    crate::mechanics::privilege_name(crate::mechanics::DEFAULT_PRIVILEGE)
+                t("BMC key (KG)"),
+                &crate::tr!(
+                    "default {bytes} bytes; privilege {level} = {name}",
+                    bytes = crate::mechanics::DEFAULT_KG.len(),
+                    level = crate::mechanics::DEFAULT_PRIVILEGE,
+                    name = crate::i18n::t_owned(&crate::mechanics::privilege_name(crate::mechanics::DEFAULT_PRIVILEGE).to_string())
                 ),
             );
             theme::kv(
                 ui,
-                "RMCP Port",
+                t("RMCP Port"),
                 &format!(
                     "UDP {}",
                     crate::ipmi::explicit_port(&sys.ip).map(|(_, p)| p).unwrap_or(crate::mechanics::DEFAULT_RMCP_PORT)
@@ -113,26 +114,25 @@ pub fn login(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             );
             theme::kv(
                 ui,
-                "Timeout / retry",
-                &format!(
-                    "{} s (class default {}, timeout.properties wins) / {} attempts",
-                    crate::mechanics::SHIPPED_TIMEOUT_S,
-                    crate::mechanics::DEFAULT_TIMEOUT_S,
-                    crate::mechanics::DEFAULT_RETRY
+                t("Timeout / retry"),
+                &crate::tr!(
+                    "{secs} s, {retries} retries (Configure → Timeout)",
+                    secs = crate::mechanics::timeout_secs(),
+                    retries = crate::mechanics::retries()
                 ),
             );
-            theme::kv(ui, "BMC Firmware", &sys.bmc.fw_rev);
+            theme::kv(ui, t("BMC Firmware"), &sys.bmc.fw_rev);
         } else {
             if sess.break_icon {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("BREAK").color(RED()).strong());
+                    ui.label(RichText::new(t("BREAK")).color(RED()).strong());
                     ui.label(RichText::new(&sess.status).color(RED()));
                 });
             }
             ui.label(
-                RichText::new(
+                RichText::new(t(
                     "Sample systems in this build accept LOGIN ID ADMIN and PASSWORD ADMIN.",
-                )
+                ))
                 .color(DIM())
                 .size(11.5),
             );
@@ -145,7 +145,7 @@ fn reading_note(ui: &mut egui::Ui, sess: &Session) {
     if crate::pages2::reading(sess) {
         ui.horizontal(|ui| {
             ui.spinner();
-            ui.label(RichText::new("Reading from the board…").color(DIM()));
+            ui.label(RichText::new(t("Reading from the board…")).color(DIM()));
         });
     }
 }
@@ -155,64 +155,64 @@ pub fn event_log(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     let live = !sys.demo && (sess.client.is_some() || sess.live_job.is_some());
     reading_note(ui, sess);
     ui.horizontal(|ui| {
-        if ui.button("Get").clicked() {
+        if ui.button(t("Get")).clicked() {
             if live {
                 crate::pages2::load_live(sys, sess, "sel", true);
             } else {
-                sess.status = "Get SEL Entry: 1 succeeded".into();
+                sess.status = t("Get SEL Entry: 1 succeeded").into();
             }
         }
-        if ui.button("Refresh").clicked() {
+        if ui.button(t("Refresh")).clicked() {
             if live {
                 crate::pages2::load_live(sys, sess, "sel", true);
             } else {
                 model::jitter_now(&mut sys.bmc);
-                sess.status = "Get SEL Info succeeded".into();
+                sess.status = t("Get SEL Info succeeded").into();
             }
         }
-        if ui.button("Save").clicked() {
+        if ui.button(t("Save")).clicked() {
             match crate::export_sel(sys, sess) {
-                Ok(path) => sess.status = format!("Event Log Export done: {}", path),
-                Err(e) => sess.status = format!("Can't save to file! {}", e),
+                Ok(path) => sess.status = crate::tr!("Event Log Export done: {path}", path = path),
+                Err(e) => sess.status = crate::tr!("Can't save to file! {error}", error = e),
             }
         }
-        if ui.button("Delete").clicked() {
+        if ui.button(t("Delete")).clicked() {
             if live {
-                crate::live::start_action(sys, sess, "Clearing the event log", "Unable to clear System Event Log", Box::new(crate::live::clear_sel));
+                crate::live::start_action(sys, sess, t("Clearing the event log"), t("Unable to clear System Event Log"), Box::new(crate::live::clear_sel));
             } else if !sys.bmc.sel.is_empty() {
                 sys.bmc.sel.clear();
                 sys.bmc.sel_recent_erased = chrono::Local::now()
                     .format("%Y-%m-%d %H:%M:%S")
                     .to_string();
-                sess.status = "Clear System Event Log done".into();
+                sess.status = t("Clear System Event Log done").into();
             } else {
-                sess.status = "Unable to clear System Event Log".into();
+                sess.status = t("Unable to clear System Event Log").into();
             }
         }
         ui.separator();
-        ui.label(RichText::new("Event Type").color(DIM()));
-        ui.radio_value(&mut sess.sel_maintenance, false, "Health event");
-        ui.radio_value(&mut sess.sel_maintenance, true, "Maintenance event");
+        ui.label(RichText::new(t("Event Type")).color(DIM()));
+        ui.radio_value(&mut sess.sel_maintenance, false, t("Health event"));
+        ui.radio_value(&mut sess.sel_maintenance, true, t("Maintenance event"));
     });
     ui.add_space(6.0);
     ui.columns(2, |cols| {
         cols[0].vertical(|ui| {
-            ui.label(RichText::new("SEL Information").color(DIM()).size(11.5));
+            ui.label(RichText::new(t("SEL Information")).color(DIM()).size(11.5));
             egui::Grid::new("selinfo")
                 .num_columns(2)
                 .spacing([12.0, 3.0])
                 .show(ui, |ui| {
-                    ui.label(RichText::new("SEL Version:").color(DIM()));
+                    ui.label(RichText::new(t("SEL Version:")).color(DIM()));
                     ui.label(&sys.bmc.sel_version);
                     ui.end_row();
-                    ui.label(RichText::new("Total Entries:").color(DIM()));
+                    ui.label(RichText::new(t("Total Entries:")).color(DIM()));
                     ui.label(format!(
                         "{}  ",
                         sys.bmc.sel.iter().filter(|e| !e.maintenance).count()
                     ));
                     ui.end_row();
-                    ui.label(RichText::new("Free Space:").color(DIM()));
-                    ui.label(format!("{} bytes", sys.bmc.sel_free_space));
+                    ui.label(RichText::new(t("Free Space:")).color(DIM()));
+                    ui.label(crate::tr!("{bytes} bytes", bytes = sys.bmc.sel_free_space));
                     ui.end_row();
                 });
         });
@@ -222,13 +222,13 @@ pub fn event_log(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 .num_columns(2)
                 .spacing([12.0, 3.0])
                 .show(ui, |ui| {
-                    ui.label(RichText::new("Recent Entry Added:").color(DIM()));
+                    ui.label(RichText::new(t("Recent Entry Added:")).color(DIM()));
                     ui.label(&sys.bmc.sel_recent_added);
                     ui.end_row();
-                    ui.label(RichText::new("Recent Entry Erased:").color(DIM()));
+                    ui.label(RichText::new(t("Recent Entry Erased:")).color(DIM()));
                     ui.label(&sys.bmc.sel_recent_erased);
                     ui.end_row();
-                    ui.label(RichText::new("Current SEL Device Timestamp:").color(DIM()));
+                    ui.label(RichText::new(t("Current SEL Device Timestamp:")).color(DIM()));
                     ui.label(
                         chrono::Local::now()
                             .format("%Y/%m/%d %H:%M:%S %a")
@@ -240,22 +240,22 @@ pub fn event_log(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     });
     ui.add_space(8.0);
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Parameter").color(DIM()));
-        ui.radio_value(&mut sess.sel_range, 0, "All");
-        ui.radio_value(&mut sess.sel_range, 1, "From");
+        ui.label(RichText::new(t("Parameter")).color(DIM()));
+        ui.radio_value(&mut sess.sel_range, 0, t("All"));
+        ui.radio_value(&mut sess.sel_range, 1, t("From"));
         ui.add(egui::TextEdit::singleline(&mut sess.sel_from).desired_width(40.0));
-        ui.label("To");
+        ui.label(t("To"));
         ui.add(egui::TextEdit::singleline(&mut sess.sel_to).desired_width(40.0));
-        ui.radio_value(&mut sess.sel_range, 2, "Last");
+        ui.radio_value(&mut sess.sel_range, 2, t("Last"));
         ui.add(egui::TextEdit::singleline(&mut sess.sel_last).desired_width(40.0));
-        ui.label("event(s)");
+        ui.label(t("event(s)"));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if !sess.sel_search.is_empty() && ui.small_button("✕").on_hover_text("Clear the search").clicked() {
+            if !sess.sel_search.is_empty() && ui.small_button("✕").on_hover_text(t("Clear the search")).clicked() {
                 sess.sel_search.clear();
             }
             ui.add(
                 egui::TextEdit::singleline(&mut sess.sel_search)
-                    .hint_text("Search events")
+                    .hint_text(t("Search events"))
                     .desired_width(180.0),
             );
         });
@@ -295,7 +295,7 @@ pub fn event_log(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             .collect()
     };
     if !words.is_empty() {
-        ui.label(RichText::new(format!("{} of {} events match", rows.len(), total)).color(DIM()).size(11.5));
+        ui.label(RichText::new(crate::tr!("{shown} of {total} events match", shown = rows.len(), total = total)).color(DIM()).size(11.5));
     }
     egui::ScrollArea::both()
         .auto_shrink([false, false])
@@ -306,7 +306,7 @@ pub fn event_log(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 .spacing([16.0, 3.0])
                 .min_col_width(52.0)
                 .show(ui, |ui| {
-                    for h in ["Event", "Severity", "Date/Time", "Sensor Type", "Description", ""] {
+                    for h in [t("Event"), t("Severity"), t("Date/Time"), t("Sensor Type"), t("Description"), ""] {
                         ui.label(RichText::new(h).strong().size(12.0));
                     }
                     ui.end_row();
@@ -317,7 +317,7 @@ pub fn event_log(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                             Status::Warning => AMBER(),
                             _ => TEXT(),
                         };
-                        ui.label(RichText::new(e.severity.text()).color(c));
+                        ui.label(RichText::new(t(e.severity.text())).color(c));
                         ui.label(&e.time);
                         ui.label(&e.sensor_type);
                         ui.label(&e.desc);
@@ -344,15 +344,15 @@ pub fn sensors(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     }
     reading_note(ui, sess);
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Sensors").color(DIM()));
+        ui.label(RichText::new(t("Sensors")).color(DIM()));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             egui::ComboBox::from_id_salt("sensorview")
                 .width(130.0)
-                .selected_text(if sess.sensor_text { "Text view" } else { "Graphic view" })
+                .selected_text(if sess.sensor_text { t("Text view") } else { t("Graphic view") })
                 .show_ui(ui, |ui| {
                     crate::theme::menu_style(ui);
-                    ui.selectable_value(&mut sess.sensor_text, false, "Graphic view");
-                    ui.selectable_value(&mut sess.sensor_text, true, "Text view");
+                    ui.selectable_value(&mut sess.sensor_text, false, t("Graphic view"));
+                    ui.selectable_value(&mut sess.sensor_text, true, t("Text view"));
                 });
         });
     });
@@ -366,7 +366,7 @@ pub fn sensors(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     }
     ui.add_space(4.0);
     ui.horizontal(|ui| {
-        ui.label("Refresh every");
+        ui.label(t("Refresh every"));
         egui::ComboBox::from_id_salt("refreshsecs")
             .width(64.0)
             .selected_text(format!("{}", sess.refresh_secs))
@@ -376,8 +376,8 @@ pub fn sensors(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     ui.selectable_value(&mut sess.refresh_secs, v, format!("{}", v));
                 }
             });
-        ui.label("seconds");
-        if ui.button("Refresh Now").clicked() {
+        ui.label(t("seconds"));
+        if ui.button(t("Refresh Now")).clicked() {
             if live {
                 sess.last_refresh = std::time::Instant::now();
                 // The sensor list is known: only the values are read again.
@@ -385,25 +385,25 @@ pub fn sensors(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     crate::pages2::load_live(sys, sess, "sensors", true);
                 } else if sess.live_job.is_none() {
                     crate::live::start_job(sys, sess, "readings");
-                    sess.status = "Reading sensor values…".into();
+                    sess.status = t("Reading sensor values…").into();
                 }
             } else {
                 model::jitter_now(&mut sys.bmc);
-                sess.status = "Refreshing sensors' status completed".into();
+                sess.status = t("Refreshing sensors' status completed").into();
             }
         }
-        if ui.button("Save Layout").clicked() {
-            sess.status = "Layout Configuration saved".into();
+        if ui.button(t("Save Layout")).clicked() {
+            sess.status = t("Layout Configuration saved").into();
         }
         // Supermicro boards keep the intrusion warning until it is cleared.
         let intrusion = sys.bmc.sensors.iter().any(|s| s.name.to_ascii_lowercase().contains("intru"));
-        if intrusion && ui.button("Clear Chassis Intrusion").on_hover_text("Resets the warning the board keeps after the case was opened.").clicked() {
+        if intrusion && ui.button(t("Clear Chassis Intrusion")).on_hover_text(t("Resets the warning the board keeps after the case was opened.")).clicked() {
             if live {
                 crate::live::start_action(
                     sys,
                     sess,
-                    "Clearing chassis intrusion",
-                    "Could not clear the chassis intrusion",
+                    t("Clearing chassis intrusion"),
+                    t("Could not clear the chassis intrusion"),
                     Box::new(|sys, sess| {
                         let m = crate::live::clear_intrusion(sys, sess)?;
                         let _ = crate::live::refresh_readings(sys, sess);
@@ -411,16 +411,16 @@ pub fn sensors(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     }),
                 );
             } else {
-                sess.status = "Chassis intrusion cleared (sample system)".into();
+                sess.status = t("Chassis intrusion cleared (sample system)").into();
             }
         }
     });
     ui.horizontal(|ui| {
         ui.add_space(6.0);
-        ui.checkbox(&mut sess.hide_inactive, "Hide inactive item");
+        ui.checkbox(&mut sess.hide_inactive, t("Hide inactive item"));
         ui.add_space(14.0);
-        ui.checkbox(&mut sess.show_history, "Show History")
-            .on_hover_text("Each sensor's readings since this session connected (up to a day).");
+        ui.checkbox(&mut sess.show_history, t("Show History"))
+            .on_hover_text(t("Each sensor's readings since this session connected (up to a day)."));
     });
 }
 
@@ -478,14 +478,14 @@ fn history_view(ui: &mut egui::Ui, sys: &System, sess: &Session) {
                     continue;
                 }
                 ui.add_space(6.0);
-                ui.label(RichText::new(kind.label()).strong().color(crate::theme::TEXT()));
+                ui.label(RichText::new(t(kind.label())).strong().color(crate::theme::TEXT()));
                 ui.add_space(2.0);
                 egui::Grid::new(format!("hist{}", kind.label()))
                     .striped(true)
                     .num_columns(5)
                     .spacing([16.0, 4.0])
                     .show(ui, |ui| {
-                        for (h, w) in [("Sensor", 150.0), ("Now", 90.0), ("Lowest", 90.0), ("Highest", 90.0), ("Since connected", 0.0)] {
+                        for (h, w) in [(t("Sensor"), 150.0), (t("Now"), 90.0), (t("Lowest"), 90.0), (t("Highest"), 90.0), (t("Since connected"), 0.0)] {
                             let t = RichText::new(h).size(11.5).color(crate::theme::DIM());
                             if w > 0.0 {
                                 left_cell(ui, w, t);
@@ -515,7 +515,7 @@ fn history_view(ui: &mut egui::Ui, sys: &System, sess: &Session) {
             }
             if sess.sensor_hist.values().all(|h| h.len() < 2) {
                 ui.add_space(8.0);
-                ui.label(RichText::new("The history fills in as the readings refresh.").color(crate::theme::DIM()));
+                ui.label(RichText::new(t("The history fills in as the readings refresh.")).color(crate::theme::DIM()));
             }
         });
 }
@@ -567,7 +567,7 @@ fn sparkline(ui: &mut egui::Ui, pts: &[(f64, f32)], now: f64, width: f32, kind: 
     if let Some(hover) = resp.hover_pos() {
         if let Some(q) = pts.iter().min_by(|a, b| (x(a.0) - hover.x).abs().total_cmp(&(x(b.0) - hover.x).abs())) {
             let ago = (now - q.0).max(0.0) as u64;
-            let when = if ago < 60 { format!("{ago} s ago") } else if ago < 3600 { format!("{} min ago", ago / 60) } else { format!("{} h {} min ago", ago / 3600, ago % 3600 / 60) };
+            let when = if ago < 60 { crate::tr!("{secs} s ago", secs = ago) } else if ago < 3600 { crate::tr!("{mins} min ago", mins = ago / 60) } else { crate::tr!("{hours} h {mins} min ago", hours = ago / 3600, mins = ago % 3600 / 60) };
             resp.on_hover_text(format!("{} {} · {when}", trim_num(q.1), kind.unit()));
         }
     }
@@ -595,7 +595,7 @@ fn text_view(ui: &mut egui::Ui, sys: &mut System) {
                     continue;
                 }
                 egui::CollapsingHeader::new(
-                    RichText::new(format!("{} ({})", kind.label(), group.len())).strong(),
+                    RichText::new(format!("{} ({})", t(kind.label()), group.len())).strong(),
                 )
                 .default_open(true)
                 .id_salt(kind.label())
@@ -605,7 +605,7 @@ fn text_view(ui: &mut egui::Ui, sys: &mut System) {
                         .num_columns(5)
                         .spacing([18.0, 2.0])
                         .show(ui, |ui| {
-                            for h in ["Sensor", "Reading", "Status", "Low Limit", "High Limit"] {
+                            for h in [t("Sensor"), t("Reading"), t("Status"), t("Low Limit"), t("High Limit")] {
                                 ui.label(RichText::new(h).size(11.5).strong());
                             }
                             ui.end_row();
@@ -617,7 +617,7 @@ fn text_view(ui: &mut egui::Ui, sys: &mut System) {
                                     ui.label(format!("{} {}", s.display(), kind.unit()));
                                 }
                                 ui.label(
-                                    RichText::new(s.status().text())
+                                    RichText::new(t(s.status().text()))
                                         .color(status_color(s.status())),
                                 );
                                 ui.label(s.marks().0);
@@ -675,16 +675,16 @@ fn graphic_view(ui: &mut egui::Ui, sys: &mut System, sess: &Session) {
                 let left_x = area.left();
                 let right_x = area.left() + left_w + gap;
                 let top2 = area.top() + row1 + gap;
-                sensor_box(ui, Rect::from_min_size(egui::pos2(left_x, area.top()), Vec2::new(left_w, row1)), "Fans", |ui| {
+                sensor_box(ui, Rect::from_min_size(egui::pos2(left_x, area.top()), Vec2::new(left_w, row1)), t("Fans"), |ui| {
                     gauge_grid(ui, &fans)
                 });
-                sensor_box(ui, Rect::from_min_size(egui::pos2(right_x, area.top()), Vec2::new(right_w, row1)), "Voltages", |ui| {
+                sensor_box(ui, Rect::from_min_size(egui::pos2(right_x, area.top()), Vec2::new(right_w, row1)), t("Voltages"), |ui| {
                     gauge_grid(ui, &volts)
                 });
-                sensor_box(ui, Rect::from_min_size(egui::pos2(left_x, top2), Vec2::new(left_w, row2)), "PSU", |ui| {
+                sensor_box(ui, Rect::from_min_size(egui::pos2(left_x, top2), Vec2::new(left_w, row2)), t("PSU"), |ui| {
                     psu_table(ui, &sys.bmc.psu, row2 - BOX_TITLE_H - 2.0 * BOX_PAD - PSU_TABS_H)
                 });
-                sensor_box(ui, Rect::from_min_size(egui::pos2(right_x, top2), Vec2::new(right_w, row2)), "Temperatures", |ui| {
+                sensor_box(ui, Rect::from_min_size(egui::pos2(right_x, top2), Vec2::new(right_w, row2)), t("Temperatures"), |ui| {
                     gauge_grid(ui, &temps)
                 });
             });
@@ -692,7 +692,7 @@ fn graphic_view(ui: &mut egui::Ui, sys: &mut System, sess: &Session) {
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .show(ui, |ui| {
-                theme::section(ui, "Fans", |ui| {
+                theme::section(ui, t("Fans"), |ui| {
                     ui.horizontal_wrapped(|ui| {
                         for s in &fans {
                             theme::gauge(ui, s, 84.0);
@@ -700,7 +700,7 @@ fn graphic_view(ui: &mut egui::Ui, sys: &mut System, sess: &Session) {
                     });
                 });
                 ui.add_space(6.0);
-                theme::section(ui, "Voltages", |ui| {
+                theme::section(ui, t("Voltages"), |ui| {
                     ui.horizontal_wrapped(|ui| {
                         for s in &volts {
                             theme::gauge(ui, s, 80.0);
@@ -708,7 +708,7 @@ fn graphic_view(ui: &mut egui::Ui, sys: &mut System, sess: &Session) {
                     });
                 });
                 ui.add_space(6.0);
-                theme::section(ui, "Temperatures", |ui| {
+                theme::section(ui, t("Temperatures"), |ui| {
                     ui.horizontal_wrapped(|ui| {
                         for s in &temps {
                             theme::gauge(ui, s, 78.0);
@@ -716,7 +716,7 @@ fn graphic_view(ui: &mut egui::Ui, sys: &mut System, sess: &Session) {
                     });
                 });
                 ui.add_space(6.0);
-                theme::section(ui, "PSU", |ui| psu_table(ui, &sys.bmc.psu, 260.0));
+                theme::section(ui, t("PSU"), |ui| psu_table(ui, &sys.bmc.psu, 260.0));
             });
     }
 }
@@ -767,7 +767,7 @@ fn sensor_box(ui: &mut egui::Ui, rect: Rect, title: &str, add: impl FnOnce(&mut 
 /// enough for all of them by `box_height_for`).
 fn gauge_grid(ui: &mut egui::Ui, sensors: &[model::Sensor]) {
     if sensors.is_empty() {
-        ui.label(RichText::new("No sensors of this kind").color(DIM()));
+        ui.label(RichText::new(t("No sensors of this kind")).color(DIM()));
         return;
     }
     let w = ui.available_width();
@@ -813,9 +813,9 @@ fn psu_table(ui: &mut egui::Ui, rows: &[model::PsuRow], height: f32) {
                 .num_columns(3)
                 .spacing([14.0, 2.0])
                 .show(ui, |ui| {
-                    ui.label(RichText::new("Item").size(11.0).strong());
-                    ui.label(RichText::new("PS 1").size(11.0).strong());
-                    ui.label(RichText::new("PS 2").size(11.0).strong());
+                    ui.label(RichText::new(t("Item")).size(11.0).strong());
+                    ui.label(RichText::new(t("PS 1")).size(11.0).strong());
+                    ui.label(RichText::new(t("PS 2")).size(11.0).strong());
                     ui.end_row();
                     for r in rows {
                         ui.label(RichText::new(&r.label).size(11.5));
@@ -831,8 +831,8 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     // The board model comes from the FRU on a real board.
     crate::pages2::load_live(sys, sess, "fru", false);
     ui.horizontal(|ui| {
-        if ui.button("Refresh").clicked() {
-            sess.status = "Get Device ID succeeded".into();
+        if ui.button(t("Refresh")).clicked() {
+            sess.status = t("Get Device ID succeeded").into();
             if sess.client.is_some() {
                 let mut sys_copy = sys.clone();
                 if let Some(c) = sess.client.as_mut() {
@@ -842,12 +842,13 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                                 format!("{}.{}", d.ipmi_major, d.ipmi_minor);
                             sys_copy.bmc.fw_rev =
                                 format!("{}.{:02}", d.firmware_major, d.firmware_minor);
-                            sess.status = format!(
-                                "Get Device ID: firmware {}, IPMI {}.{}",
-                                sys_copy.bmc.fw_rev, d.ipmi_major, d.ipmi_minor
+                            sess.status = crate::tr!(
+                                "Get Device ID: firmware {firmware}, IPMI {ipmi}",
+                                firmware = sys_copy.bmc.fw_rev,
+                                ipmi = format!("{}.{}", d.ipmi_major, d.ipmi_minor)
                             );
                         }
-                        Err(e) => sess.status = format!("Get Device ID failed: {e}"),
+                        Err(e) => sess.status = crate::tr!("Get Device ID failed: {error}", error = e),
                     }
                     if let Ok(ch) = crate::ipmi_cmds::get_chassis_status(c) {
                         sys_copy.bmc.powered = ch.powered;
@@ -859,9 +860,9 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         }
         ui.label(
             RichText::new(if sys.bmc.powered {
-                "Chassis power is ON"
+                t("Chassis power is ON")
             } else {
-                "Chassis power is OFF"
+                t("Chassis power is OFF")
             })
             .color(if sys.bmc.powered { GREEN() } else { DIM() }),
         );
@@ -869,32 +870,32 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
-            theme::section(ui, "UID Control", |ui| {
+            theme::section(ui, t("UID Control"), |ui| {
                 ui.horizontal(|ui| {
                     let mut blink = sys.bmc.uid_blink;
-                    let blink_label = if blink { "ON" } else { "OFF" };
+                    let blink_label = if blink { t("ON") } else { t("OFF") };
                     if theme::toggle(ui, &mut blink, blink_label) {
                         sys.bmc.uid_blink = blink;
                         sess.status = if !sys.demo && crate::live::connected(sess) {
-                            crate::live::start_action(sys, sess, "Chassis Identify", "Chassis Identify failed", Box::new(move |sys, sess| crate::live::identify(sys, sess, blink)));
+                            crate::live::start_action(sys, sess, t("Chassis Identify"), t("Chassis Identify failed"), Box::new(move |sys, sess| crate::live::identify(sys, sess, blink)));
                             sess.status.clone()
                         } else if blink {
-                            "blink the UID LED".into()
+                            t("blink the UID LED").into()
                         } else {
-                            "stop blinking UID LED".into()
+                            t("stop blinking UID LED").into()
                         };
                     }
                     ui.add_space(14.0);
-                    ui.label(RichText::new("Blinking").color(DIM()));
+                    ui.label(RichText::new(t("Blinking")).color(DIM()));
                 });
             });
             ui.add_space(4.0);
-            theme::section(ui, "FAN Control", |ui| {
+            theme::section(ui, t("FAN Control"), |ui| {
                 let live = !sys.demo && crate::live::connected(sess);
                 if live && !sess.fan_read {
                     sess.fan_read = true;
-                    crate::live::start_action(sys, sess, "Reading the fan mode", "Could not read the fan mode", Box::new(|sys, sess| {
-                        crate::live::read_fan_mode(sys, sess).map(|_| format!("Fan mode: {}", model::FAN_MODES[sys.bmc.fan_mode]))
+                    crate::live::start_action(sys, sess, t("Reading the fan mode"), t("Could not read the fan mode"), Box::new(|sys, sess| {
+                        crate::live::read_fan_mode(sys, sess).map(|_| crate::tr!("Fan mode: {mode}", mode = t(model::FAN_MODES[sys.bmc.fan_mode])))
                     }));
                 }
                 // The modes the board says it has (web: Get_PlatformCap), when known.
@@ -917,14 +918,14 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                                         (Some(c), Some(mask)) if mask != 0 => mask & (1 << c) != 0,
                                         _ => true,
                                     };
-                                let r = ui.add_enabled(ok, egui::RadioButton::new(sys.bmc.fan_mode == i, model::FAN_MODES[i]));
+                                let r = ui.add_enabled(ok, egui::RadioButton::new(sys.bmc.fan_mode == i, t(model::FAN_MODES[i])));
                                 if r.clicked() && sys.bmc.fan_mode != i {
                                     sess.status = if live {
-                                        crate::live::start_action(sys, sess, "Setting the fan mode", "Could not set the fan mode", Box::new(move |sys, sess| crate::live::set_fan_mode(sys, sess, i)));
+                                        crate::live::start_action(sys, sess, t("Setting the fan mode"), t("Could not set the fan mode"), Box::new(move |sys, sess| crate::live::set_fan_mode(sys, sess, i)));
                                         sess.status.clone()
                                     } else {
                                         sys.bmc.fan_mode = i;
-                                        format!("Fan mode set to {}", model::FAN_MODES[i])
+                                        crate::tr!("Fan mode set to {mode}", mode = t(model::FAN_MODES[i]))
                                     };
                                 }
                             }
@@ -934,40 +935,40 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 });
             });
             ui.add_space(4.0);
-            theme::section(ui, "Boot Control", |ui| {
+            theme::section(ui, t("Boot Control"), |ui| {
                 ui.horizontal(|ui| {
-                    ui.label("Next Boot Option");
+                    ui.label(t("Next Boot Option"));
                     egui::ComboBox::from_id_salt("bootopt")
                         .width(180.0)
-                        .selected_text(model::BOOT_OPTIONS[sys.bmc.boot_option])
+                        .selected_text(t(model::BOOT_OPTIONS[sys.bmc.boot_option]))
                         .show_ui(ui, |ui| {
                             crate::theme::menu_style(ui);
                             for (i, o) in model::BOOT_OPTIONS.iter().enumerate() {
-                                ui.selectable_value(&mut sys.bmc.boot_option, i, *o);
+                                ui.selectable_value(&mut sys.bmc.boot_option, i, t(o));
                             }
                         });
-                    if ui.button("Update").clicked() {
+                    if ui.button(t("Update")).clicked() {
                         sess.status = if sess.client.is_some() {
                             match crate::live::set_boot_option(sys, sess, sys.bmc.boot_option) {
                                 Ok(m) => m,
-                                Err(e) => format!("Set Boot Option failed: {e}"),
+                                Err(e) => crate::tr!("Set Boot Option failed: {error}", error = e),
                             }
                         } else {
-                            "Set Boot Option succeeded".into()
+                            t("Set Boot Option succeeded").into()
                         };
                     }
                 });
                 ui.label(
-                    RichText::new(format!(
-                        "Boot device for the next boot only: {}",
-                        model::BOOT_OPTIONS[sys.bmc.boot_option]
+                    RichText::new(crate::tr!(
+                        "Boot device for the next boot only: {device}",
+                        device = t(model::BOOT_OPTIONS[sys.bmc.boot_option])
                     ))
                     .color(DIM())
                     .size(11.5),
                 );
             });
             ui.add_space(4.0);
-            theme::section(ui, "Power Control", |ui| {
+            theme::section(ui, t("Power Control"), |ui| {
                 let actions: [(&str, &str); 7] = [
                     ("Power ON", "power-up"),
                     ("Power Cycle", "power-cycle"),
@@ -981,7 +982,7 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 ui.horizontal(|ui| {
                     ui.vertical(|ui| {
                         for i in [0usize, 2, 4] {
-                            if ui.radio(false, actions[i].0).clicked() {
+                            if ui.radio(false, t(actions[i].0)).clicked() {
                                 chosen = Some(i);
                             }
                         }
@@ -989,7 +990,7 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     ui.add_space(40.0);
                     ui.vertical(|ui| {
                         for i in [1usize, 3] {
-                            if ui.radio(false, actions[i].0).clicked() {
+                            if ui.radio(false, t(actions[i].0)).clicked() {
                                 chosen = Some(i);
                             }
                         }
@@ -998,7 +999,7 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     ui.vertical(|ui| {
                         for i in [5usize, 6] {
                             if ui
-                                .radio(false, RichText::new(actions[i].0).color(RED()))
+                                .radio(false, RichText::new(t(actions[i].0)).color(RED()))
                                 .clicked()
                             {
                                 chosen = Some(i);
@@ -1012,16 +1013,16 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         label: label.to_string(),
                         verb: verb.to_string(),
                         confirm: match i {
-                            0 => "Are you sure to power up the system?",
-                            1 => "Are you sure that you want to reboot the system?",
-                            2 => "Are you sure to power down the system?",
-                            3 => "Are you sure to reset the system?",
-                            4 => "Are you sure to shutdown the system?",
+                            0 => t("Are you sure to power up the system?"),
+                            1 => t("Are you sure that you want to reboot the system?"),
+                            2 => t("Are you sure to power down the system?"),
+                            3 => t("Are you sure to reset the system?"),
+                            4 => t("Are you sure to shutdown the system?"),
                             5 => {
-                                "Are you sure that you want to warm reset the BMC? This session will be terminated."
+                                t("Are you sure that you want to warm reset the BMC? This session will be terminated.")
                             }
                             _ => {
-                                "Are you sure that you want to cold reset the BMC? This session will be terminated."
+                                t("Are you sure that you want to cold reset the BMC? This session will be terminated.")
                             }
                         }
                         .to_string(),
@@ -1030,35 +1031,35 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             });
             ui.add_space(4.0);
             fill_from_web(sys, sess);
-            theme::section(ui, "Information", |ui| {
+            theme::section(ui, t("Information"), |ui| {
                 egui::Grid::new("devinfo")
                     .num_columns(4)
                     .spacing([18.0, 4.0])
                     .show(ui, |ui| {
-                        ui.label(RichText::new("Board Model").color(DIM()));
+                        ui.label(RichText::new(t("Board Model")).color(DIM()));
                         ui.label(&sys.bmc.board_model);
-                        ui.label(RichText::new("Firmware Revision").color(DIM()));
+                        ui.label(RichText::new(t("Firmware Revision")).color(DIM()));
                         ui.label(&sys.bmc.fw_rev);
                         ui.end_row();
-                        ui.label(RichText::new("IPMI Revision").color(DIM()));
+                        ui.label(RichText::new(t("IPMI Revision")).color(DIM()));
                         ui.label(&sys.bmc.ipmi_rev);
-                        ui.label(RichText::new("BIOS Version").color(DIM()));
+                        ui.label(RichText::new(t("BIOS Version")).color(DIM()));
                         ui.label(&sys.bmc.bios);
                         ui.end_row();
-                        ui.label(RichText::new("CPLD Version").color(DIM()));
+                        ui.label(RichText::new(t("CPLD Version")).color(DIM()));
                         ui.label(&sys.bmc.cpld);
-                        ui.label(RichText::new("BMC Mode").color(DIM()));
+                        ui.label(RichText::new(t("BMC Mode")).color(DIM()));
                         ui.label(&sys.bmc.bmc_mode);
                         ui.end_row();
-                        ui.label(RichText::new("ACPI System Power State").color(DIM()));
+                        ui.label(RichText::new(t("ACPI System Power State")).color(DIM()));
                         ui.label(&sys.bmc.acpi);
-                        ui.label(RichText::new("UID LED").color(DIM()));
-                        ui.label(if sys.bmc.uid_blink { "Blinking" } else { "Off" });
+                        ui.label(RichText::new(t("UID LED")).color(DIM()));
+                        ui.label(if sys.bmc.uid_blink { t("Blinking") } else { t("Off") });
                         ui.end_row();
-                        ui.label(RichText::new("Power State").color(DIM()));
-                        ui.label(if sys.bmc.powered { "ON" } else { "OFF" });
-                        ui.label(RichText::new("Fan Mode").color(DIM()));
-                        ui.label(model::FAN_MODES[sys.bmc.fan_mode]);
+                        ui.label(RichText::new(t("Power State")).color(DIM()));
+                        ui.label(if sys.bmc.powered { t("ON") } else { t("OFF") });
+                        ui.label(RichText::new(t("Fan Mode")).color(DIM()));
+                        ui.label(t(model::FAN_MODES[sys.bmc.fan_mode]));
                         ui.end_row();
                     });
             });
@@ -1071,10 +1072,10 @@ pub fn ipmi_device(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
 /// worker thread so the window keeps drawing while the BMC answers.
 pub fn start_login(sys: &mut System, sess: &mut Session) {
     if sess.login_id.trim().is_empty() {
-        sess.status = "The Login ID cannot be empty".into();
+        sess.status = t("The Login ID cannot be empty").into();
         sess.break_icon = true;
     } else if sess.password.is_empty() {
-        sess.status = "Enter the password to connect.".into();
+        sess.status = t("Enter the password to connect.").into();
         sess.break_icon = true;
     } else if sys.demo && sess.password == "ADMIN" {
         sess.logged_in = true;
@@ -1083,11 +1084,11 @@ pub fn start_login(sys: &mut System, sess: &mut Session) {
         } else {
             "Operator".into()
         };
-        sess.status = "Activate session successful".into();
+        sess.status = t("Activate session successful").into();
         sess.break_icon = false;
     } else if sys.demo {
         sess.status =
-            "Unable to activate a session, please check ID and Password.".into();
+            t("Unable to activate a session, please check ID and Password.").into();
         sess.break_icon = true;
     } else if sess.connect_rx.is_none() {
         // A real board: open the RMCP+ session on a worker so
@@ -1098,7 +1099,7 @@ pub fn start_login(sys: &mut System, sess: &mut Session) {
         let (tx, rx) =
             std::sync::mpsc::channel::<Result<crate::LiveWelcome, String>>();
         sess.connect_rx = Some(rx);
-        sess.status = format!("Sending RMCP+ Open Session Request to {host}…");
+        sess.status = crate::tr!("Sending RMCP+ Open Session Request to {host}…", host = host);
         sess.break_icon = false;
         std::thread::Builder::new()
             .name("ipmi-session".into())
@@ -1109,14 +1110,12 @@ pub fn start_login(sys: &mut System, sess: &mut Session) {
                         &user,
                         &password,
                         crate::mechanics::DEFAULT_CIPHER_SUITE,
-                        std::time::Duration::from_secs(
-                            crate::mechanics::SHIPPED_TIMEOUT_S as u64,
-                        ),
-                        crate::mechanics::DEFAULT_RETRY,
+                        crate::mechanics::timeout(),
+                        crate::mechanics::retries(),
                     )?;
                     let device = crate::ipmi_cmds::get_device_id(&mut client)
                         .map_err(|e| {
-                            format!("logged in, but the first command (Get Device ID) failed: {e}")
+                            crate::tr!("logged in, but the first command (Get Device ID) failed: {error}", error = e)
                         })?;
                     let chassis = crate::ipmi_cmds::get_chassis_status(&mut client).ok();
                     Ok(crate::LiveWelcome {
@@ -1145,7 +1144,7 @@ pub fn sign_out(sess: &mut Session) {
     sess.kvm_launched = false;
     sess.privilege.clear();
     sess.page = crate::Page::Login;
-    sess.status = "Logout successful".into();
+    sess.status = t("Logout successful").into();
 }
 
 /// What a system shows until it is signed in: one centred card with the
@@ -1178,7 +1177,7 @@ fn connect_card(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         }
                         ui.label(RichText::new(sub).size(12.5).color(DIM()));
                         ui.add_space(4.0);
-                        let state = if busy { "Connecting…" } else { "Not connected" };
+                        let state = if busy { t("Connecting…") } else { t("Not connected") };
                         ui.label(RichText::new(state).size(12.0).color(if busy { AMBER() } else { DIM() }));
                     });
                     ui.add_space(20.0);
@@ -1189,7 +1188,7 @@ fn connect_card(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                     ui.add_enabled_ui(!busy, |ui| {
                         ui.horizontal(|ui| {
                             ui.add_space(pad);
-                            ui.add_sized([90.0, 20.0], egui::Label::new(RichText::new("Login ID").color(DIM())));
+                            ui.add_sized([90.0, 20.0], egui::Label::new(RichText::new(t("Login ID")).color(DIM())));
                             let r = ui.add(
                                 egui::TextEdit::singleline(&mut sess.login_id)
                                     .desired_width(field_w)
@@ -1200,7 +1199,7 @@ fn connect_card(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         ui.add_space(4.0);
                         ui.horizontal(|ui| {
                             ui.add_space(pad);
-                            ui.add_sized([90.0, 20.0], egui::Label::new(RichText::new("Password").color(DIM())));
+                            ui.add_sized([90.0, 20.0], egui::Label::new(RichText::new(t("Password")).color(DIM())));
                             let r = ui.add(
                                 egui::TextEdit::singleline(&mut sess.password)
                                     .password(true)
@@ -1212,18 +1211,18 @@ fn connect_card(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         ui.add_space(6.0);
                         ui.horizontal(|ui| {
                             ui.add_space(pad + 94.0);
-                            ui.checkbox(&mut sess.save_credentials, "Remember ID and password");
+                            ui.checkbox(&mut sess.save_credentials, t("Remember ID and password"));
                         });
                         ui.horizontal(|ui| {
                             ui.add_space(pad + 94.0);
-                            ui.checkbox(&mut sess.use_rakp, "Use SMC RAKP").on_hover_text(
+                            ui.checkbox(&mut sess.use_rakp, t("Use SMC RAKP")).on_hover_text(t(
                                 "Only if SMC RAKP is enabled on the BMC, otherwise the connection fails.",
-                            );
+                            ));
                         });
                     });
                     ui.add_space(18.0);
                     ui.vertical_centered(|ui| {
-                        let label = if busy { "Connecting…" } else { "Connect" };
+                        let label = if busy { t("Connecting…") } else { t("Connect") };
                         let button = egui::Button::new(RichText::new(label).strong().color(egui::Color32::WHITE))
                             .fill(SELECT())
                             .min_size(Vec2::new(field_w + 94.0, 36.0));
@@ -1236,7 +1235,7 @@ fn connect_card(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                             ui.horizontal(|ui| {
                                 ui.add_space(((ui.available_width() - 220.0) / 2.0).max(0.0));
                                 ui.spinner();
-                                ui.label(RichText::new("Waiting for the BMC to answer…").color(DIM()).size(12.0));
+                                ui.label(RichText::new(t("Waiting for the BMC to answer…")).color(DIM()).size(12.0));
                             });
                         } else if sess.break_icon && !sess.status.is_empty() {
                             ui.add_space(10.0);
@@ -1245,7 +1244,7 @@ fn connect_card(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                         if sys.demo {
                             ui.add_space(10.0);
                             ui.label(
-                                RichText::new("Sample system: sign in with ADMIN / ADMIN.")
+                                RichText::new(t("Sample system: sign in with ADMIN / ADMIN."))
                                     .color(DIM())
                                     .size(11.5),
                             );

@@ -10,6 +10,8 @@ mod ast2100_tables;
 mod aten;
 mod avica;
 mod console;
+mod i18n;
+mod selfcert;
 mod crypto;
 mod des;
 mod discover;
@@ -52,6 +54,7 @@ use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver};
 
 use eframe::egui::{self, Color32, Rect, RichText, Stroke, Vec2};
+use i18n::t;
 use model::{Group, System};
 use theme::*;
 
@@ -95,17 +98,17 @@ impl Page {
     }
     pub fn name(&self) -> &'static str {
         match self {
-            Page::Login => "Login",
-            Page::System => "System",
-            Page::Maintenance => "Maintenance",
-            Page::EventLog => "Event Log",
-            Page::Sensors => "Sensors",
-            Page::IpmiDevice => "IPMI Device",
-            Page::BmcSetting => "BMC Setting",
-            Page::Users => "Users",
-            Page::TextConsole => "Text Console",
-            Page::KvmConsole => "KVM Console",
-            Page::VirtualMedia => "Virtual Media",
+            Page::Login => t("Login"),
+            Page::System => t("System"),
+            Page::Maintenance => t("Maintenance"),
+            Page::EventLog => t("Event Log"),
+            Page::Sensors => t("Sensors"),
+            Page::IpmiDevice => t("IPMI Device"),
+            Page::BmcSetting => t("BMC Setting"),
+            Page::Users => t("Users"),
+            Page::TextConsole => t("Text Console"),
+            Page::KvmConsole => t("KVM Console"),
+            Page::VirtualMedia => t("Virtual Media"),
         }
     }
 }
@@ -455,6 +458,11 @@ const MENUS: &[(&str, &[MenuItemDef])] = &[
             ("appearance-system", "Use System Appearance", None),
             ("appearance-light", "Light Appearance", None),
             ("appearance-dark", "Dark Appearance", None),
+            ("-", "", None),
+            ("lang-en", "English", None),
+            ("lang-ja", "日本語", None),
+            ("lang-zh-Hans", "简体中文", None),
+            ("lang-el", "Ελληνικά", None),
         ],
     ),
     (
@@ -498,25 +506,25 @@ fn about_contents(ui: &mut egui::Ui) {
         }
         ui.add_space(6.0);
         ui.label(RichText::new(APP_NAME).size(18.0).strong());
-        ui.label(RichText::new(format!("Version {APP_VERSION}")).color(DIM()));
+        ui.label(RichText::new(tr!("Version {version}", version = APP_VERSION)).color(DIM()));
         ui.add_space(8.0);
-        ui.label("Manage Supermicro server BMCs: power, sensors, event log, remote console, virtual media, settings and firmware.");
+        ui.label(t("Manage Supermicro server BMCs: power, sensors, event log, remote console, virtual media, settings and firmware."));
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             // centre the "Made by … · agency" line
-            let text = format!("Made by {APP_AUTHOR} · {APP_MAKER}");
+            let text = format!("{}{APP_MAKER}", tr!("Made by {author} · ", author = APP_AUTHOR));
             let w = ui.fonts(|f| f.layout_no_wrap(text, egui::FontId::proportional(14.0), Color32::WHITE).size().x);
             ui.add_space(((ui.available_width() - w) / 2.0).max(0.0));
             ui.spacing_mut().item_spacing.x = 0.0;
-            ui.label(format!("Made by {APP_AUTHOR} · "));
+            ui.label(tr!("Made by {author} · ", author = APP_AUTHOR));
             link(ui, APP_MAKER, APP_MAKER_URL);
         });
-        ui.label(RichText::new(format!("© 2026 {APP_AUTHOR}. Released under the MIT License.")).color(DIM()).size(11.5));
+        ui.label(RichText::new(tr!("© 2026 {author}. Released under the MIT License.", author = APP_AUTHOR)).color(DIM()).size(11.5));
         ui.add_space(6.0);
-        link(ui, "Source code and documentation", APP_REPO);
+        link(ui, t("Source code and documentation"), APP_REPO);
         ui.add_space(4.0);
         ui.label(
-            RichText::new("Not affiliated with or endorsed by Super Micro Computer, Inc.")
+            RichText::new(t("Not affiliated with or endorsed by Super Micro Computer, Inc."))
                 .color(DIM())
                 .size(11.0),
         );
@@ -526,13 +534,13 @@ fn about_contents(ui: &mut egui::Ui) {
 /// Help → BMC Studio Help: the first steps, and where to read more.
 fn help_contents(ui: &mut egui::Ui) {
     ui.set_width(420.0);
-    ui.label(RichText::new("Getting started").size(15.0).strong());
+    ui.label(RichText::new(t("Getting started")).size(15.0).strong());
     ui.add_space(4.0);
     for (n, text) in [
-        "Add a system with + (or File → New System…), or use Discover devices to find BMCs on your network.",
-        "Double-click the system in the sidebar and sign in with the BMC's user name and password.",
-        "Pick a page at the top: sensors, event log, remote console, maintenance and more.",
-        "Group systems in the sidebar to watch many servers at once.",
+        t("Add a system with + (or File → New System…), or use Discover devices to find BMCs on your network."),
+        t("Double-click the system in the sidebar and sign in with the BMC's user name and password."),
+        t("Pick a page at the top: sensors, event log, remote console, maintenance and more."),
+        t("Group systems in the sidebar to watch many servers at once."),
     ]
     .iter()
     .enumerate()
@@ -543,18 +551,38 @@ fn help_contents(ui: &mut egui::Ui) {
         });
     }
     ui.add_space(8.0);
-    ui.label(RichText::new("Good to know").size(15.0).strong());
+    ui.label(RichText::new(t("Good to know")).size(15.0).strong());
     ui.add_space(4.0);
-    ui.label("• Passwords are kept in the system keychain, never in plain files.");
-    ui.label("• The BMC needs UDP port 623 (IPMI) and HTTPS (443) reachable from this computer.");
-    ui.label("• BIOS updates over the network need Supermicro's SFT-OOB-LIC licence (Maintenance → License).");
-    ui.label("• The bmcstudio command-line tool does the same jobs from a terminal: bmcstudio --help.");
+    ui.label(t("• Passwords are kept in the system keychain, never in plain files."));
+    ui.label(t("• The BMC needs UDP port 623 (IPMI) and HTTPS (443) reachable from this computer."));
+    ui.label(t("• BIOS updates over the network need Supermicro's SFT-OOB-LIC licence (Maintenance → License)."));
+    ui.label(t("• The bmcstudio command-line tool does the same jobs from a terminal: bmcstudio --help."));
     ui.add_space(8.0);
     ui.horizontal(|ui| {
-        link(ui, "Documentation", format!("{APP_REPO}#readme"));
+        link(ui, t("Documentation"), format!("{APP_REPO}#readme"));
         ui.label(RichText::new("·").color(DIM()));
-        link(ui, "Report a problem", format!("{APP_REPO}/issues"));
+        link(ui, t("Report a problem"), format!("{APP_REPO}/issues"));
     });
+}
+
+/// Group management's power buttons, shown in the chosen language.
+fn power_label(label: &str) -> &'static str {
+    match label {
+        "Power ON" => t("Power ON"),
+        "Power Off" => t("Power Off"),
+        "Reset" => t("Reset"),
+        _ => t("Power Cycle"),
+    }
+}
+
+/// A menu item's text in the chosen language. Languages are listed in
+/// their own names, with a tick on the one in use.
+pub fn menu_label(id: &str, label: &'static str) -> String {
+    match id.strip_prefix("lang-").and_then(i18n::Lang::from_code) {
+        Some(lang) if lang == i18n::current() => format!("✓ {label}"),
+        Some(_) => label.to_string(),
+        None => t(label).to_string(),
+    }
 }
 
 fn key_label(key: Option<char>) -> String {
@@ -690,8 +718,9 @@ pub struct App {
     ng_name: String,
     ng_desc: String,
     timeout_open: bool,
-    timeout_secs: String,
-    retries: String,
+    /// Configure → Timeout, being edited (applied on Save).
+    timeout_secs: u32,
+    retries: u32,
     security_open: bool,
     auto_detect: bool,
     protocol_idx: usize,
@@ -702,11 +731,18 @@ pub struct App {
     discover_open: bool,
     disc_from: String,
     disc_to: String,
-    disc_mask: String,
     disc_results: Vec<discover::Found>,
     disc_running: bool,
-    disc_progress: (usize, usize),
+    /// Addresses asked, out of how many, and the last one asked.
+    disc_progress: (usize, usize, String),
     disc_rx: Option<Receiver<discover::Msg>>,
+    disc_stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    /// How long the last scan took (shown when it ends).
+    disc_took: Option<std::time::Duration>,
+    disc_error: String,
+    disc_started: Option<std::time::Instant>,
+    /// The last scan was stopped by hand (after this many addresses).
+    disc_stopped: Option<usize>,
     // group management
     show_group_management: bool,
     gm_tab: usize,
@@ -760,6 +796,32 @@ mod delete_tests {
 }
 
 /// Drops the deleted sample systems from a fresh list and from its groups.
+/// Whether the built-in sample boards are shown: only for screenshots and
+/// when `IPMI_DEMO=1` is set, so a release starts with an empty list.
+fn demo_enabled(shooting: bool) -> bool {
+    match std::env::var("IPMI_DEMO").ok().as_deref() {
+        Some("0") => false,
+        Some(_) => true,
+        None => shooting,
+    }
+}
+
+/// The systems and groups to start from, before the saved ones are added.
+fn starting_systems(demo: bool, removed: &[String]) -> (Vec<System>, Vec<model::Group>) {
+    if !demo {
+        let all = model::Group {
+            name: "IPMI Domain".into(),
+            description: "All managed systems".into(),
+            members: Vec::new(),
+        };
+        return (Vec::new(), vec![all]);
+    }
+    let mut systems = model::sample_systems();
+    let mut groups = model::sample_groups(&systems);
+    drop_removed(&mut systems, &mut groups, removed);
+    (systems, groups)
+}
+
 fn drop_removed(systems: &mut Vec<System>, groups: &mut [model::Group], removed: &[String]) {
     let gone: Vec<u32> = systems
         .iter()
@@ -807,6 +869,15 @@ fn groups_to_save(systems: &[System], groups: &[model::Group]) -> Vec<crate::sto
 impl App {
     fn new(cc: &eframe::CreationContext<'_>, shot_path: Option<PathBuf>) -> Self {
         let shooting = shot_path.is_some();
+        // The interface language: IPMI_LANG (en, ja, zh-Hans) if set, else
+        // the one chosen in View, else the computer's (English for screenshots).
+        let lang = std::env::var("IPMI_LANG")
+            .ok()
+            .and_then(|c| i18n::Lang::from_code(&c))
+            .or_else(|| if shooting { Some(i18n::Lang::English) } else { None })
+            .or_else(|| crate::store::load_cache("language").and_then(|c| i18n::Lang::from_code(&c)))
+            .unwrap_or_else(i18n::Lang::from_system);
+        i18n::set(lang);
         theme::install(&cc.egui_ctx);
         // A heartbeat: open sessions are kept alive and their power state
         // read when a frame runs, and macOS does not always deliver the
@@ -818,12 +889,19 @@ impl App {
                 ctx.request_repaint();
             });
         }
-        let mut systems = model::sample_systems();
-        let mut groups = model::sample_groups(&systems);
         // Systems added in earlier runs (not in screenshot mode, so that
         // picture stays the same on every computer).
         let removed_samples = if shot_path.is_none() { load_removed_samples() } else { Vec::new() };
-        drop_removed(&mut systems, &mut groups, &removed_samples);
+        // Configure → Timeout, as saved last time.
+        if shot_path.is_none() {
+            if let Some((t, r)) = crate::store::load_cache("timeout").and_then(|v| {
+                let mut w = v.split_whitespace().map(|x| x.parse::<u32>());
+                Some((w.next()?.ok()?, w.next()?.ok()?))
+            }) {
+                crate::mechanics::set_timeout(t, r);
+            }
+        }
+        let (mut systems, mut groups) = starting_systems(demo_enabled(shooting), &removed_samples);
         if shot_path.is_none() {
             for s in crate::store::load() {
                 if systems.iter().any(|x| x.name == s.name) {
@@ -865,8 +943,8 @@ impl App {
             ng_name: String::new(),
             ng_desc: String::new(),
             timeout_open: false,
-            timeout_secs: "5".into(),
-            retries: crate::mechanics::DEFAULT_RETRY.to_string(),
+            timeout_secs: crate::mechanics::timeout_secs(),
+            retries: crate::mechanics::retries(),
             security_open: false,
             auto_detect: true,
             protocol_idx: 2,
@@ -874,13 +952,17 @@ impl App {
             about_open: false,
             help_open: false,
             discover_open: false,
-            disc_from: "10.147.160.1".into(),
-            disc_to: "10.147.160.254".into(),
-            disc_mask: "255.255.255.0".into(),
+            disc_from: String::new(),
+            disc_to: String::new(),
             disc_results: Vec::new(),
             disc_running: false,
-            disc_progress: (0, 0),
+            disc_progress: (0, 0, String::new()),
             disc_rx: None,
+            disc_stop: Default::default(),
+            disc_took: None,
+            disc_error: String::new(),
+            disc_started: None,
+            disc_stopped: None,
             show_group_management: false,
             gm_tab: 0,
             gm_group: String::new(),
@@ -955,7 +1037,7 @@ impl App {
             crate::store::forget_password(&sys.ip, &sys.user);
         }
         self.save_systems();
-        self.status = format!("{} was deleted", sys.name);
+        self.status = tr!("{name} was deleted", name = sys.name);
     }
 
     /// Writes the hand-added systems to the settings folder.
@@ -975,7 +1057,7 @@ impl App {
             })
             .collect();
         if let Err(e) = crate::store::save(&list) {
-            self.status = format!("Could not save the system list: {e}");
+            self.status = tr!("Could not save the system list: {e}", e = e);
         }
     }
 
@@ -989,7 +1071,7 @@ impl App {
             self.groups.get(g).map(|x| x.members.clone()).unwrap_or_default()
         };
         self.gm_group = self.groups.get(g).map(|x| x.name.clone()).unwrap_or_default();
-        self.gm_status = format!("{} system(s) selected", self.gm_selected.len());
+        self.gm_status = tr!("{count} system(s) selected", count = self.gm_selected.len());
         self.show_group_management = true;
     }
 
@@ -1000,7 +1082,7 @@ impl App {
     fn open_session(&mut self, id: u32) {
         if !self.open.contains(&id) {
             if self.open.len() >= 20 {
-                self.status = "Too many sessions opened!".into();
+                self.status = t("Too many sessions opened!").into();
                 return;
             }
             self.open.push(id);
@@ -1032,7 +1114,7 @@ impl App {
             self.active = self.open.last().copied();
         }
         if let Some(sys) = self.system(id) {
-            self.status = format!("Session for {} was closed", sys.name);
+            self.status = tr!("Session for {name} was closed", name = sys.name);
         }
     }
 
@@ -1063,8 +1145,8 @@ impl App {
                     crate::live::start_action(
                         &self.systems[idx],
                         sess,
-                        "Chassis Control",
-                        "Chassis Control failed",
+                        t("Chassis Control"),
+                        t("Chassis Control failed"),
                         Box::new(move |sys, sess| crate::live::power(sys, sess, action)),
                     );
                     self.status = sess.status.clone();
@@ -1089,13 +1171,13 @@ impl App {
             _ => {}
         }
         let msg = match verb {
-            "power-up" => "power-up command was sent",
-            "power-cycle" => "power-cycle command was sent",
-            "power-down" => "power-down command was sent",
-            "reset" => "reset command was sent",
-            "graceful shutdown" => "graceful shutdown command was sent",
-            "BMC warm reset" => "BMC warm reset requested, session will be terminated",
-            _ => "BMC cold reset requested, session will be terminated",
+            "power-up" => t("power-up command was sent"),
+            "power-cycle" => t("power-cycle command was sent"),
+            "power-down" => t("power-down command was sent"),
+            "reset" => t("reset command was sent"),
+            "graceful shutdown" => t("graceful shutdown command was sent"),
+            "BMC warm reset" => t("BMC warm reset requested, session will be terminated"),
+            _ => t("BMC cold reset requested, session will be terminated"),
         };
         if let Some(sess) = self.sessions.get_mut(&id) {
             sess.status = msg.to_string();
@@ -1122,12 +1204,11 @@ impl App {
                 self.ng_name.clear();
                 self.ng_desc.clear();
             }
-            "discover" => self.discover_open = true,
+            "discover" => self.open_discovery(),
             "traps" => self.trap_open = true,
             "reload" => {
-                let mut systems = model::sample_systems();
-                let mut groups = model::sample_groups(&systems);
-                drop_removed(&mut systems, &mut groups, &self.removed_samples);
+                let (mut systems, mut groups) =
+                    starting_systems(demo_enabled(self.shot_path.is_some()), &self.removed_samples);
                 for s in crate::store::load() {
                     if systems.iter().any(|x| x.name == s.name) {
                         continue;
@@ -1141,10 +1222,10 @@ impl App {
                 apply_saved_groups(&systems, &mut groups);
                 self.groups = groups;
                 self.systems = systems;
-                self.status = "Reload configuration done".into();
+                self.status = t("Reload configuration done").into();
             }
             "save" => {
-                self.status = "Save configuration successfully".into();
+                self.status = t("Save configuration successfully").into();
                 self.save_systems();
             }
             "modify-system" => {
@@ -1159,7 +1240,7 @@ impl App {
                     }
                     self.new_system_open = true;
                 } else {
-                    self.status = "Select a system in the sidebar first".into();
+                    self.status = t("Select a system in the sidebar first").into();
                 }
             }
             "modify-group" => match self.selected_group.filter(|g| *g > 0 && *g < self.groups.len()) {
@@ -1169,24 +1250,24 @@ impl App {
                     self.ng_edit = Some(g);
                     self.new_group_open = true;
                 }
-                None => self.status = "Select one of your groups first (IPMI Domain holds every system and can't be changed)".into(),
+                None => self.status = t("Select one of your groups first (IPMI Domain holds every system and can't be changed)").into(),
             },
             "delete-system" => {
                 if let Some(id) = self.selected.or(self.active) {
                     self.delete_confirm = Some(id);
                 } else {
-                    self.status = "Select a system in the list first".into();
+                    self.status = t("Select a system in the list first").into();
                 }
             }
             "delete-group" => match self.selected_group.filter(|g| *g > 0 && *g < self.groups.len()) {
                 Some(g) => self.group_delete_confirm = Some(g),
-                None => self.status = "Select one of your groups first (IPMI Domain holds every system and can't be deleted)".into(),
+                None => self.status = t("Select one of your groups first (IPMI Domain holds every system and can't be deleted)").into(),
             },
             "disjoin" => {
                 if let (Some(g), Some(id)) = (self.selected_group, self.selected) {
                     if g > 0 {
                         self.groups[g].members.retain(|m| *m != id);
-                        self.status = "System removed from the group".into();
+                        self.status = t("System removed from the group").into();
                     }
                 }
             }
@@ -1196,10 +1277,10 @@ impl App {
                         model::jitter_now(&mut self.systems[idx].bmc);
                     }
                 }
-                self.status = "Refresh done".into();
+                self.status = t("Refresh done").into();
             }
             "security" => self.security_open = true,
-            "timeout" | "settings" => self.timeout_open = true,
+            "timeout" | "settings" => self.open_timeout(),
             "close-session" => {
                 if let Some(id) = self.active {
                     self.close_session(id);
@@ -1224,6 +1305,20 @@ impl App {
             "docs" => ctx.open_url(egui::OpenUrl::new_tab(format!("{APP_REPO}#readme"))),
             "issues" => ctx.open_url(egui::OpenUrl::new_tab(format!("{APP_REPO}/issues"))),
             "quit" => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+            other if other.starts_with("lang-") => {
+                if let Some(lang) = i18n::Lang::from_code(&other["lang-".len()..]) {
+                    i18n::set(lang);
+                    if self.shot_path.is_none() {
+                        crate::store::save_cache("language", lang.code());
+                    }
+                    theme::install_fonts(ctx);
+                    #[cfg(target_os = "macos")]
+                    if self.native_menu.is_some() {
+                        self.native_menu = native_menu::NativeMenu::install(ctx, MENUS, APP_VERSION, APP_AUTHOR, APP_MAKER);
+                    }
+                    self.status = t("Language changed").to_string();
+                }
+            }
             other => {
                 if let Some(g) = other.strip_prefix("join-").and_then(|n| n.parse::<usize>().ok()) {
                     self.join_group(g);
@@ -1238,13 +1333,13 @@ impl App {
         }
         match self.selected {
             Some(id) if self.groups[g].members.contains(&id) => {
-                self.status = "That system is already in the group".into();
+                self.status = t("That system is already in the group").into();
             }
             Some(id) => {
                 self.groups[g].members.push(id);
-                self.status = format!("System joined {}", self.groups[g].name);
+                self.status = tr!("System joined {group}", group = self.groups[g].name);
             }
-            None => self.status = "Select a system in the sidebar first".into(),
+            None => self.status = t("Select a system in the sidebar first").into(),
         }
     }
 
@@ -1257,7 +1352,7 @@ impl App {
         egui::menu::bar(ui, |ui| {
             ui.spacing_mut().button_padding = Vec2::new(8.0, 3.0);
             for (title, items) in MENUS {
-                ui.menu_button(*title, |ui| {
+                ui.menu_button(t(title), |ui| {
                     crate::theme::menu_style(ui);
                     for &(id, label, key) in items.iter() {
                         if id == "-" {
@@ -1265,10 +1360,10 @@ impl App {
                             continue;
                         }
                         if id == "join" {
-                            ui.menu_button(label, |ui| {
+                            ui.menu_button(t(label), |ui| {
                                 crate::theme::menu_style(ui);
                                 if groups.is_empty() {
-                                    ui.label(RichText::new("No groups yet").color(DIM()));
+                                    ui.label(RichText::new(t("No groups yet")).color(DIM()));
                                 }
                                 for (g, name) in &groups {
                                     if ui.button(name).clicked() {
@@ -1279,7 +1374,7 @@ impl App {
                             });
                             continue;
                         }
-                        let b = egui::Button::new(label).shortcut_text(key_label(key));
+                        let b = egui::Button::new(menu_label(id, label)).shortcut_text(key_label(key));
                         if ui.add(b).clicked() {
                             action = Some(id.to_string());
                             ui.close_menu();
@@ -1298,7 +1393,7 @@ impl App {
     /// its state underneath in small grey text.
     fn window_title(&mut self, ui: &mut egui::Ui) {
         let (title, sub, dot): (String, String, Option<Color32>) = if self.show_group_management {
-            ("Group Management".into(), self.gm_group.clone(), None)
+            (t("Group Management").into(), self.gm_group.clone(), None)
         } else if let Some(id) = self.active {
             let s = self.sessions.get(&id);
             let logged = s.map(|s| s.logged_in).unwrap_or(false);
@@ -1307,22 +1402,22 @@ impl App {
                 Some(sys) => {
                     let (state, colour) = if logged {
                         if sys.bmc.powered {
-                            ("Connected · power on", GREEN())
+                            (t("Connected · power on"), GREEN())
                         } else {
-                            ("Connected · power off", RED())
+                            (t("Connected · power off"), RED())
                         }
                     } else if busy {
-                        ("Connecting…", AMBER())
+                        (t("Connecting…"), AMBER())
                     } else {
-                        ("Not signed in", theme::TRACK())
+                        (t("Not signed in"), theme::TRACK())
                     };
-                    let demo = if sys.demo { " · sample data" } else { "" };
+                    let demo = if sys.demo { tr!(" · {what}", what = t("sample data")) } else { String::new() };
                     (sys.name.clone(), format!("{}  ·  {state}{demo}", sys.ip), Some(colour))
                 }
                 None => (APP_NAME.to_string(), String::new(), None),
             }
         } else {
-            (APP_NAME.to_string(), "No system open".into(), None)
+            (APP_NAME.to_string(), t("No system open").into(), None)
         };
         ui.vertical(|ui| {
             ui.spacing_mut().item_spacing.y = 0.0;
@@ -1348,32 +1443,32 @@ impl App {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
             if self.show_group_management {
-                if ui.button("Done").on_hover_text("Back to the system").clicked() {
+                if ui.button(t("Done")).on_hover_text(t("Back to the system")).clicked() {
                     self.show_group_management = false;
                 }
                 separator(ui);
             }
-            if button(ui, I::Plus, "Add a system", false, true).clicked() {
+            if button(ui, I::Plus, t("Add a system"), false, true).clicked() {
                 action = Some("new-system");
             }
-            if button(ui, I::Search, "Discover IPMI devices on the network", false, true).clicked() {
+            if button(ui, I::Search, t("Discover IPMI devices on the network"), false, true).clicked() {
                 action = Some("discover");
             }
-            if button(ui, I::List, "Server / group management", self.show_group_management, true).clicked() {
+            if button(ui, I::List, t("Server / group management"), self.show_group_management, true).clicked() {
                 action = Some("group-mgmt");
             }
             separator(ui);
-            if button(ui, I::Refresh, "Refresh", false, self.active.is_some()).clicked() {
+            if button(ui, I::Refresh, t("Refresh"), false, self.active.is_some()).clicked() {
                 action = Some("refresh");
             }
-            if button(ui, I::Close, "Close this session", false, self.active.is_some()).clicked() {
+            if button(ui, I::Close, t("Close this session"), false, self.active.is_some()).clicked() {
                 action = Some("close-session");
             }
             separator(ui);
-            if button(ui, I::Info, "About BMC Studio", false, true).clicked() {
+            if button(ui, I::Info, t("About BMC Studio"), false, true).clicked() {
                 action = Some("about");
             }
-            let tip = if theme::is_dark() { "Switch to light appearance" } else { "Switch to dark appearance" };
+            let tip = if theme::is_dark() { t("Switch to light appearance") } else { t("Switch to dark appearance") };
             if button(ui, I::Appearance, tip, false, true).clicked() {
                 action = Some("appearance-toggle");
             }
@@ -1409,7 +1504,7 @@ impl App {
         // Search box.
         ui.add(
             egui::TextEdit::singleline(&mut self.filter)
-                .hint_text(RichText::new("Search systems").color(theme::NAV_DIM()))
+                .hint_text(RichText::new(t("Search systems")).color(theme::NAV_DIM()))
                 .desired_width(ui.available_width())
                 .margin(egui::Margin::symmetric(10.0, 6.0))
                 .font(egui::FontId::proportional(12.5)),
@@ -1420,9 +1515,9 @@ impl App {
             ui.label(RichText::new(text).size(11.5).family(theme::semibold()).color(theme::NAV_DIM()));
         };
         ui.horizontal(|ui| {
-            heading(ui, "Systems");
+            heading(ui, t("Systems"));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if crate::icons::button(ui, crate::icons::Icon::Plus, "Add a system", false, true).clicked()
+                if crate::icons::button(ui, crate::icons::Icon::Plus, t("Add a system"), false, true).clicked()
                 {
                     self.new_system_open = true;
                     self.ns_name.clear();
@@ -1430,14 +1525,14 @@ impl App {
                     self.ns_desc.clear();
                 }
                 let can_delete = self.selected.is_some_and(|id| self.system(id).is_some());
-                if crate::icons::button(ui, crate::icons::Icon::Minus, "Delete the selected system", false, can_delete)
+                if crate::icons::button(ui, crate::icons::Icon::Minus, t("Delete the selected system"), false, can_delete)
                     .clicked()
                 {
                     self.delete_confirm = self.selected;
                 }
-                if crate::icons::button(ui, crate::icons::Icon::Refresh, "Refresh", false, true).clicked()
+                if crate::icons::button(ui, crate::icons::Icon::Refresh, t("Refresh"), false, true).clicked()
                 {
-                    self.status = "Refresh done".into();
+                    self.status = t("Refresh done").into();
                 }
             });
         });
@@ -1449,12 +1544,12 @@ impl App {
         if let Some((name, count)) = narrowed {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new(format!("In group {name} ({count})"))
+                    RichText::new(tr!("In group {name} ({count})", name = name, count = count))
                         .size(11.5)
                         .color(theme::NAV_DIM()),
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if theme::ghost_button(ui, RichText::new("Show all").size(11.5).color(theme::NAV_TEXT())).clicked()
+                    if theme::ghost_button(ui, RichText::new(t("Show all")).size(11.5).color(theme::NAV_TEXT())).clicked()
                     {
                         self.selected_group = Some(0);
                     }
@@ -1462,7 +1557,7 @@ impl App {
             });
             if count == 0 {
                 ui.label(
-                    RichText::new("No systems in this group yet. Select one under Show all, then Edit → Join Group.")
+                    RichText::new(t("No systems in this group yet. Select one under Show all, then Edit → Join Group."))
                         .size(11.5)
                         .color(theme::NAV_DIM()),
                 );
@@ -1543,7 +1638,7 @@ impl App {
                         egui::FontId::proportional(11.0),
                         theme::NAV_DIM(),
                     );
-                    let resp = resp.on_hover_text("Double-click to open · right-click for more");
+                    let resp = resp.on_hover_text(t("Double-click to open · right-click for more"));
                     if resp.clicked() || resp.secondary_clicked() {
                         self.selected = Some(id);
                     }
@@ -1560,12 +1655,12 @@ impl App {
                             self.open_session(id);
                             ui.close_menu();
                         }
-                        if opened && ui.button("Close Session").clicked() {
+                        if opened && ui.button(t("Close Session")).clicked() {
                             self.close_session(id);
                             ui.close_menu();
                         }
                         ui.separator();
-                        if ui.button("Modify System…").clicked() {
+                        if ui.button(t("Modify System…")).clicked() {
                             self.selected = Some(id);
                             ui.close_menu();
                             self.run_action("modify-system", ui.ctx());
@@ -1575,14 +1670,14 @@ impl App {
                             .filter(|g| *g > 0)
                             .and_then(|g| self.groups.get(g).map(|x| x.name.clone()));
                         if let Some(gname) = in_group {
-                            if ui.button(format!("Remove from {gname}")).clicked() {
+                            if ui.button(tr!("Remove from {gname}", gname = gname)).clicked() {
                                 self.selected = Some(id);
                                 ui.close_menu();
                                 self.run_action("disjoin", ui.ctx());
                             }
                         }
                         ui.separator();
-                        if ui.button("Delete System…").clicked() {
+                        if ui.button(t("Delete System…")).clicked() {
                             self.selected = Some(id);
                             self.delete_confirm = Some(id);
                             ui.close_menu();
@@ -1594,9 +1689,9 @@ impl App {
 
         ui.add_space(14.0);
         ui.horizontal(|ui| {
-            heading(ui, "Groups");
+            heading(ui, t("Groups"));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if crate::icons::button(ui, crate::icons::Icon::Plus, "New group", false, true).clicked()
+                if crate::icons::button(ui, crate::icons::Icon::Plus, t("New group"), false, true).clicked()
                 {
                     self.new_group_open = true;
                     self.ng_edit = None;
@@ -1648,7 +1743,7 @@ impl App {
                         egui::FontId::proportional(11.5),
                         theme::NAV_DIM(),
                     );
-                    let resp = resp.on_hover_text("Double-click for Group Management · right-click for more");
+                    let resp = resp.on_hover_text(t("Double-click for Group Management · right-click for more"));
                     // Only a left click selects: selecting filters the list
                     // above, the row moves, and a right-click menu opened in
                     // the same frame would lose its row and not show.
@@ -1660,18 +1755,18 @@ impl App {
                     }
                     resp.context_menu(|ui| {
                         theme::menu_style(ui);
-                        if ui.button("Group Management…").clicked() {
+                        if ui.button(t("Group Management…")).clicked() {
                             ui.close_menu();
                             self.open_group_management(Some(i));
                         }
                         if i > 0 {
                             ui.separator();
-                            if ui.button("Edit Group…").clicked() {
+                            if ui.button(t("Edit Group…")).clicked() {
                                 self.selected_group = Some(i);
                                 ui.close_menu();
                                 self.run_action("modify-group", ui.ctx());
                             }
-                            if ui.button("Delete Group…").clicked() {
+                            if ui.button(t("Delete Group…")).clicked() {
                                 self.selected_group = Some(i);
                                 self.group_delete_confirm = Some(i);
                                 ui.close_menu();
@@ -1695,7 +1790,7 @@ impl App {
             match crate::store::save_groups(&list) {
                 Ok(()) => self.groups_saved = text,
                 Err(e) => {
-                    self.status = format!("Could not save the groups: {e}");
+                    self.status = tr!("Could not save the groups: {e}", e = e);
                     self.groups_saved = text;
                 }
             }
@@ -1739,7 +1834,7 @@ impl App {
             );
             let x = ui
                 .interact(x_rect, ui.id().with(("session-tab-close", id)), egui::Sense::click())
-                .on_hover_text("Close session");
+                .on_hover_text(t("Close session"));
             let hovered = ui.rect_contains_pointer(rect);
             let p = ui.painter();
             if selected {
@@ -1793,11 +1888,11 @@ impl App {
             }
             resp.context_menu(|ui| {
                 theme::menu_style(ui);
-                if ui.button("Close Session").clicked() {
+                if ui.button(t("Close Session")).clicked() {
                     close = Some(id);
                     ui.close_menu();
                 }
-                if tabs.len() > 1 && ui.button("Close Other Sessions").clicked() {
+                if tabs.len() > 1 && ui.button(t("Close Other Sessions")).clicked() {
                     close_others = Some(id);
                     ui.close_menu();
                 }
@@ -1845,7 +1940,7 @@ impl App {
                                 ui.label(RichText::new(APP_NAME).size(28.0).strong().color(TEXT()));
                                 ui.add_space(2.0);
                                 ui.label(
-                                    RichText::new("Monitor and control your servers over IPMI 2.0 / 1.5 LAN")
+                                    RichText::new(t("Monitor and control your servers over IPMI 2.0 / 1.5 LAN"))
                                         .size(14.0)
                                         .color(DIM()),
                                 );
@@ -1855,7 +1950,7 @@ impl App {
                                     ui.add_space(((ui.available_width() - w) / 2.0).max(0.0));
                                     if ui
                                         .add(
-                                            egui::Button::new(RichText::new("+  Add a system").color(Color32::WHITE).strong())
+                                            egui::Button::new(RichText::new(t("+  Add a system")).color(Color32::WHITE).strong())
                                                 .fill(SELECT())
                                                 .min_size(Vec2::new(150.0, 34.0)),
                                         )
@@ -1867,15 +1962,19 @@ impl App {
                                         self.ns_desc.clear();
                                     }
                                     if ui
-                                        .add(egui::Button::new("Discover devices").min_size(Vec2::new(150.0, 34.0)))
+                                        .add(egui::Button::new(t("Discover devices")).min_size(Vec2::new(150.0, 34.0)))
                                         .clicked()
                                     {
-                                        self.discover_open = true;
+                                        self.open_discovery();
                                     }
                                 });
                                 ui.add_space(18.0);
                                 ui.label(
-                                    RichText::new("Or double-click a system in the sidebar to open it.")
+                                    RichText::new(if self.systems.is_empty() {
+                                        "Add one by its address, or let Discover find the BMCs on your network."
+                                    } else {
+                                        "Or double-click a system in the sidebar to open it."
+                                    })
                                         .color(DIM())
                                         .size(12.5),
                                 );
@@ -1941,7 +2040,7 @@ impl App {
                         .show(ui, |ui| {
                             ui.set_width(ui.available_width());
                             ui.label(
-                                egui::RichText::new("⚠  BMC firmware is being written. Power, resets and settings are locked until it has finished. Do not power off the server or unplug it.")
+                                egui::RichText::new(t("⚠  BMC firmware is being written. Power, resets and settings are locked until it has finished. Do not power off the server or unplug it."))
                                     .color(theme::AMBER()),
                             );
                         });
@@ -1971,7 +2070,7 @@ impl App {
         let mut prompt_done: Option<(String, bool)> = None;
         if let Some(sess) = self.sessions.get_mut(&id) {
             if let Some(p) = sess.pending_power.clone() {
-                egui::Window::new("Request Confirmation")
+                egui::Window::new(t("Request Confirmation"))
                     .collapsible(false)
                     .resizable(false)
                     .pivot(egui::Align2::CENTER_CENTER)
@@ -1981,10 +2080,10 @@ impl App {
                         ui.label(&p.confirm);
                         ui.add_space(8.0);
                         ui.horizontal(|ui| {
-                            if ui.button("OK").clicked() {
+                            if ui.button(t("OK")).clicked() {
                                 prompt_done = Some((p.verb.clone(), true));
                             }
-                            if ui.button("Cancel").clicked() {
+                            if ui.button(t("Cancel")).clicked() {
                                 prompt_done = Some((String::new(), false));
                             }
                         });
@@ -2007,7 +2106,7 @@ impl App {
         let mut save_user = false;
         if let Some(sess) = self.sessions.get_mut(&id) {
             if sess.new_user_open {
-                egui::Window::new("User Account")
+                egui::Window::new(t("User Account"))
                     .collapsible(false)
                     .resizable(false)
                     .pivot(egui::Align2::CENTER_CENTER)
@@ -2016,12 +2115,12 @@ impl App {
                     .show(ui.ctx(), |ui| {
                         ui.add_sized(
                             [150.0, 18.0],
-                            egui::Label::new(RichText::new("User Name").color(DIM())),
+                            egui::Label::new(RichText::new(t("User Name")).color(DIM())),
                         );
                         ui.add(egui::TextEdit::singleline(&mut sess.new_user_name).desired_width(200.0));
                         ui.add_sized(
                             [150.0, 18.0],
-                            egui::Label::new(RichText::new("New Password").color(DIM())),
+                            egui::Label::new(RichText::new(t("New Password")).color(DIM())),
                         );
                         ui.add(
                             egui::TextEdit::singleline(&mut sess.new_user_password)
@@ -2030,7 +2129,7 @@ impl App {
                         );
                         ui.add_sized(
                             [150.0, 18.0],
-                            egui::Label::new(RichText::new("Password Confirm").color(DIM())),
+                            egui::Label::new(RichText::new(t("Password Confirm")).color(DIM())),
                         );
                         ui.add(
                             egui::TextEdit::singleline(&mut sess.new_user_confirm)
@@ -2039,7 +2138,7 @@ impl App {
                         );
                         ui.add_sized(
                             [150.0, 18.0],
-                            egui::Label::new(RichText::new("New Privilege").color(DIM())),
+                            egui::Label::new(RichText::new(t("New Privilege")).color(DIM())),
                         );
                         egui::ComboBox::from_id_salt("newpriv")
                             .width(150.0)
@@ -2050,13 +2149,13 @@ impl App {
                                     ui.selectable_value(&mut sess.new_user_priv, i, *p);
                                 }
                             });
-                        ui.checkbox(&mut sess.new_user_sol, "SOL Enable/Disable");
+                        ui.checkbox(&mut sess.new_user_sol, t("SOL Enable/Disable"));
                         ui.add_space(6.0);
                         ui.horizontal(|ui| {
-                            if ui.button("OK").clicked() {
+                            if ui.button(t("OK")).clicked() {
                                 save_user = true;
                             }
-                            if ui.button("Cancel").clicked() {
+                            if ui.button(t("Cancel")).clicked() {
                                 close_user = true;
                             }
                         });
@@ -2092,7 +2191,7 @@ impl App {
                             sess.new_user_confirm.clear();
                             sess.status = msg;
                         }
-                        Err(e) => sess.status = format!("Could not save the user: {e}"),
+                        Err(e) => sess.status = tr!("Could not save the user: {e}", e = e),
                     }
                 } else if let Some(existing) = sys.bmc.users.iter_mut().find(|u| u.name == name) {
                     existing.privilege = priv_text;
@@ -2108,11 +2207,11 @@ impl App {
                         enabled: true,
                     });
                     sess.new_user_open = false;
-                    sess.status = "User account updated".into();
+                    sess.status = t("User account updated").into();
                 }
                 if sys.demo || sess.client.is_none() {
                     sess.new_user_open = false;
-                    sess.status = "User account updated".into();
+                    sess.status = t("User account updated").into();
                 }
             }
         }
@@ -2133,7 +2232,7 @@ impl App {
             )
             .show_inside(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label("Refresh every");
+                    ui.label(t("Refresh every"));
                     egui::ComboBox::from_id_salt("gmrefresh")
                         .width(60.0)
                         .selected_text(format!("{}", self.gm_refresh))
@@ -2143,13 +2242,13 @@ impl App {
                                 ui.selectable_value(&mut self.gm_refresh, v, format!("{}", v));
                             }
                         });
-                    ui.label("seconds");
+                    ui.label(t("seconds"));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(
-                            RichText::new(format!(
-                                "last updated: {} ({})",
-                                self.gm_updated,
-                                self.gm_selected.len()
+                            RichText::new(tr!(
+                                "last updated: {time} ({count})",
+                                time = self.gm_updated,
+                                count = self.gm_selected.len()
                             ))
                             .color(DIM())
                             .size(11.0),
@@ -2159,17 +2258,17 @@ impl App {
             });
         {
             let labels = [
-                "Fan",
-                "Temperature",
-                "Voltage",
-                "Sensors",
-                "Event Log",
+                t("Fan"),
+                t("Temperature"),
+                t("Voltage"),
+                t("Sensors"),
+                t("Event Log"),
                 "ACPI",
-                "Power",
-                "LAN Config",
+                t("Power"),
+                t("LAN Config"),
                 "FRU",
-                "Text Console",
-                "General Info",
+                t("Text Console"),
+                t("General Info"),
             ];
             let items: Vec<(&str, bool)> = labels.iter().map(|l| (*l, true)).collect();
             if let Some(i) = theme::segmented(ui, &items, self.gm_tab) {
@@ -2179,7 +2278,7 @@ impl App {
         ui.add_space(8.0);
         ui.add_space(4.0);
         ui.horizontal(|ui| {
-            if ui.button("Query").clicked() {
+            if ui.button(t("Query")).clicked() {
                 for idx in 0..self.systems.len() {
                     let id = self.systems[idx].id;
                     if !self.gm_selected.contains(&id) {
@@ -2205,12 +2304,12 @@ impl App {
                     }
                 }
                 self.gm_updated = chrono::Local::now().format("%Y/%m/%d %H:%M:%S").to_string();
-                self.gm_status = format!("Query done ({} systems)", self.gm_selected.len());
+                self.gm_status = tr!("Query done ({count} systems)", count = self.gm_selected.len());
             }
-            if ui.button("Clear").clicked() {
+            if ui.button(t("Clear")).clicked() {
                 self.gm_status = "Table cleared".into();
             }
-            if ui.button("Save").clicked() {
+            if ui.button(t("Save")).clicked() {
                 self.gm_status = "Group table saved".into();
             }
             ui.label(RichText::new(&self.gm_status).color(DIM()).size(11.5));
@@ -2228,7 +2327,7 @@ impl App {
                         ui.set_width(182.0);
                         ui.set_min_height(body_h - 2.0);
                         ui.vertical(|ui| {
-                            ui.label(RichText::new("Hosts").size(11.5).strong());
+                            ui.label(RichText::new(t("Hosts")).size(11.5).strong());
                             let ids: Vec<(u32, String)> = self
                                 .systems
                                 .iter()
@@ -2298,7 +2397,7 @@ impl App {
                     rows.push([
                         sys.name.clone(),
                         sys.ip.clone(),
-                        "Chassis Power".into(),
+                        t("Chassis Power").into(),
                         if sys.bmc.powered { "ON" } else { "OFF" }.into(),
                         String::new(),
                         sys.bmc.acpi.clone(),
@@ -2309,7 +2408,7 @@ impl App {
                         "PSU 1".into(),
                         if sys.bmc.powered { "on" } else { "off" }.into(),
                         String::new(),
-                        "Power Supply".into(),
+                        t("Power Supply").into(),
                     ]);
                 }
                 4 => {
@@ -2328,7 +2427,7 @@ impl App {
                     rows.push([
                         sys.name.clone(),
                         sys.ip.clone(),
-                        "ACPI Power State".into(),
+                        t("ACPI Power State").into(),
                         sys.bmc.acpi.clone(),
                         String::new(),
                         String::new(),
@@ -2338,7 +2437,7 @@ impl App {
                     rows.push([
                         sys.name.clone(),
                         sys.ip.clone(),
-                        "Power State".into(),
+                        t("Power State").into(),
                         if sys.bmc.powered { "ON" } else { "OFF" }.into(),
                         String::new(),
                         String::new(),
@@ -2346,12 +2445,12 @@ impl App {
                 }
                 7 => {
                     for (k, v) in [
-                        ("IP Address", sys.bmc.lan.ip.clone()),
-                        ("Subnet Mask", sys.bmc.lan.mask.clone()),
-                        ("Gateway IP", sys.bmc.lan.gateway.clone()),
+                        (t("IP Address"), sys.bmc.lan.ip.clone()),
+                        (t("Subnet Mask"), sys.bmc.lan.mask.clone()),
+                        (t("Gateway IP"), sys.bmc.lan.gateway.clone()),
                         ("LAN MAC", sys.bmc.lan.mac.clone()),
-                        ("RMCP Port", sys.bmc.lan.rmcp_port.clone()),
-                        ("Hostname", sys.bmc.lan.hostname.clone()),
+                        (t("RMCP Port"), sys.bmc.lan.rmcp_port.clone()),
+                        (t("Hostname"), sys.bmc.lan.hostname.clone()),
                     ] {
                         rows.push([
                             sys.name.clone(),
@@ -2379,11 +2478,11 @@ impl App {
                 }
                 10 => {
                     for (k, v) in [
-                        ("Board Model", sys.bmc.board_model.clone()),
-                        ("Firmware Revision", sys.bmc.fw_rev.clone()),
-                        ("IPMI Revision", sys.bmc.ipmi_rev.clone()),
-                        ("BIOS Version", sys.bmc.bios.clone()),
-                        ("BMC Mode", sys.bmc.bmc_mode.clone()),
+                        (t("Board Model"), sys.bmc.board_model.clone()),
+                        (t("Firmware Revision"), sys.bmc.fw_rev.clone()),
+                        (t("IPMI Revision"), sys.bmc.ipmi_rev.clone()),
+                        (t("BIOS Version"), sys.bmc.bios.clone()),
+                        (t("BMC Mode"), sys.bmc.bmc_mode.clone()),
                     ] {
                         rows.push([
                             sys.name.clone(),
@@ -2401,7 +2500,7 @@ impl App {
         if tab == 6 {
             ui.horizontal(|ui| {
                 for label in ["Power ON", "Power Off", "Reset", "Power Cycle"] {
-                    if ui.button(label).clicked() {
+                    if ui.button(power_label(label)).clicked() {
                         let verb = match label {
                             "Power ON" => "power-up",
                             "Power Off" => "power-down",
@@ -2421,26 +2520,27 @@ impl App {
                     .map(|s| format!("{} ({})", s.name, s.ip))
                     .collect();
                 let mut answer: Option<bool> = None;
-                egui::Window::new("Confirm")
+                egui::Window::new(t("Confirm"))
                     .collapsible(false)
                     .resizable(false)
                     .pivot(egui::Align2::CENTER_CENTER)
             // Opens in the middle; drag the title bar to move it.
             .default_pos(ui.ctx().screen_rect().center())
                     .show(ui.ctx(), |ui| {
-                        ui.label(format!(
-                            "Are you sure you want to send \"{label}\" to these {} system(s)?",
-                            names.len()
+                        ui.label(tr!(
+                            "Are you sure you want to send \"{label}\" to these {count} system(s)?",
+                            label = power_label(label),
+                            count = names.len()
                         ));
                         for n in &names {
                             ui.label(RichText::new(n).strong());
                         }
                         ui.add_space(8.0);
                         ui.horizontal(|ui| {
-                            if ui.button("OK").clicked() {
+                            if ui.button(t("OK")).clicked() {
                                 answer = Some(true);
                             }
-                            if ui.button("Cancel").clicked() {
+                            if ui.button(t("Cancel")).clicked() {
                                 answer = Some(false);
                             }
                         });
@@ -2452,7 +2552,7 @@ impl App {
                         for id in ids {
                             self.apply_power(id, verb);
                         }
-                        self.gm_status = format!("{} sent to {} systems", label, names.len());
+                        self.gm_status = tr!("{action} sent to {count} systems", action = label, count = names.len());
                     }
                     Some(false) => self.gm_power_confirm = None,
                     None => {}
@@ -2469,9 +2569,9 @@ impl App {
             return;
         }
         let headers = if tab == 4 {
-            ["System Name", "IP", "Date/Time", "Sensor Type", "Severity", "Description"]
+            [t("System Name"), "IP", t("Date/Time"), t("Sensor Type"), t("Severity"), t("Description")]
         } else {
-            ["System Name", "IP", "Item", "Reading", "Unit", "Low Limit"]
+            [t("System Name"), "IP", t("Item"), t("Reading"), t("Unit"), t("Low Limit")]
         };
         egui::Grid::new(format!("gmtable{}", tab))
             .striped(true)
@@ -2507,39 +2607,39 @@ impl App {
             return;
         }
         let mut open = true;
-        egui::Window::new("Trap Receiver")
+        egui::Window::new(t("Trap Receiver"))
             .open(&mut open)
             .default_size([720.0, 360.0])
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label("UDP port");
+                    ui.label(t("UDP port"));
                     ui.add_enabled(
                         self.trap_rx.is_none(),
                         egui::TextEdit::singleline(&mut self.trap_port).desired_width(60.0),
                     );
                     if self.trap_rx.is_none() {
-                        if ui.button("Start").clicked() {
+                        if ui.button(t("Start")).clicked() {
                             let port = self.trap_port.trim().parse().unwrap_or(crate::traps::DEFAULT_PORT);
                             match crate::traps::Receiver::start(port) {
                                 Ok(r) => {
-                                    self.status = format!("Trap Receiver listening on UDP {port}");
+                                    self.status = tr!("Trap Receiver listening on UDP {port}", port = port);
                                     self.trap_rx = Some(r);
                                 }
                                 Err(e) => self.status = e,
                             }
                         }
                     } else {
-                        if ui.button("Stop").clicked() {
+                        if ui.button(t("Stop")).clicked() {
                             self.trap_rx = None;
-                            self.status = "Trap Receiver stopped".into();
+                            self.status = t("Trap Receiver stopped").into();
                         }
-                        if ui.button("Clear").clicked() {
+                        if ui.button(t("Clear")).clicked() {
                             if let Some(Ok(mut v)) = self.trap_rx.as_ref().map(|r| r.list.lock()) {
                                 v.clear();
                             }
                         }
                         ui.label(
-                            RichText::new(format!("listening on UDP {}", self.trap_rx.as_ref().map(|r| r.port).unwrap_or(0)))
+                            RichText::new(tr!("listening on UDP {port}", port = self.trap_rx.as_ref().map(|r| r.port).unwrap_or(0)))
                                 .color(GREEN()),
                         );
                     }
@@ -2559,7 +2659,7 @@ impl App {
                     .unwrap_or_default();
                 egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                     egui::Grid::new("traps_rx").striped(true).num_columns(4).spacing([14.0, 4.0]).show(ui, |ui| {
-                        for h in ["Time", "From", "Severity", "Event"] {
+                        for h in [t("Time"), t("From"), t("Severity"), t("Event")] {
                             ui.label(RichText::new(h).strong());
                         }
                         ui.end_row();
@@ -2588,7 +2688,7 @@ impl App {
                 None => self.delete_confirm = None,
                 Some((name, ip, demo)) => {
                     let mut answer: Option<bool> = None;
-                    egui::Window::new("Delete System")
+                    egui::Window::new(t("Delete System"))
                         .collapsible(false)
                         .resizable(false)
                         .default_width(340.0)
@@ -2598,7 +2698,7 @@ impl App {
                         .show(ctx, |ui| {
                             ui.set_max_width(340.0);
                             ui.label(
-                                RichText::new(format!("Delete “{name}” from the list?"))
+                                RichText::new(tr!("Delete “{name}” from the list?", name = name))
                                     .family(theme::semibold())
                                     .size(13.5),
                             );
@@ -2608,21 +2708,21 @@ impl App {
                             } else if name.contains(&ip) {
                                 "Its open session is closed and its saved password is forgotten. Nothing changes on the server itself.".to_string()
                             } else {
-                                format!("{ip}: its open session is closed and its saved password is forgotten. Nothing changes on the server itself.")
+                                tr!("{ip}: its open session is closed and its saved password is forgotten. Nothing changes on the server itself.", ip = ip)
                             };
                             ui.label(RichText::new(what).color(DIM()));
                             ui.add_space(12.0);
                             let row = Vec2::new(ui.available_width(), 26.0);
                             ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
                                 let del = ui.add(
-                                    egui::Button::new(RichText::new("Delete").color(Color32::WHITE))
+                                    egui::Button::new(RichText::new(t("Delete")).color(Color32::WHITE))
                                         .fill(theme::RED())
                                         .stroke(Stroke::NONE),
                                 );
                                 if del.clicked() {
                                     answer = Some(true);
                                 }
-                                if ui.button("Cancel").clicked() {
+                                if ui.button(t("Cancel")).clicked() {
                                     answer = Some(false);
                                 }
                             });
@@ -2645,7 +2745,7 @@ impl App {
             let mut open = true;
             let mut ok = false;
             let mut cancel = false;
-            egui::Window::new("Add a new system...")
+            egui::Window::new(t("Add a new system..."))
                 .collapsible(false)
                 .resizable(false)
                 .pivot(egui::Align2::CENTER_CENTER)
@@ -2653,15 +2753,15 @@ impl App {
             .default_pos(ctx.screen_rect().center())
                 .open(&mut open)
                 .show(ctx, |ui| {
-                    theme::field(ui, "System Name", &mut self.ns_name, 240.0);
-                    theme::field(ui, "IP Address", &mut self.ns_ip, 240.0);
-                    theme::field(ui, "Description", &mut self.ns_desc, 240.0);
+                    theme::field(ui, t("System Name"), &mut self.ns_name, 240.0);
+                    theme::field(ui, t("IP Address"), &mut self.ns_ip, 240.0);
+                    theme::field(ui, t("Description"), &mut self.ns_desc, 240.0);
                     ui.add_space(8.0);
                     ui.horizontal(|ui| {
-                        if ui.button("OK").clicked() {
+                        if ui.button(t("OK")).clicked() {
                             ok = true;
                         }
-                        if ui.button("Cancel").clicked() {
+                        if ui.button(t("Cancel")).clicked() {
                             cancel = true;
                         }
                     });
@@ -2670,9 +2770,9 @@ impl App {
                 let name = self.ns_name.trim().to_string();
                 let ip = self.ns_ip.trim().to_string();
                 if name.is_empty() || ip.is_empty() {
-                    self.status = "System name and IP address are required".into();
+                    self.status = t("System name and IP address are required").into();
                 } else if self.systems.iter().any(|s| s.name == name) {
-                    self.status = "Duplicated System name!".into();
+                    self.status = t("Duplicated System name!").into();
                 } else {
                     let id = self.systems.iter().map(|s| s.id).max().unwrap_or(0) + 1;
                     let sys = model::live_system(id, &name, &ip, &self.ns_desc, "");
@@ -2680,7 +2780,7 @@ impl App {
                     if !self.groups.is_empty() && !self.groups[0].members.contains(&id) {
                         self.groups[0].members.push(id);
                     }
-                    self.status = "System added".into();
+                    self.status = t("System added").into();
                     self.new_system_open = false;
                     self.save_systems();
                 }
@@ -2700,14 +2800,14 @@ impl App {
             .default_pos(ctx.screen_rect().center())
                 .open(&mut open)
                 .show(ctx, |ui| {
-                    theme::field(ui, "Group Name", &mut self.ng_name, 220.0);
-                    theme::field(ui, "Description", &mut self.ng_desc, 220.0);
+                    theme::field(ui, t("Group Name"), &mut self.ng_name, 220.0);
+                    theme::field(ui, t("Description"), &mut self.ng_desc, 220.0);
                     ui.add_space(8.0);
                     ui.horizontal(|ui| {
-                        if ui.button("OK").clicked() {
+                        if ui.button(t("OK")).clicked() {
                             ok = true;
                         }
-                        if ui.button("Cancel").clicked() {
+                        if ui.button(t("Cancel")).clicked() {
                             self.new_group_open = false;
                         }
                     });
@@ -2716,13 +2816,13 @@ impl App {
                 let name = self.ng_name.trim().to_string();
                 let editing = self.ng_edit.filter(|g| *g > 0 && *g < self.groups.len());
                 if name.is_empty() {
-                    self.status = "Enter a group name".into();
+                    self.status = t("Enter a group name").into();
                 } else if self.groups.iter().enumerate().any(|(i, g)| g.name == name && Some(i) != editing) {
-                    self.status = "Duplicated Group name!".into();
+                    self.status = t("Duplicated Group name!").into();
                 } else if let Some(g) = editing {
                     self.groups[g].name = name;
                     self.groups[g].description = self.ng_desc.trim().to_string();
-                    self.status = "Group saved".into();
+                    self.status = t("Group saved").into();
                     self.new_group_open = false;
                     self.ng_edit = None;
                 } else {
@@ -2731,7 +2831,7 @@ impl App {
                         description: self.ng_desc.trim().to_string(),
                         members: Vec::new(),
                     });
-                    self.status = "Group added".into();
+                    self.status = t("Group added").into();
                     self.new_group_open = false;
                 }
             }
@@ -2744,7 +2844,7 @@ impl App {
                 None => self.group_delete_confirm = None,
                 Some((name, count)) => {
                     let mut answer: Option<bool> = None;
-                    egui::Window::new("Delete Group")
+                    egui::Window::new(t("Delete Group"))
                         .collapsible(false)
                         .resizable(false)
                         .default_width(340.0)
@@ -2752,22 +2852,22 @@ impl App {
                         .default_pos(ctx.screen_rect().center())
                         .show(ctx, |ui| {
                             ui.set_max_width(340.0);
-                            ui.label(RichText::new(format!("Delete the group “{name}”?")).family(theme::semibold()).size(13.5));
+                            ui.label(RichText::new(tr!("Delete the group “{name}”?", name = name)).family(theme::semibold()).size(13.5));
                             ui.add_space(4.0);
                             let what = match count {
                                 0 => "It has no systems.".to_string(),
                                 1 => "Its system stays in BMC Studio; only the group goes.".to_string(),
-                                n => format!("Its {n} systems stay in BMC Studio; only the group goes."),
+                                n => tr!("Its {n} systems stay in BMC Studio; only the group goes.", n = n),
                             };
                             ui.label(RichText::new(what).color(DIM()));
                             ui.add_space(12.0);
                             let row = Vec2::new(ui.available_width(), 26.0);
                             ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                let del = ui.add(egui::Button::new(RichText::new("Delete").color(Color32::WHITE)).fill(theme::RED()).stroke(Stroke::NONE));
+                                let del = ui.add(egui::Button::new(RichText::new(t("Delete")).color(Color32::WHITE)).fill(theme::RED()).stroke(Stroke::NONE));
                                 if del.clicked() {
                                     answer = Some(true);
                                 }
-                                if ui.button("Cancel").clicked() {
+                                if ui.button(t("Cancel")).clicked() {
                                     answer = Some(false);
                                 }
                             });
@@ -2780,7 +2880,7 @@ impl App {
                             self.groups.remove(g);
                             self.selected_group = Some(0);
                             self.group_delete_confirm = None;
-                            self.status = format!("Group {name} deleted");
+                            self.status = tr!("Group {name} deleted", name = name);
                         }
                         Some(false) => self.group_delete_confirm = None,
                         None => {}
@@ -2790,40 +2890,110 @@ impl App {
         }
         if self.timeout_open {
             let mut open = true;
-            egui::Window::new("Timeout")
+            let mut close = false;
+            egui::Window::new(t("Connection Timeout"))
                 .collapsible(false)
                 .resizable(false)
                 .pivot(egui::Align2::CENTER_CENTER)
-            // Opens in the middle; drag the title bar to move it.
-            .default_pos(ctx.screen_rect().center())
+                .default_pos(ctx.screen_rect().center())
                 .open(&mut open)
                 .show(ctx, |ui| {
-                    theme::field(ui, "Timeout for retry (second)", &mut self.timeout_secs, 70.0);
-                    theme::field(ui, "Number of retry", &mut self.retries, 70.0);
-                    ui.add_space(6.0);
+                    use crate::webpages::{primary, secondary};
+                    ui.set_width(360.0);
+                    ui.label(
+                        RichText::new(t("How long BMC Studio waits for a board to answer, and how often it asks again."))
+                            .color(DIM()),
+                    );
+                    ui.add_space(14.0);
+                    egui::Grid::new("timeout-grid").num_columns(2).striped(false).spacing([12.0, 12.0]).show(ui, |ui| {
+                        let spin = |ui: &mut egui::Ui, v: &mut u32, range: std::ops::RangeInclusive<u32>, unit: &str| {
+                            ui.horizontal(|ui| {
+                                ui.spacing_mut().interact_size.y = 28.0;
+                                if ui.add_enabled(*v > *range.start(), egui::Button::new("−").min_size(Vec2::splat(28.0))).clicked() {
+                                    *v -= 1;
+                                }
+                                ui.add_sized(
+                                    [56.0, 28.0],
+                                    egui::DragValue::new(v).range(range.clone()).speed(0.1),
+                                );
+                                if ui.add_enabled(*v < *range.end(), egui::Button::new("+").min_size(Vec2::splat(28.0))).clicked() {
+                                    *v += 1;
+                                }
+                                ui.label(RichText::new(unit).color(DIM()));
+                            });
+                        };
+                        // As wide as the longer label in this language.
+                        let label_w = [t("Wait for an answer"), t("Ask again")]
+                            .iter()
+                            .map(|s| ui.painter().layout_no_wrap(s.to_string(), egui::TextStyle::Body.resolve(ui.style()), TEXT()).size().x)
+                            .fold(130.0_f32, f32::max);
+                        let name = |ui: &mut egui::Ui, t: &str| {
+                            ui.allocate_ui_with_layout(
+                                Vec2::new(label_w, 28.0),
+                                egui::Layout::left_to_right(egui::Align::Center),
+                                |ui| {
+                                    ui.set_min_size(Vec2::new(label_w, 28.0));
+                                    ui.label(t);
+                                },
+                            );
+                        };
+                        name(ui, t("Wait for an answer"));
+                        spin(ui, &mut self.timeout_secs, crate::mechanics::TIMEOUT_RANGE, t("seconds"));
+                        ui.end_row();
+                        name(ui, t("Ask again"));
+                        let unit = if self.retries == 1 { t("time") } else { t("times") };
+                        spin(ui, &mut self.retries, crate::mechanics::RETRY_RANGE, unit);
+                        ui.end_row();
+                    });
+                    ui.add_space(8.0);
+                    let worst = self.timeout_secs * (self.retries + 1);
+                    ui.label(
+                        RichText::new(tr!("A board that stays silent is given up on after about {worst} s.", worst = worst))
+                            .size(11.5)
+                            .color(DIM()),
+                    );
+                    ui.add_space(16.0);
                     ui.horizontal(|ui| {
-                        if ui.button("OK").clicked() {
-                            if self.timeout_secs.parse::<u32>().is_err()
-                                || self.retries.parse::<u32>().is_err()
-                            {
-                                self.status = "The Both fields require digital".into();
-                            } else {
-                                self.timeout_open = false;
-                                self.status = "Timeout updated".into();
+                        let default = (crate::mechanics::SHIPPED_TIMEOUT_S, crate::mechanics::DEFAULT_RETRY);
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if primary(ui, t("Save"), true) {
+                                crate::mechanics::set_timeout(self.timeout_secs, self.retries);
+                                if self.shot_path.is_none() {
+                                    crate::store::save_cache("timeout", &format!("{} {}", self.timeout_secs, self.retries));
+                                }
+                                self.status = tr!(
+                                    "Timeout set to {secs} s, {retries} retries (used from the next connection)",
+                                    secs = self.timeout_secs,
+                                    retries = self.retries
+                                );
+                                close = true;
                             }
-                        }
-                        if ui.button("Cancel").clicked() {
-                            self.timeout_open = false;
-                        }
+                            if secondary(ui, t("Cancel"), true) {
+                                close = true;
+                            }
+                            // In the room left of the buttons, wrapping if a
+                            // language makes it long.
+                            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center).with_main_wrap(true), |ui| {
+                                if ui
+                                    .add_enabled(
+                                        (self.timeout_secs, self.retries) != default,
+                                        egui::Button::new(t("Restore defaults")).frame(false).wrap(),
+                                    )
+                                    .clicked()
+                                {
+                                    (self.timeout_secs, self.retries) = default;
+                                }
+                            });
+                        });
                     });
                 });
-            if !open {
+            if !open || close {
                 self.timeout_open = false;
             }
         }
         if self.security_open {
             let mut open = true;
-            egui::Window::new("IPMI Security")
+            egui::Window::new(t("IPMI Security"))
                 .collapsible(false)
                 .resizable(false)
                 .pivot(egui::Align2::CENTER_CENTER)
@@ -2831,24 +3001,24 @@ impl App {
             .default_pos(ctx.screen_rect().center())
                 .open(&mut open)
                 .show(ctx, |ui| {
-                    ui.label(RichText::new("IPMI Protocol for").strong());
-                    ui.checkbox(&mut self.auto_detect, "Auto Detection");
+                    ui.label(RichText::new(t("IPMI Protocol for")).strong());
+                    ui.checkbox(&mut self.auto_detect, t("Auto Detection"));
                     ui.add_space(4.0);
                     ui.label(
-                        RichText::new("For Advanced User. Select Following Protocols based on HW and FW")
+                        RichText::new(t("For Advanced User. Select Following Protocols based on HW and FW"))
                             .size(11.0)
                             .color(DIM()),
                     );
                     ui.add_enabled_ui(!self.auto_detect, |ui| {
-                        ui.radio_value(&mut self.protocol_idx, 0, "HW : BMCB,  FW : IPMI 1.5");
-                        ui.radio_value(&mut self.protocol_idx, 1, "HW : BMC2,  FW : IPMI 2.0 non-RMCP+");
-                        ui.radio_value(&mut self.protocol_idx, 2, "HW : BMC2,  FW : IPMI 2.0 Standard RMCP+");
-                        ui.checkbox(&mut self.encrypt, "Encryption");
+                        ui.radio_value(&mut self.protocol_idx, 0, t("HW : BMCB,  FW : IPMI 1.5"));
+                        ui.radio_value(&mut self.protocol_idx, 1, t("HW : BMC2,  FW : IPMI 2.0 non-RMCP+"));
+                        ui.radio_value(&mut self.protocol_idx, 2, t("HW : BMC2,  FW : IPMI 2.0 Standard RMCP+"));
+                        ui.checkbox(&mut self.encrypt, t("Encryption"));
                     });
                     ui.add_space(6.0);
-                    if ui.button("OK").clicked() {
+                    if ui.button(t("OK")).clicked() {
                         self.security_open = false;
-                        self.status = "IPMI security settings updated".into();
+                        self.status = t("IPMI security settings updated").into();
                     }
                 });
             if !open {
@@ -2857,7 +3027,7 @@ impl App {
         }
         if self.about_open {
             let mut open = true;
-            egui::Window::new("About BMC Studio")
+            egui::Window::new(t("About BMC Studio"))
                 .collapsible(false)
                 .resizable(false)
                 .pivot(egui::Align2::CENTER_CENTER)
@@ -2870,7 +3040,7 @@ impl App {
         }
         if self.help_open {
             let mut open = true;
-            egui::Window::new("BMC Studio Help")
+            egui::Window::new(t("BMC Studio Help"))
                 .collapsible(false)
                 .resizable(false)
                 .default_width(440.0)
@@ -2884,114 +3054,268 @@ impl App {
         }
         if self.discover_open {
             let mut open = true;
-            egui::Window::new("IPMI Device Discovering")
+            let mut add: Option<discover::Found> = None;
+            egui::Window::new(t("Discover IPMI Devices"))
                 .collapsible(false)
-                .resizable(true)
-                .default_width(520.0)
+                .resizable(false)
                 .pivot(egui::Align2::CENTER_CENTER)
-            // Opens in the middle; drag the title bar to move it.
-            .default_pos(ctx.screen_rect().center())
+                .default_pos(ctx.screen_rect().center())
                 .open(&mut open)
-                .show(ctx, |ui| {
-                    ui.horizontal(|ui| {
-                        ui.label("Network IP");
-                        ui.label(RichText::new("From").color(DIM()));
-                        ui.add(egui::TextEdit::singleline(&mut self.disc_from).desired_width(120.0));
-                        ui.label(RichText::new("To").color(DIM()));
-                        ui.add(egui::TextEdit::singleline(&mut self.disc_to).desired_width(120.0));
-                    });
-                    ui.horizontal(|ui| {
-                        ui.label("Network Mask");
-                        ui.add(egui::TextEdit::singleline(&mut self.disc_mask).desired_width(120.0));
-                    });
-                    ui.horizontal(|ui| {
-                        if ui
-                            .add_enabled(!self.disc_running, egui::Button::new("Start"))
-                            .clicked()
-                        {
-                            self.disc_results.clear();
-                            let from = discover::parse_ip(&self.disc_from);
-                            let to = discover::parse_ip(&self.disc_to);
-                            match (from, to) {
-                                (Some(a), Some(b)) => {
-                                    let (tx, rx) = channel();
-                                    discover::start(a, b, tx);
-                                    self.disc_rx = Some(rx);
-                                    self.disc_running = true;
-                                    self.disc_progress = (0, 0);
-                                    self.status = "IPMI Device Discovering".into();
-                                }
-                                _ => {
-                                    self.status =
-                                        "Data incorrect, please check.".to_string();
-                                }
-                            }
-                        }
-                        if ui.button("Exit").clicked() {
-                            self.disc_running = false;
-                            self.discover_open = false;
-                        }
-                        if self.disc_running {
-                            ui.label(format!(
-                                "{} / {}",
-                                self.disc_progress.0, self.disc_progress.1
-                            ));
-                        }
-                    });
-                    ui.add_space(6.0);
-                    egui::Grid::new("disctable")
-                        .striped(true)
-                        .num_columns(3)
-                        .spacing([20.0, 3.0])
-                        .show(ui, |ui| {
-                            for h in ["Host IP", "Prefix / Version", "MAC"] {
-                                ui.label(RichText::new(h).size(11.5).strong());
-                            }
-                            ui.end_row();
-                            for f in &self.disc_results {
-                                ui.label(&f.ip);
-                                ui.label(&f.version);
-                                ui.label(&f.mac);
-                                ui.end_row();
-                            }
-                        });
-                    if self.disc_results.is_empty() && !self.disc_running {
-                        ui.label(
-                            RichText::new(
-                                "No IPMI device answered. Discovery sends the RMCP presence ping and the \
-                                 authentication-capabilities request to UDP port 623.",
-                            )
-                            .color(DIM())
-                            .size(11.0),
-                        );
-                    }
-                });
+                .show(ctx, |ui| add = self.discovery_contents(ui));
             if !open {
+                self.disc_stop.store(true, std::sync::atomic::Ordering::Relaxed);
                 self.discover_open = false;
+            }
+            if let Some(f) = add {
+                // The usual Add-a-system window, filled in from the scan.
+                self.new_system_open = true;
+                self.ns_name = f.ip.clone();
+                self.ns_ip = f.ip.clone();
+                self.ns_desc = [f.vendor.as_str(), f.version.as_str()]
+                    .iter()
+                    .filter(|t| !t.is_empty())
+                    .copied()
+                    .collect::<Vec<_>>()
+                    .join(" · ");
             }
         }
     }
 
+    /// Opens Configure → Timeout on the values in use (Cancel keeps them).
+    fn open_timeout(&mut self) {
+        self.timeout_secs = crate::mechanics::timeout_secs();
+        self.retries = crate::mechanics::retries();
+        self.timeout_open = true;
+    }
+
+    fn open_discovery(&mut self) {
+        self.discover_open = true;
+        if self.disc_from.is_empty() {
+            // The range scanned last time, else this computer's network.
+            let saved = crate::store::load_cache("discover-range")
+                .and_then(|t| t.split_once(' ').map(|(a, b)| (a.to_string(), b.trim().to_string())));
+            if let Some((a, b)) = saved.or_else(discover::local_range) {
+                self.disc_from = a;
+                self.disc_to = b;
+            }
+        }
+    }
+
+    fn start_discovery(&mut self) {
+        self.disc_error.clear();
+        let (Some(a), Some(b)) = (discover::parse_ip(&self.disc_from), discover::parse_ip(&self.disc_to)) else {
+            self.disc_error = "Write both addresses like 192.168.1.1.".into();
+            return;
+        };
+        let count = u32::from_be_bytes(a).abs_diff(u32::from_be_bytes(b)) + 1;
+        if count > 4096 {
+            self.disc_error = tr!("That is {count} addresses; scan at most 4096 (a /20) at a time.", count = count);
+            return;
+        }
+        if self.shot_path.is_none() {
+            crate::store::save_cache("discover-range", &format!("{} {}", self.disc_from.trim(), self.disc_to.trim()));
+        }
+        let (tx, rx) = channel();
+        self.disc_stop = Default::default();
+        discover::start(a, b, tx, self.disc_stop.clone());
+        self.disc_rx = Some(rx);
+        self.disc_results.clear();
+        self.disc_running = true;
+        self.disc_took = None;
+        self.disc_started = Some(std::time::Instant::now());
+        self.disc_stopped = None;
+        self.disc_progress = (0, count as usize, String::new());
+        self.status = t("Looking for IPMI devices…").into();
+    }
+
+    /// The Discover window's body. Returns a board to add, when asked.
+    fn discovery_contents(&mut self, ui: &mut egui::Ui) -> Option<discover::Found> {
+        use crate::webpages::{pill, primary, secondary};
+        let mut add = None;
+        ui.set_width(560.0);
+        ui.label(
+            RichText::new(t("Finds server management controllers (BMCs) that answer IPMI on UDP port 623."))
+                .color(DIM()),
+        );
+        ui.add_space(10.0);
+
+        // Range
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
+            let edit = |ui: &mut egui::Ui, v: &mut String, hint: &str, on: bool| {
+                ui.add_enabled(
+                    on,
+                    egui::TextEdit::singleline(v)
+                        .hint_text(hint)
+                        .font(egui::TextStyle::Monospace)
+                        .desired_width(150.0)
+                        .margin(Vec2::new(8.0, 6.0)),
+                )
+            };
+            let idle = !self.disc_running;
+            ui.label(t("From"));
+            edit(ui, &mut self.disc_from, "192.168.1.1", idle);
+            ui.label(t("to"));
+            edit(ui, &mut self.disc_to, "192.168.1.254", idle);
+            if ui
+                .add_enabled(idle, egui::Button::new(t("This network")).min_size(Vec2::new(0.0, 28.0)))
+                .on_hover_text(t("Fill in the network this computer is on"))
+                .clicked()
+            {
+                match discover::local_range() {
+                    Some((a, b)) => {
+                        self.disc_from = a;
+                        self.disc_to = b;
+                    }
+                    None => self.disc_error = "Could not tell which network this computer is on.".into(),
+                }
+            }
+        });
+        ui.add_space(10.0);
+
+        // Start / Stop and progress
+        ui.horizontal(|ui| {
+            if self.disc_running {
+                if secondary(ui, t("Stop"), true) {
+                    // Ends at once here; the scan thread stops on its own.
+                    self.disc_stop.store(true, std::sync::atomic::Ordering::Relaxed);
+                    self.disc_stopped = Some(self.disc_progress.0);
+                    self.finish_discovery(self.disc_took_so_far(), None);
+                }
+            } else if primary(ui, if self.disc_took.is_some() { "Scan again" } else { "Start scan" }, true) {
+                self.start_discovery();
+            }
+            ui.add_space(8.0);
+            let (done, total, last) = &self.disc_progress;
+            let found = self.disc_results.len();
+            if self.disc_running {
+                let frac = if *total > 0 { *done as f32 / *total as f32 } else { 0.0 };
+                let text = if *done >= *total && *total > 0 {
+                    tr!("Waiting for the last answers…  ·  {found} found", found = found)
+                } else {
+                    tr!("{last}  ·  {done} of {total}  ·  {found} found", last = last, done = done, total = total, found = found)
+                };
+                ui.visuals_mut().extreme_bg_color = TRACK(); // the unfilled part
+                ui.add(
+                    egui::ProgressBar::new(frac)
+                        .desired_width(ui.available_width())
+                        .desired_height(28.0)
+                        .rounding(egui::Rounding::same(6.0))
+                        .fill(SELECT())
+                        .text(RichText::new(text).color(Color32::WHITE))
+                        .animate(true),
+                );
+            } else if let Some(took) = self.disc_took {
+                let word = if found == 1 { t("device") } else { t("devices") };
+                let text = match self.disc_stopped {
+                    Some(asked) => tr!("Stopped after {asked} of {total} addresses  ·  {found} {word} found", asked = asked, total = total, found = found, word = word),
+                    None => tr!("{found} {word} found in {total} addresses  ·  {secs} s", found = found, word = word, total = total, secs = format!("{:.1}", took.as_secs_f32())),
+                };
+                ui.label(RichText::new(text).color(if found > 0 { GREEN() } else { DIM() }));
+            }
+        });
+        if !self.disc_error.is_empty() {
+            ui.add_space(6.0);
+            ui.label(RichText::new(&self.disc_error).color(RED()));
+        }
+        ui.add_space(12.0);
+
+        // Results
+        theme::card_frame().inner_margin(egui::Margin::symmetric(16.0, 12.0)).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            if self.disc_results.is_empty() {
+                ui.add_space(14.0);
+                ui.vertical_centered(|ui| {
+                    let text = if self.disc_running {
+                        "Listening for answers…"
+                    } else if self.disc_took.is_some() {
+                        "No BMC answered. Check the range, and that UDP port 623 is not blocked between here and the servers."
+                    } else {
+                        "Press Start scan to look for BMCs in this range."
+                    };
+                    ui.label(RichText::new(text).color(DIM()));
+                });
+                ui.add_space(14.0);
+                return;
+            }
+            let known: Vec<String> = self.systems.iter().map(|s| s.ip.clone()).collect();
+            egui::Grid::new("disc-results")
+                .num_columns(5)
+                .spacing([18.0, 10.0])
+                .min_col_width(0.0)
+                .show(ui, |ui| {
+                    for h in ["Address", "Protocol", "MAC address", "Maker", ""] {
+                        ui.label(RichText::new(h).size(11.5).color(DIM()));
+                    }
+                    ui.end_row();
+                    let mut rows = self.disc_results.clone();
+                    rows.sort_by_key(|f| discover::parse_ip(&f.ip).map(u32::from_be_bytes).unwrap_or(0));
+                    for f in rows {
+                        ui.label(RichText::new(&f.ip).monospace().strong());
+                        pill(ui, &f.version, SELECT());
+                        if f.mac.is_empty() {
+                            ui.label(RichText::new("—").color(DIM())).on_hover_text(
+                                "Only known for devices on this computer's own network, \
+                                 not ones reached through a router or VPN.",
+                            );
+                        } else {
+                            ui.label(RichText::new(&f.mac).monospace());
+                        }
+                        ui.label(if f.vendor.is_empty() { RichText::new("—").color(DIM()) } else { RichText::new(&f.vendor) });
+                        if known.contains(&f.ip) {
+                            ui.label(RichText::new(t("✔ Added")).color(GREEN()));
+                        } else if ui.add(egui::Button::new(t("Add…")).min_size(Vec2::new(64.0, 26.0))).clicked() {
+                            add = Some(f.clone());
+                        }
+                        ui.end_row();
+                    }
+                });
+        });
+        add
+    }
+
     fn poll_discovery(&mut self, ctx: &egui::Context) {
-        let mut done = false;
+        let mut done = None;
         if let Some(rx) = &self.disc_rx {
-            while let Ok(msg) = rx.try_recv() {
-                match msg {
-                    discover::Msg::Hit(f) => self.disc_results.push(f),
-                    discover::Msg::Progress(i, total) => self.disc_progress = (i, total),
-                    discover::Msg::Done => {
-                        done = true;
-                        self.disc_progress = (self.disc_progress.1, self.disc_progress.1);
+            loop {
+                match rx.try_recv() {
+                    Ok(discover::Msg::Hit(f)) => match self.disc_results.iter_mut().find(|x| x.ip == f.ip) {
+                        Some(x) => *x = f,
+                        None => self.disc_results.push(f),
+                    },
+                    Ok(discover::Msg::Progress(i, total, last)) => self.disc_progress = (i, total, last),
+                    Ok(discover::Msg::Done(took, why)) => {
+                        done = Some((took, why));
+                        break;
+                    }
+                    Err(std::sync::mpsc::TryRecvError::Empty) => break,
+                    // The scan thread is gone without a word: don't wait forever.
+                    Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                        done = Some((Default::default(), Some("The scan stopped unexpectedly.".into())));
+                        break;
                     }
                 }
             }
-            ctx.request_repaint_after(std::time::Duration::from_millis(200));
+            ctx.request_repaint_after(std::time::Duration::from_millis(50));
         }
-        if done {
-            self.disc_running = false;
-            self.disc_rx = None;
-            self.status = format!("Found: {}", self.disc_results.len());
+        if let Some((took, why)) = done {
+            self.finish_discovery(took, why);
         }
+    }
+
+    fn disc_took_so_far(&self) -> std::time::Duration {
+        self.disc_started.map(|t| t.elapsed()).unwrap_or_default()
+    }
+
+    fn finish_discovery(&mut self, took: std::time::Duration, why: Option<String>) {
+        self.disc_running = false;
+        self.disc_rx = None;
+        self.disc_took = Some(if took.is_zero() { self.disc_took_so_far() } else { took });
+        self.disc_progress.0 = self.disc_progress.1;
+        if let Some(why) = why {
+            self.disc_error = why;
+        }
+        self.status = tr!("Discovery finished: {count} found", count = self.disc_results.len());
     }
 
     /// Takes back finished background board reads (`live::start_job`).
@@ -3132,7 +3456,7 @@ impl App {
                                 if let Err(e) =
                                     crate::store::save_password(&sys.ip, &login_user, &sess.password)
                                 {
-                                    note = format!(" (the password could not be saved: {e})");
+                                    note = tr!(" (the password could not be saved: {e})", e = e);
                                 }
                             }
                             if sys.user != wanted_user {
@@ -3140,7 +3464,7 @@ impl App {
                                 remember = true;
                             }
                         }
-                        sess.status = format!("Activate session successful{note}");
+                        sess.status = tr!("Activate session successful{note}", note = note);
                     }
                     if remember {
                         self.save_systems();
@@ -3160,7 +3484,7 @@ impl App {
                     if let Some(sess) = self.sessions.get_mut(&id) {
                         sess.connect_rx = None;
                         sess.break_icon = true;
-                        sess.status = "the session attempt stopped".into();
+                        sess.status = t("the session attempt stopped").into();
                     }
                 }
             }
@@ -3173,7 +3497,8 @@ impl App {
         };
         self.frames += 1;
         ctx.request_repaint();
-        if self.frames >= 120 && !self.shot_requested {
+        let wait = std::env::var("IPMI_SHOT_FRAMES").ok().and_then(|v| v.parse().ok()).unwrap_or(120);
+        if self.frames >= wait && !self.shot_requested {
             ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot);
             self.shot_requested = true;
         }
@@ -3317,7 +3642,10 @@ impl eframe::App for App {
                         .unwrap_or_else(|| self.status.clone());
                     let failed = {
                         let m = msg.to_lowercase();
-                        m.contains("fail") || m.contains("unable") || m.contains("could not") || m.contains("cannot")
+                        // English, Japanese and Chinese words for "failed / could not".
+                        ["fail", "unable", "could not", "cannot", "失敗", "できません", "できなかった", "エラー", "失败", "无法", "不能", "错误", "απέτυχε", "αποτυχία", "δεν ήταν δυνατ", "δεν είναι δυνατ", "δεν μπορ", "σφάλμα"]
+                            .iter()
+                            .any(|w| m.contains(w))
                     };
                     if !msg.is_empty() {
                         let (dot, _) = ui.allocate_exact_size(Vec2::splat(8.0), egui::Sense::hover());
@@ -3332,7 +3660,7 @@ impl eframe::App for App {
                             .map(|s| s.demo)
                             .unwrap_or(false)
                         {
-                            ui.label(RichText::new("demo data  ·").size(11.5).color(DIM()));
+                            ui.label(RichText::new(t("demo data  ·")).size(11.5).color(DIM()));
                         }
                     });
                 });
@@ -3609,6 +3937,11 @@ fn main() -> eframe::Result<()> {
             match std::env::var("IPMI_OPEN").as_deref() {
                 Ok("about") => app.about_open = true,
                 Ok("help") => app.help_open = true,
+                Ok("timeout") => app.open_timeout(),
+                Ok("discover") => {
+                    app.open_discovery();
+                    app.start_discovery();
+                }
                 _ => {}
             }
             // `IPMI_TAB=N`: which sub-page the System / Maintenance pages open on.

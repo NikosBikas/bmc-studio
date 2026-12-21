@@ -3,6 +3,7 @@
 //! small drawing helpers the pages share (cards, key/value rows, ring gauges,
 //! status marks, switches, pills).
 
+use crate::i18n::t;
 use eframe::egui::{self, Color32, FontId, Rect, Response, RichText, Stroke, Ui, Vec2};
 use crate::model::{Sensor, Status};
 
@@ -277,7 +278,12 @@ fn system_fonts() -> Option<(egui::FontData, egui::FontData)> {
     pairs.iter().find_map(|(r, b)| Some((load(r.0, r.1)?, load(b.0, b.1)?)))
 }
 
-fn install_fonts(ctx: &egui::Context) {
+#[allow(non_snake_case)]
+fn CJK_Y_OFFSET() -> f32 {
+    std::env::var("IPMI_CJK_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(0.14)
+}
+
+pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     let fallback = fonts
         .families
@@ -309,6 +315,27 @@ fn install_fonts(ctx: &egui::Context) {
         list.insert(0, "inter".into());
     }
     semibold_list.insert(0, "inter-semibold".into());
+    // Japanese or Chinese characters, behind the Latin faces.
+    if let Some((mut regular, mut bold)) = crate::i18n::cjk_fonts(crate::i18n::current()) {
+        // CJK fonts sit higher on the line than Inter: move them down so
+        // mixed text ("IPMI デバイス") shares one baseline.
+        let tweak = egui::FontTweak { y_offset_factor: CJK_Y_OFFSET(), ..Default::default() };
+        regular.tweak = tweak;
+        if let Some(b) = bold.as_mut() {
+            b.tweak = tweak;
+        }
+        let has_bold = bold.is_some();
+        fonts.font_data.insert("cjk".into(), regular);
+        if let Some(b) = bold {
+            fonts.font_data.insert("cjk-bold".into(), b);
+        }
+        for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+            if let Some(list) = fonts.families.get_mut(&family) {
+                list.push("cjk".into());
+            }
+        }
+        semibold_list.push(if has_bold { "cjk-bold" } else { "cjk" }.into());
+    }
     fonts.families.insert(semibold(), semibold_list);
     ctx.set_fonts(fonts);
 }
@@ -444,15 +471,22 @@ pub fn section<R>(ui: &mut Ui, title: &str, add: impl FnOnce(&mut Ui) -> R) -> R
 /// A segmented control (the desktop way to switch views): a grey track
 /// with the chosen segment raised in white. Returns the segment clicked.
 pub fn segmented(ui: &mut Ui, items: &[(&str, bool)], selected: usize) -> Option<usize> {
-    let font = FontId::proportional(12.5);
     let h = 24.0;
-    let galleys: Vec<_> = items
-        .iter()
-        .map(|(t, _)| ui.painter().layout_no_wrap(t.to_string(), font.clone(), TEXT()))
-        .collect();
-    let text_w: f32 = galleys.iter().map(|g| g.size().x).sum();
     let avail = ui.available_width();
     let n = items.len().max(1) as f32;
+    let lay = |size: f32| -> Vec<_> {
+        items.iter().map(|(t, _)| ui.painter().layout_no_wrap(t.to_string(), FontId::proportional(size), TEXT())).collect()
+    };
+    // Longer names (Japanese, Chinese, a narrow window) get slightly
+    // smaller text rather than running off the edge.
+    let mut galleys = lay(12.5);
+    let width = |g: &[std::sync::Arc<egui::Galley>]| g.iter().map(|g| g.size().x).sum::<f32>();
+    let room = avail - 10.0 * n - 4.0;
+    if width(&galleys) > room {
+        let size = (12.5 * room / width(&galleys)).clamp(10.0, 12.5);
+        galleys = lay(size);
+    }
+    let text_w: f32 = width(&galleys);
     let pad = ((avail - text_w - 4.0) / (2.0 * n)).clamp(5.0, 13.0);
     let total = text_w + pad * 2.0 * n + 4.0;
     let (row, _) = ui.allocate_exact_size(Vec2::new(avail, h), egui::Sense::hover());
@@ -483,7 +517,7 @@ pub fn segmented(ui: &mut Ui, items: &[(&str, bool)], selected: usize) -> Option
         if r.clicked() && *enabled && i != selected {
             clicked = Some(i);
         }
-        let r = if *enabled { r } else { r.on_hover_text("Sign in first") };
+        let r = if *enabled { r } else { r.on_hover_text(t("Sign in first")) };
         let _ = r;
         x += w;
     }
@@ -928,7 +962,7 @@ pub fn logo(ui: &mut Ui, _size: f32) {
             p.circle_filled(egui::pos2(bar.right() - 3.0, bar.center().y), 1.2, GREEN());
         }
         ui.add_space(4.0);
-        ui.label(RichText::new("BMC Studio").size(15.0).family(semibold()).color(NAV_STRONG()));
+        ui.label(RichText::new(t("BMC Studio")).size(15.0).family(semibold()).color(NAV_STRONG()));
     });
 }
 

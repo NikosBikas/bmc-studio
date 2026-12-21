@@ -86,6 +86,8 @@ The toolbar has the board viewer's menus: key macros (Ctrl+Alt+Del, Alt+Tab, Pri
 more), keys you can hold down, your own saved macros, power control, picture quality,
 keyboard and mouse re-plug, the list of console users, and recording.
 
+**Languages:** English, 日本語 (Japanese) and 简体中文 (Simplified Chinese), as in Supermicro's IPMIView, plus Ελληνικά (Greek). Choose one in **View → Language**; on first start BMC Studio follows the computer's language. Japanese and Chinese use the computer's own fonts (on Linux, install Noto Sans CJK).
+
 ## Command line
 
 Every release also has **`bmcstudio`**, a command-line tool for scripts, cron jobs and quick
@@ -183,7 +185,15 @@ Keychain. Each download's SHA-256 is in `SHA256SUMS.txt` on the release page.
 
 ### Windows
 
-Download `BMC-Studio-<version>-Windows-x64.zip`, unzip it anywhere and open **BMC Studio.exe**.
+Download `BMC-Studio-<version>-Windows-x64-Setup.exe` and run it. It installs for your user
+without administrator rights (or for everyone, if you choose), adds BMC Studio to the Start menu,
+and can put the `bmcstudio` command-line tool on your PATH. Uninstall it from **Settings → Apps**;
+your saved systems and settings are kept.
+
+Prefer no installer, for example on a server? `BMC-Studio-<version>-Windows-x64-Portable.zip`
+holds the same programs: unzip it anywhere and open **BMC Studio.exe**. (`bmcstudio.exe` next to
+it is the command-line tool.)
+
 The app isn't signed, so Windows SmartScreen may warn the first time: click **More info → Run
 anyway**. Settings live in `%APPDATA%\BMC Studio`.
 
@@ -228,6 +238,7 @@ Useful switches while developing:
 ```sh
 cargo run -- --page sensors --screenshot shot.png   # draw a page and save it as a PNG
 IPMI_DARK=1 cargo run -- --screenshot dark.png      # the same in dark mode
+IPMI_DEMO=1 cargo run                               # add four sample boards to try the app with
 cargo run -- --kvm 192.0.2.10:5900                  # open a console at start
 ```
 

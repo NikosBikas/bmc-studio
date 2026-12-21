@@ -29,6 +29,7 @@
 //! Until that page's Start request is known, the app stops at step 4: it
 //! keeps the page, cancels, and writes nothing.
 
+use crate::i18n::t;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -72,10 +73,10 @@ pub struct Flash {
 /// not an ATEN BMC image.
 pub fn image_version(data: &[u8]) -> Result<(String, &'static str), String> {
     if data.len() < 1 << 20 {
-        return Err("This file is too small to be a BMC firmware image.".into());
+        return Err(t("This file is too small to be a BMC firmware image.").into());
     }
     if data.len() > 64 << 20 {
-        return Err("This file is too large to be a BMC firmware image.".into());
+        return Err(t("This file is too large to be a BMC firmware image.").into());
     }
     // AST2500 (most X11) images: "SMCIs_FW" with 'A' 0x01 at the end of the header.
     if let Some(v) = scan(data, 32, |b| &b[0..8] == b"SMCIs_FW" && b[30] == b'A' && b[31] == 0x01) {
@@ -103,7 +104,7 @@ pub fn image_version(data: &[u8]) -> Result<(String, &'static str), String> {
             return Ok((if v == "30.30" { "00.00".into() } else { v }, "X9 (Renesas)"));
         }
     }
-    Err("This is not a Supermicro BMC firmware image (no firmware header found). Use the .bin from Supermicro's BMC firmware download for this board.".into())
+    Err(t("This is not a Supermicro BMC firmware image (no firmware header found). Use the .bin from Supermicro's BMC firmware download for this board.").into())
 }
 
 /// IPMIView's header scan: blocks of `B` bytes in the file's second half,
@@ -148,7 +149,7 @@ pub fn same_version(board: &str, image: &str) -> bool {
 
 /// Runs the update on a worker; the page reads the shared state.
 pub fn start_flash(web: Web, image: Vec<u8>, file_name: String, preserve: bool) -> Arc<Mutex<Flash>> {
-    let state = Arc::new(Mutex::new(Flash { stage: "Starting…".into(), keep_sdr: true, ..Default::default() }));
+    let state = Arc::new(Mutex::new(Flash { stage: t("Starting…").into(), keep_sdr: true, ..Default::default() }));
     let st = state.clone();
     let _ = std::thread::Builder::new().name("bmc-flash".into()).spawn(move || {
         let set = |f: &dyn Fn(&mut Flash)| {
@@ -189,16 +190,16 @@ fn board_run(
         set(&move |s: &mut Flash| s.stage = t.clone())
     };
     if image.len() > 33 << 20 {
-        return Err("The board accepts at most 33 MB.".into());
+        return Err(t("The board accepts at most 33 MB.").into());
     }
-    stage("Checking that no other update is running…");
+    stage(t("Checking that no other update is running…"));
     crate::webpages::not_upgrading(web)?;
 
-    stage("Locking the board for the update…");
+    stage(t("Locking the board for the update…"));
     let lock = web.read("LOCK_UPLOAD_FW.XML", "(0,0)")?;
     let res = lock.first("LOCK_FW_UPLOAD").map(|e| e.get("RES").to_string()).unwrap_or_default();
     if res != "1" {
-        return Err("Another user is updating this board (the update lock is taken). Wait for the BMC to restart.".into());
+        return Err(t("Another user is updating this board (the update lock is taken). Wait for the BMC to restart.").into());
     }
     set(&|s| s.in_update_mode = true);
 
@@ -206,7 +207,7 @@ fn board_run(
     let result = upload_and_choose(web, image, file_name, preserve, state, set);
     if !state.lock().map(|s| s.writing).unwrap_or(false) {
         if let Err(e) = &result {
-            stage("Leaving update mode: the BMC restarts…");
+            stage(t("Leaving update mode: the BMC restarts…"));
             crate::store::log(&format!("{} firmware update: cancelled after: {e}", web.host()));
         }
         if result.is_err() || state.lock().map(|s| s.choice == Some(false)).unwrap_or(true) {
@@ -229,11 +230,11 @@ fn upload_and_choose(
         set(&move |s: &mut Flash| s.stage = t.clone())
     };
     let page = |name: &str| format!("/cgi/url_redirect.cgi?url_name={name}");
-    stage("Entering update mode…");
+    stage(t("Entering update mode…"));
     let upload_page = web.request_raw("GET", &page("main_fw_upload"), None, &[], None)?;
     save_page(web, "fw-upload-page", &upload_page.text());
 
-    stage("Uploading the firmware; the board checks it (nothing is written yet)…");
+    stage(t("Uploading the firmware; the board checks it (nothing is written yet)…"));
     let base = std::path::Path::new(file_name).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or("firmware.bin".into());
     let referer = format!("https://{}/cgi/url_redirect.cgi?url_name=main_fw_upload", web.host());
     let reply = web.upload_files_with(
@@ -249,7 +250,7 @@ fn upload_and_choose(
     if reply.status != 200 || !answer.contains("main_fwupdate") {
         let text = visible_text(&answer);
         set(&|s| s.report = Some((text.clone(), saved.clone())));
-        return Err(format!("The board did not accept the file (HTTP {}; its answer is below). Nothing was written.", reply.status));
+        return Err(crate::tr!("The board did not accept the file (HTTP {status}; its answer is below). Nothing was written.", status = reply.status));
     }
 
     // The versions, as the board's own check page reads them.
@@ -263,7 +264,7 @@ fn upload_and_choose(
     set(&|s| {
         s.versions = Some((old.clone(), new.clone()));
         s.awaiting = true;
-        s.stage = "The board checked the file. Start the update, or cancel (nothing has been written).".into();
+        s.stage = t("The board checked the file. Start the update, or cancel (nothing has been written).").into();
     });
 
     // Wait for the choice (15 minutes, then cancel).
@@ -291,7 +292,7 @@ fn upload_and_choose(
         s.writing = true;
         s.percent = Some(0);
     });
-    stage("Writing the firmware — do not power off the server or reset the BMC…");
+    stage(t("Writing the firmware — do not power off the server or reset the BMC…"));
     let _ = web.request_raw("POST", "/cgi/op.cgi", Some(("application/x-www-form-urlencoded", fields.as_bytes())), &[], Some(Duration::from_secs(30)));
     std::thread::sleep(Duration::from_secs(1));
     if let Ok(r) = web.request_raw("GET", &page("main_fw_upgrade"), None, &[], Some(Duration::from_secs(15))) {
@@ -304,7 +305,7 @@ fn upload_and_choose(
     let mut logged = false;
     loop {
         if started.elapsed() > Duration::from_secs(20 * 60) {
-            stage("No answer from the BMC for a long time. Do not cut the power; wait, then check whether it comes back.");
+            stage(t("No answer from the BMC for a long time. Do not cut the power; wait, then check whether it comes back."));
             return Ok(());
         }
         match web.request_raw("GET", "/cgi/upgrade_process.cgi", None, &[], Some(Duration::from_secs(10))) {
@@ -329,22 +330,22 @@ fn upload_and_choose(
         std::thread::sleep(Duration::from_secs(3));
     }
     set(&|s| s.percent = Some(100));
-    stage("The BMC is restarting with the new firmware…");
+    stage(t("The BMC is restarting with the new firmware…"));
     for _ in 0..120 {
         std::thread::sleep(Duration::from_secs(5));
         if answers(web.host()) {
-            stage("Done. The BMC restarted; sign in again to see the new version.");
+            stage(t("Done. The BMC restarted; sign in again to see the new version."));
             return Ok(());
         }
     }
-    stage("Written. The BMC has not answered yet; give it a few more minutes before anything else.");
+    stage(t("Written. The BMC has not answered yet; give it a few more minutes before anything else."));
     Ok(())
 }
 
 /// Leaves update mode the way the board's own cancel page does: a BMC
 /// reset through the web interface, then waits for the restart.
 fn cancel(web: &Web, stage: &dyn Fn(&str)) {
-    stage("Cancelling: the BMC leaves update mode and restarts (about a minute)…");
+    stage(t("Cancelling: the BMC leaves update mode and restarts (about a minute)…"));
     let _ = web.request_raw("POST", "/cgi/op.cgi", Some(("application/x-www-form-urlencoded", b"op=main_bmcreset")), &[], Some(Duration::from_secs(15)));
     crate::store::log(&format!("{} firmware update: BMC reset sent to leave update mode", web.host()));
     // Down first, then up again.
@@ -355,14 +356,14 @@ fn cancel(web: &Web, stage: &dyn Fn(&str)) {
         if !up {
             went_down = true;
         } else if went_down {
-            stage("Cancelled. The BMC restarted on its old firmware; nothing was written.");
+            stage(t("Cancelled. The BMC restarted on its old firmware; nothing was written."));
             return;
         }
     }
     stage(if went_down {
-        "Cancelled; the BMC is still starting. Give it a minute."
+        t("Cancelled; the BMC is still starting. Give it a minute.")
     } else {
-        "The BMC did not restart. Use Maintenance → BMC Reset to leave update mode."
+        t("The BMC did not restart. Use Maintenance → BMC Reset to leave update mode.")
     });
 }
 
@@ -403,20 +404,20 @@ fn run(web: &Web, image: &[u8], file_name: &str, preserve: bool, set: &dyn Fn(&d
         let t = t.to_string();
         set(&move |s: &mut Flash| s.stage = t.clone())
     };
-    stage("Checking that no other update is running…");
+    stage(t("Checking that no other update is running…"));
     crate::webpages::not_upgrading(web)?;
 
     // The CSRF token newer firmware wants on the upload (absent on old boards).
-    stage("Signing in…");
+    stage(t("Signing in…"));
     let page = web.redirect("sys_info", None)?.text();
     let token = csrf_token(&page);
 
-    stage("Entering update mode…");
+    stage(t("Entering update mode…"));
     let _ = web.redirect("main_fw_upload", None)?;
     set(&|s| s.in_update_mode = true);
     std::thread::sleep(Duration::from_secs(10));
 
-    stage("Uploading the firmware (the board checks it before writing)…");
+    stage(t("Uploading the firmware (the board checks it before writing)…"));
     let referer = format!("https://{}", web.host());
     let mut headers = vec![("Referer", referer)];
     if !token.is_empty() {
@@ -431,25 +432,25 @@ fn run(web: &Web, image: &[u8], file_name: &str, preserve: bool, set: &dyn Fn(&d
         Some(Duration::from_secs(600)),
     )?;
     match reply.status {
-        403 => return Err("The board refused the upload (security token). Nothing was written.".into()),
-        500 => return Err("The board had an internal error with the upload. Nothing was written.".into()),
+        403 => return Err(t("The board refused the upload (security token). Nothing was written.").into()),
+        500 => return Err(t("The board had an internal error with the upload. Nothing was written.").into()),
         _ => {}
     }
     let body = reply.text();
     for (needle, msg) in [
-        ("Update package type mismatch!", "The board says this is the wrong kind of firmware for it."),
-        ("Another user is updating!", "Someone else is updating this board. Wait for the BMC to restart."),
-        ("This update package is not compatible", "The board says this firmware is not compatible with it."),
-        ("Update package verification failed!", "The board says the firmware file is damaged (verification failed)."),
-        ("downgrade to this update package version!", "The board does not allow going back to this older version."),
+        ("Update package type mismatch!", t("The board says this is the wrong kind of firmware for it.")),
+        ("Another user is updating!", t("Someone else is updating this board. Wait for the BMC to restart.")),
+        ("This update package is not compatible", t("The board says this firmware is not compatible with it.")),
+        ("Update package verification failed!", t("The board says the firmware file is damaged (verification failed).")),
+        ("downgrade to this update package version!", t("The board does not allow going back to this older version.")),
     ] {
         if body.contains(needle) {
-            return Err(format!("{msg} Nothing was written; reset the BMC to leave update mode."));
+            return Err(crate::tr!("{msg} Nothing was written; reset the BMC to leave update mode.", msg = msg));
         }
     }
 
     // Progress: the board writes by itself from here.
-    stage("Writing the firmware — do not turn off the server or the BMC…");
+    stage(t("Writing the firmware — do not turn off the server or the BMC…"));
     set(&|s| s.percent = Some(0));
     let mut pct: u8 = 0;
     let mut bad = 0;
@@ -458,7 +459,7 @@ fn run(web: &Web, image: &[u8], file_name: &str, preserve: bool, set: &dyn Fn(&d
         let got = web
             .request_ex("GET", "/cgi/upgrade_process.cgi", None, &[], Some(Duration::from_secs(10)))
             .map(|r| r.text())
-            .and_then(|t| parse_percent(&t).ok_or_else(|| "no progress in the answer".to_string()));
+            .and_then(|t| parse_percent(&t).ok_or_else(|| crate::i18n::t("no progress in the answer").to_string()));
         match got {
             Ok(p) => {
                 pct = p.min(100);
@@ -470,7 +471,7 @@ fn run(web: &Web, image: &[u8], file_name: &str, preserve: bool, set: &dyn Fn(&d
                 if pct == 0 {
                     bad += 1;
                     if bad > 6 {
-                        return Err(format!("The board does not report its progress ({e}). Wait a minute, then reset the BMC if it does not come back."));
+                        return Err(crate::tr!("The board does not report its progress ({e}). Wait a minute, then reset the BMC if it does not come back.", e = e));
                     }
                     std::thread::sleep(Duration::from_secs(1));
                     continue;
@@ -478,7 +479,7 @@ fn run(web: &Web, image: &[u8], file_name: &str, preserve: bool, set: &dyn Fn(&d
                 // Once writing has started, a board that stops answering is restarting.
                 failures += 1;
                 if failures >= 3 {
-                    stage("The BMC is restarting…");
+                    stage(t("The BMC is restarting…"));
                     std::thread::sleep(Duration::from_secs((100 - pct as u64) * 3));
                     break;
                 }
@@ -486,17 +487,17 @@ fn run(web: &Web, image: &[u8], file_name: &str, preserve: bool, set: &dyn Fn(&d
         }
     }
     set(&|s| s.percent = Some(100));
-    stage("Waiting for the BMC to restart…");
+    stage(t("Waiting for the BMC to restart…"));
     std::thread::sleep(Duration::from_secs(10));
     for _ in 0..40 {
         if answers(web.host()) {
             // Up again (it may still be finishing its start-up).
-            stage("Done. The BMC restarted with the new firmware; connect again.");
+            stage(t("Done. The BMC restarted with the new firmware; connect again."));
             return Ok(());
         }
         std::thread::sleep(Duration::from_secs(3));
     }
-    stage("Written. The BMC has not answered yet; give it a few more minutes, then connect again.");
+    stage(t("Written. The BMC has not answered yet; give it a few more minutes, then connect again."));
     Ok(())
 }
 
@@ -536,8 +537,8 @@ fn answers(host: &str) -> bool {
 pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     heading(
         ui,
-        "Firmware Update",
-        "Installs new BMC firmware with the board's own steps: the BMC goes into update mode, checks the file, writes it and restarts. The server itself keeps running.",
+        t("Firmware Update"),
+        t("Installs new BMC firmware with the board's own steps: the BMC goes into update mode, checks the file, writes it and restarts. The server itself keeps running."),
     );
     let demo = sys.demo;
     let generic = read(ui, sys, &mut sess.web, "GENERIC_INFO.XML", "GENERIC_INFO.XML", "(0,0)");
@@ -550,7 +551,7 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
     if let Some(job) = sess.flash.clone() {
         let f = job.lock().map(|f| f.clone()).unwrap_or_default();
         ui.ctx().request_repaint_after(Duration::from_millis(500));
-        card(ui, "Updating", |ui| {
+        card(ui, t("Updating"), |ui| {
             ui.horizontal(|ui| {
                 if !f.done {
                     ui.spinner();
@@ -563,36 +564,35 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             }
             if !f.done {
                 ui.add_space(10.0);
-                ui.label(RichText::new("Do not close this window, power off the server or reset the BMC while it writes. It takes about 5–10 minutes.").color(AMBER()));
+                ui.label(RichText::new(t("Do not close this window, power off the server or reset the BMC while it writes. It takes about 5–10 minutes.")).color(AMBER()));
             }
             if let Some((now, new)) = &f.versions {
                 ui.add_space(10.0);
-                row(ui, "Module", "IPMI firmware");
-                row(ui, "On the board now", now);
-                row(ui, "In the file", new);
+                row(ui, t("Module"), t("IPMI firmware"));
+                row(ui, t("On the board now"), now);
+                row(ui, t("In the file"), new);
             }
             if f.awaiting {
                 ui.add_space(10.0);
-                ui.label(RichText::new(format!(
-                    "Settings: {}.",
-                    if sess.flash_keep { "kept (network, users, alerts)" } else { "reset to factory defaults" }
+                ui.label(RichText::new(crate::tr!("Settings: {state}.",
+                    state = if sess.flash_keep { t("kept (network, users, alerts)") } else { t("reset to factory defaults") }
                 )).color(if sess.flash_keep { DIM() } else { AMBER() }));
                 let mut sdr = f.keep_sdr;
-                if ui.checkbox(&mut sdr, "Keep the sensor records (SDR)").changed() {
+                if ui.checkbox(&mut sdr, t("Keep the sensor records (SDR)")).changed() {
                     if let Ok(mut g) = job.lock() {
                         g.keep_sdr = sdr;
                     }
                 }
                 ui.add_space(10.0);
                 ui.horizontal(|ui| {
-                    if danger(ui, "Start update…", true) {
+                    if danger(ui, t("Start update…"), true) {
                         sess.web.ask(
-                            "Start the BMC update",
-                            "Write the new firmware now? It takes about 5–10 minutes and the BMC restarts at the end. Do not power off the server or reset the BMC meanwhile. The server and Proxmox keep running.",
+                            t("Start the BMC update"),
+                            t("Write the new firmware now? It takes about 5–10 minutes and the BMC restarts at the end. Do not power off the server or reset the BMC meanwhile. The server and Proxmox keep running."),
                             "flash-start",
                         );
                     }
-                    if secondary(ui, "Cancel", true) {
+                    if secondary(ui, t("Cancel"), true) {
                         if let Ok(mut g) = job.lock() {
                             g.choice = Some(false);
                         }
@@ -606,12 +606,12 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
             }
             if let Some((text, saved)) = &f.report {
                 ui.add_space(10.0);
-                ui.label(RichText::new("What the board answered").color(DIM()).size(11.5));
+                ui.label(RichText::new(t("What the board answered")).color(DIM()).size(11.5));
                 egui::ScrollArea::vertical().max_height(160.0).id_salt("fwreport").show(ui, |ui| {
-                    ui.label(RichText::new(if text.is_empty() { "(an empty page)" } else { text.as_str() }).color(TEXT()).monospace().size(11.0));
+                    ui.label(RichText::new(if text.is_empty() { t("(an empty page)") } else { text.as_str() }).color(TEXT()).monospace().size(11.0));
                 });
                 if !saved.is_empty() {
-                    ui.label(RichText::new(format!("Saved to {saved}")).color(DIM()).size(11.0));
+                    ui.label(RichText::new(crate::tr!("Saved to {saved}", saved = saved)).color(DIM()).size(11.0));
                 }
             }
             if let Some(e) = &f.error {
@@ -619,18 +619,18 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                 ui.label(RichText::new(e).color(RED()));
                 if f.in_update_mode {
                     ui.add_space(6.0);
-                    ui.label(RichText::new("The BMC may still be in update mode. Resetting it brings it back to normal with the old firmware.").color(DIM()));
+                    ui.label(RichText::new(t("The BMC may still be in update mode. Resetting it brings it back to normal with the old firmware.")).color(DIM()));
                 }
             }
             if f.done {
                 ui.add_space(12.0);
                 ui.horizontal(|ui| {
-                    if secondary(ui, "Close", true) {
+                    if secondary(ui, t("Close"), true) {
                         sess.flash = None;
                         sess.flash_file = None;
                         sess.web.xml.remove("GENERIC_INFO.XML");
                     }
-                    if f.error.is_some() && f.in_update_mode && !f.writing && danger(ui, "Reset BMC", crate::live::connected(sess) || sess.web.web.is_some()) {
+                    if f.error.is_some() && f.in_update_mode && !f.writing && danger(ui, t("Reset BMC"), crate::live::connected(sess) || sess.web.web.is_some()) {
                         reset_bmc(sys, sess);
                     }
                 });
@@ -639,18 +639,18 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         return;
     }
 
-    card(ui, "Installed now", |ui| {
-        row(ui, "Firmware", &crate::webpages::fw_version(&current.0));
-        row(ui, "Built", &current.1);
+    card(ui, t("Installed now"), |ui| {
+        row(ui, t("Firmware"), &crate::webpages::fw_version(&current.0));
+        row(ui, t("Built"), &current.1);
     });
     ui.add_space(12.0);
     let mut start = false;
-    card(ui, "New firmware", |ui| {
-        ui.label("Download the BMC firmware for this exact board from Supermicro, unzip it and choose the .bin file.");
+    card(ui, t("New firmware"), |ui| {
+        ui.label(t("Download the BMC firmware for this exact board from Supermicro, unzip it and choose the .bin file."));
         ui.add_space(10.0);
         ui.horizontal(|ui| {
-            if secondary(ui, "Choose .bin file…", !demo) {
-                if let Some(path) = rfd::FileDialog::new().add_filter("BMC firmware", &["bin"]).pick_file() {
+            if secondary(ui, t("Choose .bin file…"), !demo) {
+                if let Some(path) = rfd::FileDialog::new().add_filter(t("BMC firmware"), &["bin"]).pick_file() {
                     let name = path.display().to_string();
                     match std::fs::read(&path) {
                         Ok(data) => match image_version(&data) {
@@ -663,7 +663,7 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
                                 sess.web.note = Some((false, e));
                             }
                         },
-                        Err(e) => sess.web.note = Some((false, format!("Could not read the file: {e}"))),
+                        Err(e) => sess.web.note = Some((false, crate::tr!("Could not read the file: {e}", e = e))),
                     }
                 }
             }
@@ -674,40 +674,40 @@ pub fn page(ui: &mut egui::Ui, sys: &mut System, sess: &mut Session) {
         });
         if let Some((_, _, v, kind)) = &sess.flash_file {
             ui.add_space(8.0);
-            row(ui, "Version in the file", &format!("{v} ({kind} image)"));
+            row(ui, t("Version in the file"), &crate::tr!("{v} ({kind} image)", v = v, kind = kind));
             if same_version(&current.0, v) {
                 ui.horizontal(|ui| {
-                    pill(ui, "SAME VERSION", AMBER());
-                    ui.label(RichText::new("The board already runs this version.").color(DIM()));
+                    pill(ui, t("SAME VERSION"), AMBER());
+                    ui.label(RichText::new(t("The board already runs this version.")).color(DIM()));
                 });
             }
         }
         ui.add_space(8.0);
-        ui.checkbox(&mut sess.flash_keep, "Keep the BMC's settings (network, users, alerts)");
+        ui.checkbox(&mut sess.flash_keep, t("Keep the BMC's settings (network, users, alerts)"));
         if !sess.flash_keep {
-            ui.label(RichText::new("Unticked, the BMC starts with factory settings: its IP address and passwords may change and you may lose the connection.").color(AMBER()).size(11.5));
+            ui.label(RichText::new(t("Unticked, the BMC starts with factory settings: its IP address and passwords may change and you may lose the connection.")).color(AMBER()).size(11.5));
         }
         ui.add_space(12.0);
         ui.label(
-            RichText::new("Before you start: save a configuration backup (Configuration Backup), and make sure someone can reach the server if the BMC does not come back.")
+            RichText::new(t("Before you start: save a configuration backup (Configuration Backup), and make sure someone can reach the server if the BMC does not come back."))
                 .color(DIM())
                 .size(11.5),
         );
         ui.add_space(10.0);
         let ready = sess.flash_file.is_some() && sess.web.web.is_some() && !demo;
         ui.label(
-            RichText::new("The board checks the file first and shows both versions. Nothing is written until you press Start; Cancel restarts the BMC on its old firmware.")
+            RichText::new(t("The board checks the file first and shows both versions. Nothing is written until you press Start; Cancel restarts the BMC on its old firmware."))
                 .color(DIM())
                 .size(11.5),
         );
         ui.add_space(8.0);
-        if primary(ui, "Upload firmware…", ready) {
+        if primary(ui, t("Upload firmware…"), ready) {
             let (_, _, v, _) = sess.flash_file.as_ref().unwrap();
-sess.web.ask(
-                "Upload BMC firmware",
-                &format!(
-                    "Upload firmware {v} to {}? The BMC enters update mode (consoles and web sessions to it close) and checks the file. You then see both versions and choose Start or Cancel. The server keeps running.",
-                    sys.ip
+            sess.web.ask(
+                t("Upload BMC firmware"),
+                &crate::tr!("Upload firmware {v} to {ip}? The BMC enters update mode (consoles and web sessions to it close) and checks the file. You then see both versions and choose Start or Cancel. The server keeps running.",
+                    v = v,
+                    ip = sys.ip
                 ),
                 "flash",
             );
@@ -723,17 +723,17 @@ sess.web.ask(
         }
     }
     ui.add_space(12.0);
-    card(ui, "BMC stuck in update mode?", |ui| {
-        ui.label("If an earlier update stopped halfway, the BMC stays in update mode until it restarts. A reset brings it back with the firmware it had.");
+    card(ui, t("BMC stuck in update mode?"), |ui| {
+        ui.label(t("If an earlier update stopped halfway, the BMC stays in update mode until it restarts. A reset brings it back with the firmware it had."));
         ui.add_space(10.0);
-        if secondary(ui, "Reset BMC", !demo && (crate::live::connected(sess) || sess.web.web.is_some())) {
-            sess.web.ask("Reset BMC", "Restart the BMC now? It leaves update mode and is unreachable for about a minute. The server keeps running.", "flash-reset");
+        if secondary(ui, t("Reset BMC"), !demo && (crate::live::connected(sess) || sess.web.web.is_some())) {
+            sess.web.ask(t("Reset BMC"), t("Restart the BMC now? It leaves update mode and is unreachable for about a minute. The server keeps running."), "flash-reset");
         }
         if sess.web.take_confirmed("flash-reset") {
             reset_bmc(sys, sess);
         }
         if sess.web.busy("bmcreset") {
-            spinner_line(ui, "Restarting the BMC…");
+            spinner_line(ui, t("Restarting the BMC…"));
         }
         crate::webpages::note(ui, &sess.web);
     });
@@ -744,10 +744,10 @@ sess.web.ask(
 pub fn lock_reason(sess: &Session) -> Option<String> {
     let writing = |j: &Option<Arc<Mutex<Flash>>>| j.as_ref().and_then(|j| j.lock().ok().map(|f| f.writing && !f.done)).unwrap_or(false);
     if writing(&sess.bios_flash) {
-        return Some("Not now: the BIOS is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.".to_string());
+        return Some(t("Not now: the BIOS is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.").to_string());
     }
     writing(&sess.flash).then(|| {
-        "Not now: the BMC firmware is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.".to_string()
+        t("Not now: the BMC firmware is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.").to_string()
     })
 }
 
@@ -757,11 +757,11 @@ fn reset_bmc(sys: &mut System, sess: &mut Session) {
     if sess.web.web.is_some() {
         sess.web.action("bmcreset", &[], |web| {
             web.op("main_bmcreset", &[])?;
-            Ok("The BMC is restarting. Wait about a minute, then sign in again.".into())
+            Ok(t("The BMC is restarting. Wait about a minute, then sign in again.").into())
         });
-        sess.status = "Restarting the BMC…".into();
+        sess.status = t("Restarting the BMC…").into();
     } else {
-        crate::live::start_action(sys, sess, "Resetting the BMC", "Could not reset the BMC", Box::new(crate::live::bmc_cold_reset));
+        crate::live::start_action(sys, sess, t("Resetting the BMC"), t("Could not reset the BMC"), Box::new(crate::live::bmc_cold_reset));
     }
 }
 

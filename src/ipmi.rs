@@ -1114,8 +1114,8 @@ pub fn learn_service_ports(host: &str, user: &str, password: &str) {
     if port == mechanics::DEFAULT_RMCP_PORT || SERVICE_PORTS.lock().unwrap().contains_key(host.trim()) {
         return;
     }
-    let timeout = Duration::from_secs(mechanics::DEFAULT_TIMEOUT_S as u64);
-    if let Ok(mut c) = Client::open(host, user, password, mechanics::DEFAULT_CIPHER_SUITE, timeout, mechanics::DEFAULT_RETRY) {
+    let timeout = crate::mechanics::timeout();
+    if let Ok(mut c) = Client::open(host, user, password, mechanics::DEFAULT_CIPHER_SUITE, timeout, crate::mechanics::retries()) {
         c.close();
     }
 }

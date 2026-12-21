@@ -6,6 +6,7 @@
 //! never through the console's own power message (see
 //! `aten::MSG_POWER_CONTROL`), and is refused while firmware is written.
 
+use crate::i18n::t;
 use eframe::egui::{self, RichText};
 
 use crate::icons::{self, Icon};
@@ -40,6 +41,24 @@ pub const HOLDABLE: [(&str, u32); 4] = [
     ("Left Windows key", KEY_SUPER),
     ("Right Windows key", KEY_SUPER_R),
 ];
+
+/// A key or combination name from `MACROS`, `HOLDABLE` or the console's
+/// `COMBOS` as the menu shows it (the plain key names stay as they are).
+pub fn shown_key(label: &'static str) -> &'static str {
+    match label {
+        "Alt+Space" => t("Alt+Space"),
+        "Alt+Enter" => t("Alt+Enter"),
+        "Alt+Hyphen" => t("Alt+Hyphen"),
+        "Alt+Print Screen" => t("Alt+Print Screen"),
+        "Print Screen" => t("Print Screen"),
+        "Windows key" => t("Windows key"),
+        "Left Alt" => t("Left Alt"),
+        "Right Alt (AltGr)" => t("Right Alt (AltGr)"),
+        "Left Windows key" => t("Left Windows key"),
+        "Right Windows key" => t("Right Windows key"),
+        other => other,
+    }
+}
 
 /// The keysym of one key name in a macro such as "Ctrl+Shift+F5", and
 /// whether Shift is needed to type it.
@@ -89,14 +108,14 @@ fn key_named(name: &str) -> Option<(u32, bool)> {
 pub fn parse_macro(text: &str) -> Result<Vec<u32>, String> {
     let parts: Vec<&str> = text.split('+').map(str::trim).filter(|p| !p.is_empty()).collect();
     if parts.is_empty() {
-        return Err("type a key combination, for example Ctrl+Shift+F5".into());
+        return Err(t("type a key combination, for example Ctrl+Shift+F5").into());
     }
     if parts.len() > 6 {
-        return Err("at most 6 keys at once".into());
+        return Err(t("at most 6 keys at once").into());
     }
     let mut keys = Vec::new();
     for p in &parts {
-        let (ks, shift) = key_named(p).ok_or_else(|| format!("\"{p}\" is not a key this console knows"))?;
+        let (ks, shift) = key_named(p).ok_or_else(|| crate::tr!("\"{p}\" is not a key this console knows", p = p))?;
         if shift && !keys.contains(&KEY_SHIFT) {
             keys.insert(0, KEY_SHIFT);
         }
@@ -130,59 +149,59 @@ fn load_macros() -> Vec<String> {
 }
 
 fn save_macros(list: &[String]) -> Result<(), String> {
-    let p = macros_file().ok_or("no settings folder")?;
+    let p = macros_file().ok_or(t("no settings folder"))?;
     if let Some(d) = p.parent() {
         let _ = std::fs::create_dir_all(d);
     }
-    std::fs::write(&p, list.join("\n") + "\n").map_err(|e| format!("cannot save the macros: {e}"))
+    std::fs::write(&p, list.join("\n") + "\n").map_err(|e| crate::tr!("cannot save the macros: {e}", e = e))
 }
 
 /// The Keys menu: board macros, hold keys, your macros.
 pub fn keys_menu(ui: &mut egui::Ui, sess: &mut Session, can_type: bool) {
     ui.add_enabled_ui(can_type, |ui| {
-        ui.menu_button(RichText::new("Keys").size(12.5), |ui| {
+        ui.menu_button(RichText::new(t("Keys")).size(12.5), |ui| {
             crate::theme::menu_style(ui);
             ui.set_min_width(210.0);
             let mut sent: Option<(String, u32)> = None;
             if let Some(c) = sess.kvm_conn.as_ref() {
                 for (label, mods, key) in MACROS {
-                    if ui.button(label).clicked() {
-                        sent = Some((label.to_string(), crate::pages2::key_combo(c, mods, key)));
+                    if ui.button(shown_key(label)).clicked() {
+                        sent = Some((shown_key(label).to_string(), crate::pages2::key_combo(c, mods, key)));
                         ui.close_menu();
                     }
                 }
-                ui.menu_button("More combinations", |ui| {
+                ui.menu_button(t("More combinations"), |ui| {
                     crate::theme::menu_style(ui);
                     for (label, mods, key) in crate::kvm_view::COMBOS {
                         if MACROS.iter().any(|m| m.0 == label) {
                             continue;
                         }
-                        if ui.button(label).clicked() {
-                            sent = Some((label.to_string(), crate::pages2::key_combo(c, mods, key)));
+                        if ui.button(shown_key(label)).clicked() {
+                            sent = Some((shown_key(label).to_string(), crate::pages2::key_combo(c, mods, key)));
                             ui.close_menu();
                         }
                     }
                 });
                 ui.separator();
-                ui.label(RichText::new("Hold down").size(11.5).color(DIM()));
+                ui.label(RichText::new(t("Hold down")).size(11.5).color(DIM()));
                 for (label, ks) in HOLDABLE {
                     let mut held = sess.kvm_held.contains(&ks);
-                    if ui.checkbox(&mut held, label).clicked() {
+                    if ui.checkbox(&mut held, shown_key(label)).clicked() {
                         c.key(ks, held);
                         if held {
                             sess.kvm_held.push(ks);
-                            sess.status = format!("{label} is held down on the server until you untick it");
+                            sess.status = crate::tr!("{key} is held down on the server until you untick it", key = shown_key(label));
                         } else {
                             sess.kvm_held.retain(|k| *k != ks);
-                            sess.status = format!("{label} released");
+                            sess.status = crate::tr!("{key} released", key = shown_key(label));
                         }
                     }
                 }
                 ui.separator();
-                ui.label(RichText::new("Your macros").size(11.5).color(DIM()));
+                ui.label(RichText::new(t("Your macros")).size(11.5).color(DIM()));
                 let list = sess.kvm_macros.get_or_insert_with(load_macros).clone();
                 if list.is_empty() {
-                    ui.label(RichText::new("None yet").size(12.0).color(DIM()));
+                    ui.label(RichText::new(t("None yet")).size(12.0).color(DIM()));
                 }
                 for m in &list {
                     if ui.button(m).clicked() {
@@ -192,14 +211,14 @@ pub fn keys_menu(ui: &mut egui::Ui, sess: &mut Session, can_type: bool) {
                         ui.close_menu();
                     }
                 }
-                if ui.button("Edit macros…").clicked() {
+                if ui.button(t("Edit macros…")).clicked() {
                     sess.kvm_macro_edit = Some(String::new());
                     ui.close_menu();
                 }
             }
             if let Some((label, n)) = sent {
                 sess.kvm_keys_sent += n;
-                sess.status = format!("Sent {label}");
+                sess.status = crate::tr!("Sent {keys}", keys = label);
             }
         });
     });
@@ -207,7 +226,7 @@ pub fn keys_menu(ui: &mut egui::Ui, sess: &mut Session, can_type: bool) {
 
 /// Power menu: asks first, then the app's IPMI power command runs.
 pub fn power_menu(ui: &mut egui::Ui, sess: &mut Session) {
-    let r = icons::button(ui, Icon::Power, "Power control", false, true);
+    let r = icons::button(ui, Icon::Power, t("Power control"), false, true);
     let id = ui.make_persistent_id("kvm-power-menu");
     if r.clicked() {
         ui.memory_mut(|m| m.toggle_popup(id));
@@ -216,10 +235,10 @@ pub fn power_menu(ui: &mut egui::Ui, sess: &mut Session) {
         crate::theme::menu_style(ui);
         ui.set_min_width(190.0);
         let items: [(&str, &str, &str); 4] = [
-            ("Power on", "power-up", "Switch the server on?"),
-            ("Power off (immediate)", "power-down", "Switch the server off immediately? Unsaved work on it is lost, like pulling the plug."),
-            ("Software shutdown", "graceful shutdown", "Ask the operating system to shut down?"),
-            ("Reset", "reset", "Restart the server immediately? Unsaved work on it is lost."),
+            (t("Power on"), "power-up", t("Switch the server on?")),
+            (t("Power off (immediate)"), "power-down", t("Switch the server off immediately? Unsaved work on it is lost, like pulling the plug.")),
+            (t("Software shutdown"), "graceful shutdown", t("Ask the operating system to shut down?")),
+            (t("Reset"), "reset", t("Restart the server immediately? Unsaved work on it is lost.")),
         ];
         for (label, verb, ask) in items {
             if ui.button(label).clicked() {
@@ -232,7 +251,7 @@ pub fn power_menu(ui: &mut egui::Ui, sess: &mut Session) {
 /// Options: picture quality and keyboard/mouse re-plug (Supermicro iKVM).
 pub fn options_menu(ui: &mut egui::Ui, sess: &mut Session, snap: Option<&crate::vnc::Screen>) {
     let extras = sess.kvm_conn.as_ref().is_some_and(|c| c.aten_extras());
-    let tip = if extras { "Console options" } else { "Console options (this board's console has none)" };
+    let tip = if extras { t("Console options") } else { t("Console options (this board's console has none)") };
     let r = icons::button(ui, Icon::Settings, tip, false, extras);
     let id = ui.make_persistent_id("kvm-options-menu");
     if r.clicked() {
@@ -242,39 +261,39 @@ pub fn options_menu(ui: &mut egui::Ui, sess: &mut Session, snap: Option<&crate::
     egui::popup::popup_below_widget(ui, id, &r, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
         crate::theme::menu_style(ui);
         ui.set_min_width(260.0);
-        ui.label(RichText::new("Picture quality").strong());
+        ui.label(RichText::new(t("Picture quality")).strong());
         let now = snap.map(|s| s.quality).unwrap_or(0);
         let word = |q: u8| match q {
-            1..=3 => "Low",
-            4..=7 => "Medium",
-            _ => "High",
+            1..=3 => t("Low"),
+            4..=7 => t("Medium"),
+            _ => t("High"),
         };
         let mut q = sess.kvm_quality_pick.clamp(1, 11);
         let shown = word(q);
         let changed = ui
             .add(egui::Slider::new(&mut q, 1..=11).step_by(2.0).show_value(false).text(shown))
-            .on_hover_text("Lower quality needs less bandwidth on slow links")
+            .on_hover_text(t("Lower quality needs less bandwidth on slow links"))
             .drag_stopped();
         sess.kvm_quality_pick = q;
         if changed && q != now {
             if let Some(c) = sess.kvm_conn.as_ref() {
                 c.send_aten(crate::aten::video_quality(q));
                 c.refresh();
-                sess.status = format!("Asked the board for {} picture quality", word(q).to_lowercase());
+                sess.status = crate::tr!("Asked the board for {quality} picture quality", quality = word(q).to_lowercase());
             }
         }
         if now > 0 {
-            ui.label(RichText::new(format!("The board sends: {} ({now})", word(now))).size(11.5).color(DIM()));
+            ui.label(RichText::new(crate::tr!("The board sends: {quality} ({now})", quality = word(now), now = now)).size(11.5).color(DIM()));
         }
         ui.separator();
         if ui
-            .button("Re-plug keyboard and mouse")
-            .on_hover_text("Unplugs and plugs back the board's virtual USB keyboard and mouse. Use it when the server stops reacting to them.")
+            .button(t("Re-plug keyboard and mouse"))
+            .on_hover_text(t("Unplugs and plugs back the board's virtual USB keyboard and mouse. Use it when the server stops reacting to them."))
             .clicked()
         {
             if let Some(c) = sess.kvm_conn.as_ref() {
                 c.send_aten(crate::aten::km_hotplug());
-                sess.status = "Re-plugged the virtual keyboard and mouse".into();
+                sess.status = t("Re-plugged the virtual keyboard and mouse").into();
             }
             ui.close_menu();
         }
@@ -285,9 +304,9 @@ pub fn options_menu(ui: &mut egui::Ui, sess: &mut Session, snap: Option<&crate::
 pub fn users_button(ui: &mut egui::Ui, snap: Option<&crate::vnc::Screen>, connected: bool) {
     let users = snap.map(|s| s.users.clone()).unwrap_or_default();
     let tip = match users.len() {
-        0 => "Console users".to_string(),
-        1 => "1 console user".to_string(),
-        n => format!("{n} console users"),
+        0 => t("Console users").to_string(),
+        1 => t("1 console user").to_string(),
+        n => crate::tr!("{n} console users", n = n),
     };
     let r = icons::button(ui, Icon::Users, &tip, users.len() > 1, connected);
     let id = ui.make_persistent_id("kvm-users");
@@ -297,13 +316,13 @@ pub fn users_button(ui: &mut egui::Ui, snap: Option<&crate::vnc::Screen>, connec
     egui::popup::popup_below_widget(ui, id, &r, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
         crate::theme::menu_style(ui);
         ui.set_min_width(300.0);
-        ui.label(RichText::new("Console users").strong());
+        ui.label(RichText::new(t("Console users")).strong());
         if users.is_empty() {
-            ui.label(RichText::new("The board has not reported any (older firmware does not).").size(12.0).color(DIM()));
+            ui.label(RichText::new(t("The board has not reported any (older firmware does not).")).size(12.0).color(DIM()));
             return;
         }
         egui::Grid::new("kvm-users-grid").num_columns(3).spacing([14.0, 4.0]).show(ui, |ui| {
-            for h in ["ID", "User", "Address"] {
+            for h in ["ID", t("User"), t("Address")] {
                 ui.label(RichText::new(h).size(11.5).color(DIM()));
             }
             ui.end_row();
@@ -320,7 +339,7 @@ pub fn users_button(ui: &mut egui::Ui, snap: Option<&crate::vnc::Screen>, connec
 /// Record button and the running time while recording.
 pub fn record_button(ui: &mut egui::Ui, sess: &mut Session, connected: bool) {
     let on = sess.kvm_rec.as_ref().is_some_and(|r| !r.stopping());
-    let tip = if on { "Stop recording" } else { "Record the screen to a movie (Movies folder)" };
+    let tip = if on { t("Stop recording") } else { t("Record the screen to a movie (Movies folder)") };
     let r = icons::button(ui, Icon::Record, tip, on, connected || on);
     if on {
         ui.painter().circle_filled(r.rect.center(), 4.0, RED());
@@ -330,14 +349,14 @@ pub fn record_button(ui: &mut egui::Ui, sess: &mut Session, connected: bool) {
             if let Some(rec) = sess.kvm_rec.as_mut() {
                 rec.stop();
             }
-            sess.status = "Finishing the recording…".into();
+            sess.status = t("Finishing the recording…").into();
         } else {
             match crate::record::Recorder::start(&sess.kvm_host) {
                 Ok(rec) => {
-                    sess.status = format!("Recording to {}", rec.path.display());
+                    sess.status = crate::tr!("Recording to {path}", path = rec.path.display());
                     sess.kvm_rec = Some(rec);
                 }
-                Err(e) => sess.status = format!("Could not record: {e}"),
+                Err(e) => sess.status = crate::tr!("Could not record: {e}", e = e),
             }
         }
     }
@@ -368,8 +387,8 @@ pub fn record_tick(sess: &mut Session) -> bool {
     let finished = rec.progress.lock().ok().and_then(|p| p.finished.clone());
     if let Some(result) = finished {
         sess.status = match result {
-            Ok(path) => format!("Recording saved to {path}"),
-            Err(e) => format!("Recording not saved: {e}"),
+            Ok(path) => crate::tr!("Recording saved to {path}", path = path),
+            Err(e) => crate::tr!("Recording not saved: {e}", e = e),
         };
         sess.kvm_rec = None;
     }
@@ -395,7 +414,7 @@ pub fn dialogs(ctx: &egui::Context, sess: &mut Session) {
                         sess.power_go = Some(verb.clone());
                         close = true;
                     }
-                    if ui.button("Cancel").clicked() {
+                    if ui.button(t("Cancel")).clicked() {
                         close = true;
                     }
                 });
@@ -410,7 +429,7 @@ pub fn dialogs(ctx: &egui::Context, sess: &mut Session) {
         let mut list = sess.kvm_macros.get_or_insert_with(load_macros).clone();
         let mut text = sess.kvm_macro_edit.clone().unwrap_or_default();
         let mut changed = false;
-        egui::Window::new("Your macros")
+        egui::Window::new(t("Your macros"))
             .id(egui::Id::new("kvm-macros"))
             .open(&mut open)
             .collapsible(false)
@@ -419,15 +438,15 @@ pub fn dialogs(ctx: &egui::Context, sess: &mut Session) {
             // Opens in the middle; drag the title bar to move it.
             .default_pos(ctx.screen_rect().center())
             .show(ctx, |ui| {
-                ui.label("Key combinations you send often, for the Keys menu.");
-                ui.label(RichText::new("Examples: Ctrl+Shift+Esc, Ctrl+Alt+F2, Win+R, Alt+SysRq+B").size(12.0).color(DIM()));
+                ui.label(t("Key combinations you send often, for the Keys menu."));
+                ui.label(RichText::new(t("Examples: Ctrl+Shift+Esc, Ctrl+Alt+F2, Win+R, Alt+SysRq+B")).size(12.0).color(DIM()));
                 ui.add_space(6.0);
                 let parsed = parse_macro(&text);
                 ui.horizontal(|ui| {
-                    let r = ui.add(egui::TextEdit::singleline(&mut text).hint_text("Ctrl+Shift+F5").desired_width(220.0));
+                    let r = ui.add(egui::TextEdit::singleline(&mut text).hint_text(t("Ctrl+Shift+F5")).desired_width(220.0));
                     let ok = parsed.is_ok() && !list.iter().any(|m| m.eq_ignore_ascii_case(text.trim()));
                     let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                    if ui.add_enabled(ok, egui::Button::new("Add")).clicked() || (ok && enter) {
+                    if ui.add_enabled(ok, egui::Button::new(t("Add"))).clicked() || (ok && enter) {
                         list.push(text.trim().to_string());
                         text.clear();
                         changed = true;
@@ -442,7 +461,7 @@ pub fn dialogs(ctx: &egui::Context, sess: &mut Session) {
                     ui.horizontal(|ui| {
                         ui.label(m);
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.small_button("Remove").clicked() {
+                            if ui.small_button(t("Remove")).clicked() {
                                 remove = Some(i);
                             }
                         });
@@ -480,11 +499,11 @@ pub const IPMIVIEW_URL: &str = "https://www.supermicro.com/en/solutions/manageme
 /// Lets the user pick an IPMIView folder (or IPMIView.app) and keeps its
 /// console certificates in the app's folder.
 pub fn choose_ipmiview(sess: &mut Session) {
-    let Some(dir) = rfd::FileDialog::new().set_title("Choose your IPMIView folder").pick_folder() else { return };
+    let Some(dir) = rfd::FileDialog::new().set_title(t("Choose your IPMIView folder")).pick_folder() else { return };
     match crate::tls::adopt_ipmiview(&dir) {
         Ok(msg) => {
             sess.kvm_cert_dir = dir.display().to_string();
-            sess.status = format!("{msg}. Connect the console again.");
+            sess.status = crate::tr!("{msg}. Connect the console again.", msg = msg);
         }
         Err(e) => sess.status = e,
     }
@@ -492,7 +511,7 @@ pub fn choose_ipmiview(sess: &mut Session) {
 
 /// Above the picture when the board wants IPMIView's certificate.
 pub fn certificate_banner(ui: &mut egui::Ui, sess: &mut Session, snap: Option<&crate::vnc::Screen>) {
-    let needs = snap.is_some_and(|s| !s.connected && s.status.starts_with(crate::tls::NEEDS_CERT));
+    let needs = snap.is_some_and(|s| !s.connected && s.status.contains(t(crate::tls::NEEDS_CERT)));
     if !needs {
         return;
     }
@@ -502,16 +521,14 @@ pub fn certificate_banner(ui: &mut egui::Ui, sess: &mut Session, snap: Option<&c
         .inner_margin(egui::Margin::symmetric(12.0, 8.0))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new("This board's console needs a certificate from Supermicro's IPMIView").strong());
-            ui.label(
-                "Only the remote console of some older boards asks for it; everything else works without it. \
-                 If you have IPMIView 2.25 or later, choose its folder once and BMC Studio keeps a copy.",
-            );
+            ui.label(RichText::new(t("This board's console needs a certificate from Supermicro's IPMIView")).strong());
+            ui.label(t("Only the remote console of some older boards asks for it; everything else works without it. \
+                 If you have IPMIView 2.25 or later, choose its folder once and BMC Studio keeps a copy."));
             ui.horizontal(|ui| {
-                if ui.button("Choose IPMIView folder…").clicked() {
+                if ui.button(t("Choose IPMIView folder…")).clicked() {
                     choose_ipmiview(sess);
                 }
-                ui.hyperlink_to("Get IPMIView (free, from Supermicro)", IPMIVIEW_URL);
+                ui.hyperlink_to(t("Get IPMIView (free, from Supermicro)"), IPMIVIEW_URL);
             });
         });
     ui.add_space(6.0);

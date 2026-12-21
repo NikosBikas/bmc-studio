@@ -4,6 +4,7 @@
 //! call them only when the Login page has connected to an actual BMC. The
 //! sample systems keep their generated data.
 
+use crate::i18n::t;
 use crate::ipmi_cmds;
 use crate::mechanics;
 use crate::model::{FruGroup, Kind, PsuRow, Sensor, System, UserAccount};
@@ -13,9 +14,9 @@ fn client<'a>(sess: &'a mut Session) -> Result<&'a mut crate::ipmi::Client, Stri
     let busy = sess.live_job.is_some();
     sess.client.as_mut().ok_or_else(|| {
         if busy {
-            "the board is still answering the previous request; try again in a moment".to_string()
+            t("the board is still answering the previous request; try again in a moment").to_string()
         } else {
-            "not connected to a board".to_string()
+            t("not connected to a board").to_string()
         }
     })
 }
@@ -53,12 +54,12 @@ pub fn start_action(sys: &System, sess: &mut Session, label: &'static str, fail:
         return;
     }
     if sess.live_job.is_some() {
-        sess.status = format!("{label}: waiting for the board…");
+        sess.status = crate::tr!("{label}: waiting for the board…", label = label);
         sess.pending = Some(Pending { label, fail: fail.to_string(), run });
         return;
     }
     let Some(c) = sess.client.take() else {
-        sess.status = format!("{fail}: not connected to a board");
+        sess.status = crate::tr!("{fail}: not connected to a board", fail = fail);
         return;
     };
     let mut copy = sys.clone();
@@ -78,7 +79,7 @@ pub fn start_action(sys: &System, sess: &mut Session, label: &'static str, fail:
             sess.live_job = Some(LiveJob { what: "action", rx });
             sess.status = format!("{label}…");
         }
-        Err(e) => sess.status = format!("cannot start a worker: {e}"),
+        Err(e) => sess.status = crate::tr!("cannot start a worker: {e}", e = e),
     }
 }
 
@@ -117,20 +118,20 @@ pub fn start_job(sys: &System, sess: &mut Session, what: &'static str) -> bool {
             tmp.login_id = login;
             let ch = LAN_CHANNEL;
             let result = match what {
-                "sensors" => load_sensors(&mut copy, &mut tmp).map(|n| format!("Read {n} sensors from the board")),
-                "readings" => refresh_readings(&mut copy, &mut tmp).map(|n| format!("Refreshing sensors' status completed ({n} sensors)")),
+                "sensors" => load_sensors(&mut copy, &mut tmp).map(|n| crate::tr!("Read {n} sensors from the board", n = n)),
+                "readings" => refresh_readings(&mut copy, &mut tmp).map(|n| crate::tr!("Refreshing sensors' status completed ({n} sensors)", n = n)),
                 // Event names come from the cached sensor records; no
                 // sensor values are read first.
-                "sel" => load_sel(&mut copy, &mut tmp).map(|n| format!("Read {n} events from the board")),
+                "sel" => load_sel(&mut copy, &mut tmp).map(|n| crate::tr!("Read {n} events from the board", n = n)),
                 // Keeps an idle session open (boards drop it after about a
                 // minute), so the next click does not wait for a new login.
                 "ping" => match tmp.client.as_mut() {
                     Some(c) => ipmi_cmds::get_device_id(c).map(|_| String::new()),
                     None => Err("not connected".into()),
                 },
-                "users" => load_users(&mut copy, &mut tmp, ch).map(|n| format!("Read {n} user slots from the board")),
+                "users" => load_users(&mut copy, &mut tmp, ch).map(|n| crate::tr!("Read {n} user slots from the board", n = n)),
                 "lan" => load_lan(&mut copy, &mut tmp, ch),
-                "fru" => load_fru(&mut copy, &mut tmp).map(|n| format!("Reading FRU data done ({n} areas)")),
+                "fru" => load_fru(&mut copy, &mut tmp).map(|n| crate::tr!("Reading FRU data done ({n} areas)", n = n)),
                 _ => Err(format!("unknown read {what}")),
             };
             read_power(&mut copy, &mut tmp);
@@ -140,12 +141,12 @@ pub fn start_job(sys: &System, sess: &mut Session, what: &'static str) -> bool {
         Ok(_) => {
             sess.live_job = Some(LiveJob { what, rx });
             if what != "readings" && what != "ping" {
-                sess.status = "Reading from the board…".into();
+                sess.status = t("Reading from the board…").into();
             }
             true
         }
         Err(e) => {
-            sess.status = format!("cannot start a worker: {e}");
+            sess.status = crate::tr!("cannot start a worker: {e}", e = e);
             false
         }
     }
@@ -160,7 +161,7 @@ pub fn poll_job(sys: &mut System, sess: &mut Session) -> bool {
         Err(std::sync::mpsc::TryRecvError::Empty) => return false,
         Err(std::sync::mpsc::TryRecvError::Disconnected) => {
             sess.live_job = None;
-            sess.status = "the board read stopped unexpectedly; log in again".into();
+            sess.status = t("the board read stopped unexpectedly; log in again").into();
             return true;
         }
     };
@@ -209,12 +210,17 @@ pub fn poll_job(sys: &mut System, sess: &mut Session) -> bool {
         // next read.
         _ if what == "ping" => {}
         Ok(m) => {
-            if what != "readings" || sess.status.starts_with("Reading") {
+            // A refresh the user asked for (its status still says it is
+            // reading) shows its result; the periodic one stays quiet.
+            let reading = sess.status.starts_with("Reading")
+                || sess.status == t("Reading from the board…")
+                || sess.status == t("Reading sensor values…");
+            if what != "readings" || reading {
                 sess.status = m;
             }
         }
         Err(e) if what == "action" => sess.status = e,
-        Err(e) => sess.status = format!("Could not read the board: {e}"),
+        Err(e) => sess.status = crate::tr!("Could not read the board: {e}", e = e),
     }
     // An action clicked meanwhile goes now.
     if let Some(p) = sess.pending.take() {
@@ -289,12 +295,13 @@ pub enum Power {
 
 pub fn power(sys: &mut System, sess: &mut Session, action: Power) -> Result<String, String> {
     let c = client(sess)?;
-    let (code, verb) = match action {
-        Power::Up => (ipmi_cmds::POWER_UP, "power up"),
-        Power::Down => (ipmi_cmds::POWER_DOWN, "power down"),
-        Power::Cycle => (ipmi_cmds::POWER_CYCLE, "power cycle"),
-        Power::Reset => (ipmi_cmds::HARD_RESET, "hard reset"),
-        Power::Graceful => (ipmi_cmds::SOFT_SHUTDOWN, "graceful shutdown"),
+    // The verb in English for the log, and as the status line shows it.
+    let (code, verb, shown) = match action {
+        Power::Up => (ipmi_cmds::POWER_UP, "power up", t("power up")),
+        Power::Down => (ipmi_cmds::POWER_DOWN, "power down", t("power down")),
+        Power::Cycle => (ipmi_cmds::POWER_CYCLE, "power cycle", t("power cycle")),
+        Power::Reset => (ipmi_cmds::HARD_RESET, "hard reset", t("hard reset")),
+        Power::Graceful => (ipmi_cmds::SOFT_SHUTDOWN, "graceful shutdown", t("graceful shutdown")),
     };
     // Every power command is written down, so one can always be traced.
     crate::store::log(&format!("{} chassis control: {verb} (code {code}) sent", sys.ip));
@@ -311,7 +318,7 @@ pub fn power(sys: &mut System, sess: &mut Session, action: Power) -> Result<Stri
             }
         }
     }
-    Ok(format!("Chassis Control: {verb} sent to {}", sys.ip))
+    Ok(crate::tr!("Chassis Control: {verb} sent to {ip}", verb = shown, ip = sys.ip))
 }
 
 pub fn identify(sys: &mut System, sess: &mut Session, on: bool) -> Result<String, String> {
@@ -319,24 +326,21 @@ pub fn identify(sys: &mut System, sess: &mut Session, on: bool) -> Result<String
     // 0 stops the blink; 15 seconds is the interval the original asks for.
     ipmi_cmds::chassis_identify(c, if on { 15 } else { 0 })?;
     sys.bmc.uid_blink = on;
-    Ok(format!(
-        "Chassis Identify: UID {} ({})",
-        if on { "on" } else { "off" },
-        sys.ip
-    ))
+    Ok(if on {
+        crate::tr!("Chassis Identify: UID on ({ip})", ip = sys.ip)
+    } else {
+        crate::tr!("Chassis Identify: UID off ({ip})", ip = sys.ip)
+    })
 }
 
 /// The boot options list index → the boot flags byte the board keeps.
 pub fn set_boot_option(sys: &mut System, sess: &mut Session, index: usize) -> Result<String, String> {
     let c = client(sess)?;
     ipmi_cmds::set_boot_flags(c, index as u8 & 0x0f)?;
-    Ok(format!(
-        "Set System Boot Options: {} ({}), valid once",
-        crate::model::BOOT_OPTIONS
-            .get(index)
-            .copied()
-            .unwrap_or("None"),
-        sys.ip
+    Ok(crate::tr!(
+        "Set System Boot Options: {option} ({ip}), valid once",
+        option = t(crate::model::BOOT_OPTIONS.get(index).copied().unwrap_or("None")),
+        ip = sys.ip
     ))
 }
 
@@ -382,7 +386,7 @@ pub fn bmc_cold_reset(sys: &mut System, sess: &mut Session) -> Result<String, St
     let c = client(sess)?;
     crate::store::log(&format!("{} BMC cold reset sent", sys.ip));
     ipmi_cmds::bmc_cold_reset(c)?;
-    Ok(format!("{} is restarting its BMC; connect again in about a minute.", sys.ip))
+    Ok(crate::tr!("{ip} is restarting its BMC; connect again in about a minute.", ip = sys.ip))
 }
 
 pub fn read_fan_mode(sys: &mut System, sess: &mut Session) -> Result<(), String> {
@@ -399,19 +403,19 @@ pub fn set_fan_mode(sys: &mut System, sess: &mut Session, index: usize) -> Resul
         .get(index)
         .copied()
         .flatten()
-        .ok_or_else(|| "this fan mode has no known code for this board".to_string())?;
+        .ok_or_else(|| t("this fan mode has no known code for this board").to_string())?;
     let c = client(sess)?;
     crate::store::log(&format!("{} fan mode set to {}", sys.ip, crate::model::FAN_MODES[index]));
     ipmi_cmds::set_fan_mode(c, code)?;
     sys.bmc.fan_mode = index;
-    Ok(format!("Fan mode set to {} on {}", crate::model::FAN_MODES[index], sys.ip))
+    Ok(crate::tr!("Fan mode set to {mode} on {ip}", mode = t(crate::model::FAN_MODES[index]), ip = sys.ip))
 }
 
 pub fn clear_intrusion(sys: &mut System, sess: &mut Session) -> Result<String, String> {
     let c = client(sess)?;
     ipmi_cmds::clear_chassis_intrusion(c)?;
     crate::store::log(&format!("{} chassis intrusion cleared", sys.ip));
-    Ok(format!("Chassis intrusion cleared on {}", sys.ip))
+    Ok(crate::tr!("Chassis intrusion cleared on {ip}", ip = sys.ip))
 }
 
 pub fn clear_sel(sys: &mut System, sess: &mut Session) -> Result<String, String> {
@@ -419,7 +423,7 @@ pub fn clear_sel(sys: &mut System, sess: &mut Session) -> Result<String, String>
     ipmi_cmds::clear_sel(c)?;
     sys.bmc.sel.clear();
     sys.bmc.sel_recent_erased = chrono::Local::now().format("%Y-%m-%d %H:%M:%S").to_string();
-    Ok("Clear System Event Log done".into())
+    Ok(t("Clear System Event Log done").into())
 }
 
 pub fn load_fru(sys: &mut System, sess: &mut Session) -> Result<usize, String> {
@@ -511,7 +515,7 @@ pub fn load_lan(sys: &mut System, sess: &mut Session, channel: u8) -> Result<Str
     lan.vlan = info.vlan.is_some();
     lan.vlan_id = info.vlan.map(|v| v.to_string()).unwrap_or_default();
     lan.rmcp_port = "623".into();
-    Ok("Get LAN Configuration Parameters succeeded".into())
+    Ok(t("Get LAN Configuration Parameters succeeded").into())
 }
 
 /// Writes the Network tab back to the board.
@@ -522,7 +526,7 @@ pub fn save_lan(sys: &mut System, sess: &mut Session, channel: u8) -> Result<Str
             lan.vlan_id
                 .trim()
                 .parse::<u16>()
-                .map_err(|_| "the VLAN id is not a number".to_string())?,
+                .map_err(|_| t("the VLAN id is not a number").to_string())?,
         )
     } else {
         None
@@ -538,9 +542,9 @@ pub fn save_lan(sys: &mut System, sess: &mut Session, channel: u8) -> Result<Str
     let moved = !want.dhcp && want.ip.trim() != sys.ip.trim();
     ipmi_cmds::set_lan_info(client(sess)?, channel, &want)?;
     Ok(if moved {
-        format!("Network settings saved. The BMC now answers on {}; add it under that address.", want.ip.trim())
+        crate::tr!("Network settings saved. The BMC now answers on {ip}; add it under that address.", ip = want.ip.trim())
     } else {
-        "Network settings saved".into()
+        t("Network settings saved").into()
     })
 }
 
@@ -570,24 +574,24 @@ pub fn save_user(
 ) -> Result<String, String> {
     let name = name.trim();
     if name.is_empty() {
-        return Err("the user name is empty".into());
+        return Err(t("the user name is empty").into());
     }
     let id = match id {
         Some(i) => i,
         None => {
             if sys.bmc.users.iter().any(|u| u.name == name) {
-                return Err(format!("a user named {name} already exists"));
+                return Err(crate::tr!("a user named {name} already exists", name = name));
             }
             sys.bmc
                 .users
                 .iter()
                 .find(|u| u.id >= 2 && (u.name.is_empty() || u.name == "(empty)"))
                 .map(|u| u.id)
-                .ok_or("the board has no free user slot")?
+                .ok_or(t("the board has no free user slot"))?
         }
     };
     if id < 2 {
-        return Err("user 1 is the board's anonymous user and cannot be changed".into());
+        return Err(t("user 1 is the board's anonymous user and cannot be changed").into());
     }
     let level = privilege_level(privilege);
     let c = client(sess)?;
@@ -597,32 +601,37 @@ pub fn save_user(
     }
     ipmi_cmds::set_user_access(c, LAN_CHANNEL, id, level)?;
     // SOL is optional on some firmware; the user is still saved without it.
-    let sol_note = match ipmi_cmds::set_user_sol(c, LAN_CHANNEL, id, sol) {
-        Ok(()) => "",
-        Err(_) => " (the board did not accept the SOL setting)",
-    };
+    let sol_ok = ipmi_cmds::set_user_sol(c, LAN_CHANNEL, id, sol).is_ok();
     ipmi_cmds::set_user_enabled(c, id, level != 0x0f)?;
     load_users(sys, sess, LAN_CHANNEL)?;
-    Ok(format!("User {name} saved{sol_note}"))
+    Ok(if sol_ok {
+        crate::tr!("User {name} saved", name = name)
+    } else {
+        crate::tr!("User {name} saved (the board did not accept the SOL setting)", name = name)
+    })
 }
 
 pub fn set_user_enabled(sys: &mut System, sess: &mut Session, id: u8, on: bool) -> Result<String, String> {
     if id < 2 {
-        return Err("user 1 is the board's anonymous user and cannot be changed".into());
+        return Err(t("user 1 is the board's anonymous user and cannot be changed").into());
     }
     ipmi_cmds::set_user_enabled(client(sess)?, id, on)?;
     load_users(sys, sess, LAN_CHANNEL)?;
-    Ok(format!("User {id} {}", if on { "enabled" } else { "disabled" }))
+    Ok(if on {
+        crate::tr!("User {id} enabled", id = id)
+    } else {
+        crate::tr!("User {id} disabled", id = id)
+    })
 }
 
 /// "Deleting" a user the way BMC web pages do: disable it, take its access
 /// away and clear the name.
 pub fn delete_user(sys: &mut System, sess: &mut Session, id: u8) -> Result<String, String> {
     if id < 2 {
-        return Err("user 1 is the board's anonymous user and cannot be deleted".into());
+        return Err(t("user 1 is the board's anonymous user and cannot be deleted").into());
     }
     if sess.login_id.trim() == sys.bmc.users.iter().find(|u| u.id == id).map(|u| u.name.as_str()).unwrap_or("") {
-        return Err("this is the user you are logged in as".into());
+        return Err(t("this is the user you are logged in as").into());
     }
     let c = client(sess)?;
     ipmi_cmds::set_user_enabled(c, id, false)?;
@@ -630,5 +639,5 @@ pub fn delete_user(sys: &mut System, sess: &mut Session, id: u8) -> Result<Strin
     // Some firmware refuses an empty name; the user is disabled either way.
     let _ = ipmi_cmds::set_user_name(c, id, "");
     load_users(sys, sess, LAN_CHANNEL)?;
-    Ok(format!("User {id} deleted"))
+    Ok(crate::tr!("User {id} deleted", id = id))
 }

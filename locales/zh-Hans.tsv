@@ -1,0 +1,1372 @@
+# BMC Studio interface text: English<TAB>translation. \n, \t and \\ are escaped.
+ (the password could not be saved: {e})	 （密码未能保存：{e}）
+ · {what}	 · {what}
+"{p}" is not a key this console knows	“{p}”不是此控制台可识别的按键
+% efficient	% 效率
+(an empty page)	（空白页）
++  Add a system	+  添加系统
+1 console user	1 个控制台用户
+1 to 30 minutes, or 0 to never sign out.	1 至 30 分钟，0 表示永不注销。
+1 · Licence	1 · 许可证
+2 · BIOS file	2 · BIOS 文件
+3 · Write the BIOS	3 · 写入 BIOS
+A Supermicro product key unlocks extra BMC features such as BIOS update from the web and RAID management.	Supermicro 产品密钥可解锁额外的 BMC 功能，例如通过网页更新 BIOS 和 RAID 管理。
+A board that stays silent is given up on after about {worst} s.	若主板持续无响应，约 {worst} 秒后放弃。
+A product key has only 0–9 and A–F; this one has {chars}.	产品密钥只包含 0–9 和 A–F；此密钥包含 {chars}。
+A test alert was sent. Check that it arrived.	已发送测试警报。请确认是否收到。
+AC input	AC 输入
+AC lost	AC 断电
+ACCEPT (allow)	ACCEPT（允许）
+ACPI Power State	ACPI 电源状态
+ACPI System Power State	系统 ACPI 电源状态
+AMI BIOS image	AMI BIOS 映像
+About BMC Studio	关于 BMC Studio
+Absolute	绝对
+Absolute (Windows, Ubuntu, RHEL 6 and later)	绝对（Windows、Ubuntu、RHEL 6 及更高版本）
+Account lockout duration	账户锁定时长
+Activate	激活
+Activate a product key	激活产品密钥
+Activate session successful	激活会话成功
+Activate session successful{note}	激活会话成功{note}
+Activated	已激活
+Active Directory	活动目录
+Active Directory settings saved.	活动目录设置已保存。
+Active Interface	活动接口
+Add	增加
+Add User	增加用户
+Add a new system...	添加新系统...
+Add a system	添加系统
+Add a system with + (or File → New System…), or use Discover devices to find BMCs on your network.	使用 +（或 文件 → 新建系统…）添加系统，或使用“发现设备”查找网络中的 BMC。
+Add group	添加组
+Add rule	新增规则
+Address	地址
+Address/mask	地址/掩码
+Addresses, VLAN, DNS (IPMI)	地址、VLAN、DNS（IPMI）
+Add…	增加…
+Administrator	管理员
+Administrator only	仅管理员
+Advanced Settings	高级设定
+Alert {n}	警报 {n}
+Alert {n} cleared.	警报 {n} 已清除。
+Alert {n} saved.	警报 {n} 已保存。
+Alerts	警报
+All	全部
+Allow or block addresses	允许或阻止地址
+Alt+Enter	Alt+Enter
+Alt+Hyphen	Alt+Hyphen
+Alt+Print Screen	Alt+Print Screen
+Alt+Space	Alt+Space
+Another user is updating this board (the update lock is taken).	另一用户正在更新此主板（更新锁已被占用）。
+Another user is updating this board (the update lock is taken). Wait for the BMC to restart.	另一用户正在更新此主板（更新锁已被占用）。请等待 BMC 重启。
+Are you sure that you want to cold reset the BMC? This session will be terminated.	确定要冷重置 BMC 吗？此会话将被终止。
+Are you sure that you want to reboot the system?	确定要重启系统吗？
+Are you sure that you want to warm reset the BMC? This session will be terminated.	确定要热重置 BMC 吗？此会话将被终止。
+Are you sure to power down the system?	确定要关闭系统电源吗？
+Are you sure to power up the system?	确定要打开系统电源吗？
+Are you sure to reset the system?	确定要重置系统吗？
+Are you sure to shutdown the system?	确定要关闭系统吗？
+Are you sure you want to delete user {name} (ID {id})?	确定要删除用户 {name}（ID {id}）吗？
+Ask the board to redraw the whole screen	让主板重绘整个屏幕
+Ask the operating system to shut down (soft power off)?	要求操作系统关机（软关机）？
+Ask the operating system to shut down?	要求操作系统关机？
+Asked the board for {quality} picture quality	已向主板请求 {quality} 画质
+Asking {host} for a console token…	正在向 {host} 请求控制台令牌…
+Authentication	认证
+Authentication key	认证密钥
+Auto Detection	自动检测
+Automatic	自动
+BIOS	BIOS
+BIOS Update	BIOS 更新
+BIOS Version	BIOS 版本
+BIOS build time	BIOS 生成时间
+BIOS in the file	文件中的 BIOS
+BIOS on the board	主板上的 BIOS
+BIOS settings may go back to their defaults with a new BIOS. Note any you changed (boot order, RAID mode, virtualisation).	新 BIOS 可能使 BIOS 设置恢复默认值。请记下您更改过的设置（启动顺序、RAID 模式、虚拟化）。
+BIOS update failed.	BIOS 更新失败。
+BIOS upload failed.	BIOS 上传失败。
+BIOS version	BIOS 版本
+BIOS written. The server uses it from its next start.	BIOS 已写入。服务器将在下次启动时使用。
+BMC	BMC
+BMC Firmware	BMC 固件
+BMC MAC address	BMC MAC 地址
+BMC Mode	BMC 模式
+BMC Reset	BMC 重置
+BMC Setting	BMC 设定
+BMC Studio	BMC Studio
+BMC Studio Help	BMC Studio 帮助
+BMC cold reset requested, session will be terminated	已请求 BMC 冷重置，会话将被终止
+BMC configuration	BMC 配置
+BMC firmware	BMC 固件
+BMC host name	BMC 主机名
+BMC key (KG)	BMC 密钥（KG）
+BMC stuck in update mode?	BMC 卡在更新模式？
+BMC warm reset requested, session will be terminated	已请求 BMC 热重置，会话将被终止
+BREAK	BREAK
+Back to the system	返回系统
+Battery OK	电池正常
+Battery failed	电池故障
+Battery run time	电池续航时间
+Baud Rate (bps)	波特率（bps）
+Before you start: save a configuration backup (Configuration Backup), and make sure someone can reach the server if the BMC does not come back.	开始之前：请保存配置备份（配置备份），并确保 BMC 未恢复时有人能到达服务器现场。
+Bind DN	Bind DN
+Bind password	Bind 密码
+Blinking	闪烁
+Board Model	主板型号
+Board clock	主板时钟
+Board time now	主板当前时间
+Boards without PMBus power supplies cannot show their readings here.	没有 PMBus 电源的主板无法在此显示读数。
+Boot Control	启动控制
+Both are PEM text files. The key must not have a passphrase.	两者均为 PEM 文本文件。密钥不能设置口令。
+Both keys need 8+ characters with an upper-case letter, a lower-case letter and a digit.	两个密钥都需要至少 8 个字符，且包含大写字母、小写字母和数字。
+Bring the console window to the front	将控制台窗口置于最前
+Browsers warn about this board's web page because its certificate is the factory one. BMC Studio can make a certificate for this board alone, put it on the board and trust it on this computer, so the page opens with a padlock.	浏览器会对此主板的网页发出警告，因为其证书是出厂证书。BMC Studio 可以为此主板单独生成证书，安装到主板上并在本机信任它，使网页以锁形图标正常打开。
+Built	生成时间
+CONNECTED	已连接
+CPLD Version	CPLD 版本
+CPLD version	CPLD 版本
+Callback	回调
+Can't save to file! {error}	无法保存到文件！{error}
+Cancel	取消
+Cancelled. Nothing was written.	已取消。未写入任何内容。
+Cancelled. The BMC restarted on its old firmware; nothing was written.	已取消。BMC 已使用旧固件重启；未写入任何内容。
+Cancelled; the BMC is still starting. Give it a minute.	已取消；BMC 仍在启动中。请稍等一分钟。
+Cancelling the update on the board…	正在取消主板上的更新…
+Cancelling: the BMC leaves update mode and restarts (about a minute)…	正在取消：BMC 将退出更新模式并重启（约一分钟）…
+Certificate (.pem, .cert)	证书（.pem、.cert）
+Change mouse mode	更改鼠标模式
+Change the mouse mode? Close any open remote console and open it again to use it.	要更改鼠标模式吗？请关闭所有已打开的远程控制台并重新打开以使用新模式。
+Change web ports	更改 Web 端口
+Changes to users are written to the board as you make them	对用户的更改会即时写入主板
+Chassis Control	机箱控制
+Chassis Control failed	机箱控制失败
+Chassis Control: {verb} sent to {ip}	机箱控制：已向 {ip} 发送 {verb}
+Chassis Identify	机箱识别
+Chassis Identify failed	机箱识别失败
+Chassis Identify: UID off ({ip})	机箱识别：UID 关（{ip}）
+Chassis Identify: UID on ({ip})	机箱识别：UID 开（{ip}）
+Chassis Power	机箱电源
+Chassis intrusion cleared (sample system)	已清除机箱入侵（示例系统）
+Chassis intrusion cleared on {ip}	已清除 {ip} 上的机箱入侵
+Chassis power is OFF	机箱电源已关闭
+Chassis power is ON	机箱电源已打开
+Checking that no other update is running…	正在检查是否有其他更新正在进行…
+Choose .bin file…	选择 .bin 文件…
+Choose BIOS file…	选择 BIOS 文件…
+Choose IPMIView folder…	选择 IPMIView 文件夹…
+Choose the BIOS file first (step 2).	请先选择 BIOS 文件（步骤 2）。
+Choose your IPMIView folder	选择您的 IPMIView 文件夹
+Choose…	选择…
+Cipher Suite	密码套件
+Clear	清除
+Clear Chassis Intrusion	清除机箱入侵
+Clear System Event Log done	清除系统事件日志完成
+Clear alert	清除警报
+Clear alert {n}? It stops sending.	要清除警报 {n} 吗？它将停止发送。
+Clear the search	清除搜索
+Clearing chassis intrusion	正在清除机箱入侵
+Clearing the event log	正在清除事件日志
+Click for 100 %	点击以 100 % 显示
+Click the screen to control it	点击屏幕以进行控制
+Click to control this server	点击以控制此服务器
+Clipboard	剪贴板
+Clock, time zone, NTP	时钟、时区、NTP
+Close	关闭
+Close Other Sessions	关闭其他会话
+Close Session	关闭会话
+Close Window	关闭窗口
+Close session	关闭会话
+Close this session	关闭此会话
+Communities cannot contain # or %.	团体名不能包含 # 或 %。
+Community	团体名
+Community, receivers (IPMI)	团体名、接收方（IPMI）
+Configuration Backup	配置备份
+Configuration loaded. The BMC restarts; wait about a minute and connect again.	配置已加载。BMC 将重启；请等待约一分钟后重新连接。
+Confirm	确认
+Confirm Save	确认保存
+Connect	连接
+Connect Drive	连接驱动器
+Connect ISO	连接 ISO
+Connected · power off	已连接 · 电源关闭
+Connected · power on	已连接 · 电源打开
+Connecting…	正在连接…
+Connection Timeout	连接超时
+Connection settings	连接设置
+Console	控制台
+Console open	控制台已打开
+Console options	控制台选项
+Console options (this board's console has none)	控制台选项（此主板的控制台没有选项）
+Console output above is sample text from the demo BMC data.	上方的控制台输出是演示 BMC 数据中的示例文本。
+Console redirection is stopped. Press Start to open the text console.	控制台重定向已停止。按“开始”打开文本控制台。
+Console type	控制台类型
+Console users	控制台用户
+Console window	控制台窗口
+Control allowed: click the screen to use it	已允许控制：点击屏幕即可使用
+Controlling the server  ·  {keys} releases	正在控制服务器  ·  按 {keys} 释放
+Copied	已复制
+Copy	复制
+Copy screen as picture	将屏幕复制为图片
+Cores (active)	核心数（活动）
+Could not clear the chassis intrusion	无法清除机箱入侵
+Could not copy the screen: {e}	无法复制屏幕：{e}
+Could not open a browser: {error}	无法打开浏览器：{error}
+Could not open the console: {error}	无法打开控制台：{error}
+Could not read from the board: {e}	无法从主板读取：{e}
+Could not read it: {e}	无法读取：{e}
+Could not read the board: {e}	无法读取主板：{e}
+Could not read the fan mode	无法读取风扇模式
+Could not read the file: {error}	无法读取文件：{error}
+Could not read the file: {e}	无法读取文件：{e}
+Could not record: {e}	无法录制：{e}
+Could not reset the BMC	无法重置 BMC
+Could not save it: {error}	无法保存：{error}
+Could not save the groups: {e}	无法保存组：{e}
+Could not save the network settings: {error}	无法保存网络设置：{error}
+Could not save the system list: {e}	无法保存系统列表：{e}
+Could not save the user: {e}	无法保存用户：{e}
+Could not set the fan mode	无法设置风扇模式
+Could not take a picture through the console: {why}	无法通过控制台截图：{why}
+Could not write the file: {e}	无法写入文件：{e}
+Critical	临界
+Critical and above	临界及以上
+Ctrl+Shift+F5	Ctrl+Shift+F5
+Current	电流
+Current SEL Device Timestamp:	当前 SEL 设备时间戳：
+Current certificate	当前证书
+Cut the server's power now, like holding its power button? Anything unsaved on it is lost.	立即切断服务器电源（相当于长按电源按钮）？服务器上所有未保存的内容都将丢失。
+Cycle count	循环次数
+DC 12 V output	DC 12 V 输出
+DHCPv6 Disabled	DHCPv6 已禁用
+DHCPv6 Stateful	DHCPv6 有状态
+DHCPv6 Stateless	DHCPv6 无状态
+DNS server	DNS 服务器
+DROP (block)	DROP（阻止）
+Dark Appearance	深色外观
+Date & Time	日期和时间
+Date (year-month-day)	日期（年-月-日）
+Date and time saved.	日期和时间已保存。
+Date/Time	日期/时间
+Daylight saving time	夏令时
+Dedicated	专用
+Delete	删除
+Delete Group	删除组
+Delete Group…	删除组…
+Delete System	删除系统
+Delete System…	删除系统…
+Delete group	删除组
+Delete role group	删除角色组
+Delete role group {n} ({name})?	要删除角色组 {n}（{name}）吗？
+Delete rule	删除规则
+Delete rule {no}?	要删除规则 {no} 吗？
+Delete the group “{name}”?	要删除组“{name}”吗？
+Delete the selected system	删除所选系统
+Delete “{name}” from the list?	要从列表中删除“{name}”吗？
+Description	描述
+Device 1	设备 1
+Device 2	设备 2
+Device identity	设备标识
+Device name	设备名称
+Device {number}	设备 {number}
+Devices	设备
+Disabled	已禁用
+Disconnect	断开连接
+Discover IPMI Devices	发现 IPMI 设备
+Discover IPMI Devices…	发现 IPMI 设备…
+Discover IPMI devices on the network	发现网络上的 IPMI 设备
+Discover devices	发现设备
+Discovery finished: {count} found	发现完成：找到 {count} 个
+Do not close this window, power off the server or reset the BMC while it writes. A BIOS written halfway leaves the server unable to start.	写入期间请勿关闭此窗口、关闭服务器电源或重置 BMC。BIOS 只写入一半会导致服务器无法启动。
+Do not close this window, power off the server or reset the BMC while it writes. It takes about 5–10 minutes.	写入期间请勿关闭此窗口、关闭服务器电源或重置 BMC。大约需要 5–10 分钟。
+Documentation	文档
+Domain	域
+Domain controller {n}	域控制器 {n}
+Domain controllers must be IPv4 addresses.	域控制器必须是 IPv4 地址。
+Done	完成
+Done. The BMC restarted with the new firmware; connect again.	完成。BMC 已使用新固件重启；请重新连接。
+Done. The BMC restarted; sign in again to see the new version.	完成。BMC 已重启；请重新登录以查看新版本。
+Double-click for Group Management · right-click for more	双击打开组管理 · 右键单击查看更多
+Double-click the system in the sidebar and sign in with the BMC's user name and password.	在侧边栏中双击该系统，并使用 BMC 的用户名和密码登录。
+Double-click to open · right-click for more	双击打开 · 右键单击查看更多
+Download the BIOS for this exact board from Supermicro and unzip it. The image is the large file (often named like the board, e.g. X10DRi9.B22, or ending in .rom/.bin).	从 Supermicro 下载与此主板完全对应的 BIOS 并解压。映像是其中较大的文件（文件名通常与主板相同，例如 X10DRi9.B22，或以 .rom/.bin 结尾）。
+Download the BMC firmware for this exact board from Supermicro, unzip it and choose the .bin file.	从 Supermicro 下载与此主板完全对应的 BMC 固件，解压后选择 .bin 文件。
+Downloads the BMC's settings as a .bin file.	将 BMC 的设置下载为 .bin 文件。
+Drive 1 stopped	驱动器 1 已停止
+Drive redirection	驱动器重定向
+Duplicated Group name!	组名称重复！
+Duplicated System name!	系统名称重复！
+Dynamic DNS	动态 DNS
+Dynamic DNS settings sent; the values below are what the board now holds.	动态 DNS 设置已发送；下方显示的是主板当前保存的值。
+E-mail to	电子邮件发送至
+Each power supply slot: its state, input and output, temperatures and fans.	每个电源插槽：状态、输入和输出、温度及风扇。
+Each sensor's readings since this session connected (up to a day).	自本会话连接以来各传感器的读数（最多一天）。
+Edit	编辑
+Edit Group…	编辑组…
+Edit macros…	编辑宏…
+Eject request	弹出请求
+Enabled	已启用
+Encryption	加密
+Enter 0 to 30.	请输入 0 到 30。
+Enter Full Screen	进入全屏
+Enter a group name	输入组名称
+Enter at least one NTP server, or turn NTP off.	请至少输入一个 NTP 服务器，或关闭 NTP。
+Enter at least one domain controller.	请至少输入一个域控制器。
+Enter both communities.	请输入两个团体名。
+Enter the DNS server's IPv4 address.	请输入 DNS 服务器的 IPv4 地址。
+Enter the LDAP server's IPv4 address.	请输入 LDAP 服务器的 IPv4 地址。
+Enter the RADIUS server's IPv4 address.	请输入 RADIUS 服务器的 IPv4 地址。
+Enter the SMTP server's name or address.	请输入 SMTP 服务器的名称或地址。
+Enter the bind DN and the search base.	请输入 Bind DN 和搜索库。
+Enter the group name and domain (no spaces or symbols such as , ; @ #).	请输入组名称和域（不能包含空格或 , ; @ # 等符号）。
+Enter the host name (1 to 63 characters).	请输入主机名（1 到 63 个字符）。
+Enter the password to connect.	请输入连接密码。
+Enter the shared secret (up to 31 characters, without # or %).	请输入共享密钥（最多 31 个字符，不能包含 # 或 %）。
+Enter the syslog server's IPv4 address.	请输入 syslog 服务器的 IPv4 地址。
+Enter the user domain (no spaces or symbols such as , ; @ #).	请输入用户域（不能包含空格或 , ; @ # 等符号）。
+Entering update mode…	正在进入更新模式…
+Error	错误
+Event	事件
+Event Log	事件日志
+Event Log Export done: {path}	事件日志导出完成：{path}
+Event Type	事件类型
+Event level	事件级别
+Every port must be a number from 1 to 65535.	每个端口必须是 1 到 65535 之间的数字。
+Examples: Ctrl+Shift+Esc, Ctrl+Alt+F2, Win+R, Alt+SysRq+B	示例：Ctrl+Shift+Esc、Ctrl+Alt+F2、Win+R、Alt+SysRq+B
+FAN Control	风扇控制
+FRU	FRU
+Factory Default	恢复出厂设置
+Factory defaults restored. The BMC restarts; wait about a minute and connect again (its address may have changed).	已恢复出厂设置。BMC 将重启；请等待约一分钟后重新连接（其地址可能已更改）。
+Failed login attempt lockout threshold	登录失败锁定阈值
+Failed login counter reset	登录失败计数器重置
+Failover	故障转移
+Fan	风扇
+Fan Mode	风扇模式
+Fan mode set to {mode}	风扇模式已设为 {mode}
+Fan mode set to {mode} on {ip}	{ip} 的风扇模式已设为 {mode}
+Fan mode: {mode}	风扇模式：{mode}
+Fans	风扇
+File	文件
+Fill in the date and time with numbers.	请用数字填写日期和时间。
+Fill in the network this computer is on	填写本机所在的网络
+Finds server management controllers (BMCs) that answer IPMI on UDP port 623.	查找在 UDP 端口 623 上响应 IPMI 的服务器管理控制器（BMC）。
+Finishing the recording…	正在完成录制…
+Firmware	固件
+Firmware Revision	固件版本
+Firmware Update	固件更新
+Firmware build time	固件生成时间
+Firmware revision	固件版本
+Fit	适应
+Fit the picture to the window	使画面适应窗口
+Floppy Image Upload / Drive Redirection	软盘映像上传 / 驱动器重定向
+Floppy image	软盘映像
+Floppy request	软盘请求
+Follow live (every 2 s)	实时跟随（每 2 s）
+For Advanced User. Select Following Protocols based on HW and FW	供高级用户使用。请根据硬件和固件选择以下协议
+For example 192.168.20.0/24 for a whole network, or 192.168.20.5/32 for one computer.	例如 192.168.20.0/24 表示整个网络，192.168.20.5/32 表示单台计算机。
+Force Off	强制关机
+Force Off failed	强制关机失败
+Force Off needs the IPMI connection (Login).	强制关机需要 IPMI 连接（登录）。
+Free Space:	可用空间：
+From	来自
+Full	完整
+Full screen (press again to leave)	全屏（再按一次退出）
+Gateway	网关
+Gateway IP	网关 IP
+General	常规
+General Info	常规信息
+Get	获取
+Get Chassis Power state succeeded	获取机箱电源状态成功
+Get Device ID failed: {error}	获取设备 ID 失败：{error}
+Get Device ID succeeded	获取设备 ID 成功
+Get IPMIView (free, from Supermicro)	获取 IPMIView（免费，来自 Supermicro）
+Get LAN Configuration Parameters succeeded	获取 LAN 配置参数成功
+Get SEL Entry: 1 succeeded	获取 SEL 条目：1 成功
+Get SEL Info succeeded	获取 SEL 信息成功
+Getting started	入门
+Good to know	小贴士
+Graphic view	图形视图
+Group	组
+Group Management	组管理
+Group Management…	组管理…
+Group Name	组名称
+Group added	已添加组
+Group added.	已添加组。
+Group deleted.	已删除组。
+Group domain	组域
+Group name	组名称
+Group saved	已保存组
+Group saved.	已保存组。
+Group systems in the sidebar to watch many servers at once.	在侧边栏中对系统分组，以便同时监视多台服务器。
+Group {name} deleted	已删除组 {name}
+Group {n}	组 {n}
+Group {n} (empty: fill in to add)	组 {n}（空：填写以添加）
+Groups	组
+HTTPS is going off or moving from port 443. The BMC's web page and this app's System, Maintenance and web settings pages stop working until it is back on 443. Continue?	HTTPS 将被关闭或从端口 443 移走。在其恢复到 443 之前，BMC 的网页以及本应用的“系统”、“维护”和 Web 设置页面将无法使用。是否继续？
+HW : BMC2,  FW : IPMI 2.0 Standard RMCP+	HW : BMC2,  FW : IPMI 2.0 标准 RMCP+
+HW : BMC2,  FW : IPMI 2.0 non-RMCP+	HW : BMC2,  FW : IPMI 2.0 非 RMCP+
+HW : BMCB,  FW : IPMI 1.5	HW : BMCB,  FW : IPMI 1.5
+Hardware	硬件
+Health event	健康事件
+Heavy IO	重负载 IO
+Help	帮助
+Hide BMC Studio	隐藏 BMC Studio
+Hide Others	隐藏其他
+Hide inactive item	隐藏非活动项
+High	高
+High Limit	上限
+Highest	最高
+Highest peak	最高峰值
+History	历史
+Hold down	按住
+Host is off	主机已关机
+Host is on	主机已开机
+Hostname	主机名
+Hosts	主机
+Hot replaceable	可热插拔
+Hours go up to 23, minutes and seconds up to 59.	小时最大为 23，分钟和秒最大为 59。
+How long BMC Studio waits for a board to answer, and how often it asks again.	BMC Studio 等待主板响应的时长，以及重试的频率。
+How long the BMC's web page stays signed in while nobody uses it.	无人使用时 BMC 网页保持登录的时长。
+How the remote console moves the server's mouse. Absolute suits Windows and recent Linux desktops; relative suits older Linux; single mouse hides the second pointer.	远程控制台移动服务器鼠标的方式。绝对模式适用于 Windows 和较新的 Linux 桌面；相对模式适用于较旧的 Linux；单鼠标模式会隐藏第二个指针。
+IMA / floppy limit	IMA / 软盘限制
+IP Access Control	IP 访问控制
+IP Address	IP 地址
+IP access control	IP 访问控制
+IP access control turned off.	IP 访问控制已关闭。
+IP access control turned on.	IP 访问控制已打开。
+IP address	IP 地址
+IPMI Device	IPMI 设备
+IPMI Protocol for	IPMI 协议用于
+IPMI Revision	IPMI 修订版本
+IPMI Security	IPMI 安全
+IPMI Security…	IPMI 安全…
+IPMI Version	IPMI 版本
+IPMI firmware	IPMI 固件
+IPMI security settings updated	IPMI 安全设置已更新
+IPMIView folder	IPMIView 文件夹
+IPv6 Address	IPv6 地址
+ISO 9660 block	ISO 9660 块
+If an earlier update stopped halfway, the BMC stays in update mode until it restarts. A reset brings it back with the firmware it had.	如果之前的更新中途停止，BMC 会一直处于更新模式直到重启。重置后 BMC 将恢复使用原有固件。
+In group {name} ({count})	在组 {name} 中（{count}）
+In the file	文件中
+Info	信息
+Information	信息
+Information and above	信息及以上
+Install new BMC firmware	安装新的 BMC 固件
+Installed now	当前已安装
+Installs new BMC firmware with the board's own steps: the BMC goes into update mode, checks the file, writes it and restarts. The server itself keeps running.	按照主板自身的步骤安装新的 BMC 固件：BMC 进入更新模式、校验文件、写入并重启。服务器本身保持运行。
+Interface	接口
+Item	项目
+Its {n} systems stay in BMC Studio; only the group goes.	其中的 {n} 个系统仍保留在 BMC Studio 中；只删除该组。
+Join Group	加入组
+KVM Console	KVM 控制台
+KVM console closed	KVM 控制台已关闭
+Keep in step with NTP servers	与 NTP 服务器保持同步
+Keep the BMC's settings (network, users, alerts)	保留 BMC 的设置（网络、用户、警报）
+Keep the sensor records (SDR)	保留传感器记录（SDR）
+Key accepted. The licensed features are now available.	密钥已接受。许可功能现已可用。
+Key combinations you send often, for the Keys menu.	常用的按键组合，用于“按键”菜单。
+Key sent, but the board's answer does not say whether it was accepted. The licensed features appear once it is.	密钥已发送，但主板的应答未表明是否接受。接受后许可功能将会出现。
+Keyboard and mouse are back on this computer	键盘和鼠标已交还给本机
+Keys	按键
+LAN Config	LAN 配置
+LAN Interface	LAN 接口
+LAN{lan} MAC address	LAN{lan} MAC 地址
+LDAP	LDAP
+LDAP settings saved.	LDAP 设置已保存。
+Language changed	语言已更改
+Last	最后
+Last day	最近一天
+Last hour	最近一小时
+Last week	最近一周
+Later	稍后
+Launch KVM Console	启动 KVM 控制台
+Layout Configuration saved	布局配置已保存
+Leave the IP empty for e-mail only, or the e-mail empty for a trap only.	仅发送电子邮件时请将 IP 留空，仅发送 Trap 时请将电子邮件留空。
+Leave user name and password empty for a server without sign-in.	对于无需登录的服务器，请将用户名和密码留空。
+Leaving update mode: the BMC restarts…	正在退出更新模式：BMC 正在重启…
+Left Alt	左 Alt
+Left Windows key	左 Windows 键
+Legacy PXE	传统 PXE
+Lets people sign in to the BMC through a RADIUS server. Only one of LDAP, Active Directory and RADIUS can be on.	允许用户通过 RADIUS 服务器登录 BMC。LDAP、活动目录和 RADIUS 只能启用其中之一。
+Lets people sign in to the BMC with their LDAP account. Only one of LDAP, Active Directory and RADIUS can be on.	允许用户使用其 LDAP 账户登录 BMC。LDAP、活动目录和 RADIUS 只能启用其中之一。
+Lets people sign in with their Windows domain account. Role groups decide what each AD group may do.	允许用户使用其 Windows 域账户登录。角色组决定每个 AD 组的权限。
+Level	级别
+Licence	许可证
+License	许可证
+Light Appearance	浅色外观
+Link	链接
+Linux function keys	Linux 功能键
+Liquid	液冷
+Load the settings from {name}? The BMC restarts and may come back on another address.	要从 {name} 加载设置吗？BMC 将重启，且可能以其他地址恢复。
+Loading BMC Setting Information done	加载 BMC 设定信息完成
+Loads settings from a .bin file saved earlier. The BMC restarts afterwards and may come back on another address.	从之前保存的 .bin 文件加载设置。BMC 随后会重启，且可能以其他地址恢复。
+Local drive connected for redirection	本地驱动器已连接用于重定向
+Locking the board for the update…	正在为更新锁定主板…
+Log in on the Login page first.	请先在“登录”页面登录。
+Login	登录
+Login ID	登录 ID
+Logout	注销
+Logout successful	注销成功
+Looking for IPMI devices…	正在查找 IPMI 设备…
+Low	低
+Low Limit	下限
+Lower quality needs less bandwidth on slow links	在慢速链路上，较低画质所需带宽更少
+Lowest	最低
+Lowest peak	最低峰值
+MAC Address	MAC 地址
+MAC address	MAC 地址
+MIT License	MIT 许可证
+Made by {author}	作者：{author}
+Made by {author} · 	作者：{author} · 
+Mail server for alerts	警报邮件服务器
+Maintenance	维护
+Maintenance event	维护事件
+Make a new one	新建一个
+Make it trusted	设为受信任
+Make the web page trusted	使网页受信任
+Making the certificate, putting it on the board and waiting for the BMC to restart…	正在生成证书、安装到主板并等待 BMC 重启…
+Manage	管理
+Manage Supermicro server BMCs: power, sensors, event log, remote console, virtual media, settings and firmware.	管理 Supermicro 服务器 BMC：电源、传感器、事件日志、远程控制台、虚拟媒体、设置和固件。
+Manufacturer	制造商
+Max power	最大功率
+Max speed	最大转速
+Maximum	最大值
+May do	可执行
+Media Limits (from the original)	媒体限制（来自原版）
+Media classes	媒体类别
+Medium	中
+Memory ({n} modules)	内存（{n} 个模块）
+Message	消息
+Minimize	最小化
+Minimum	最小值
+Minimum and maximum	最小值和最大值
+Modify Group…	修改组…
+Modify System…	修改系统…
+Module	模块
+Monitor and control your servers over IPMI 2.0 / 1.5 LAN	通过 IPMI 2.0 / 1.5 LAN 监控和管理您的服务器
+More combinations	更多组合
+Most operating systems stop or restart on an NMI.	大多数操作系统收到 NMI 后会停止或重启。
+Motherboard	主板
+Mount	挂载
+Mount request	挂载请求
+Mounting {share} (up to {secs} s)…	正在挂载 {share}（最多 {secs} s）…
+Mouse Mode	鼠标模式
+Mouse mode saved. Reopen the remote console to use it.	鼠标模式已保存。请重新打开远程控制台以使用。
+N/A	N/A
+NMI	NMI
+NMI sent.	NMI 已发送。
+Needs the board's licence	需要主板许可证
+Needs the licence (step 1).	需要许可证（步骤 1）。
+Network	网络
+Network Privileges	网络权限
+Network privileges	网络权限
+Network settings saved	网络设置已保存
+Network settings saved. The BMC now answers on {ip}; add it under that address.	网络设置已保存。BMC 现在通过 {ip} 响应；请以该地址添加它。
+New Group…	新建组…
+New Password	新密码
+New Privilege	新权限
+New System…	新建系统…
+New firmware	新固件
+New group	新建组
+New rule	新建规则
+Next Boot Option	下次启动选项
+No Access	不能访问
+No BIOS firmware ID ($FID) in this file: it is not an AMI BIOS image. Use the BIOS file from Supermicro's download for this board.	此文件中没有 BIOS 固件 ID（$FID）：它不是 AMI BIOS 映像。请使用 Supermicro 为此主板提供的下载中的 BIOS 文件。
+No ISO image selected	未选择 ISO 映像
+No access	不能访问
+No answer from the BMC for a long time. Do not cut the power; wait, then check whether it comes back.	BMC 长时间无响应。请勿切断电源；请等待，然后检查它是否恢复。
+No floppy image selected	未选择软盘映像
+No groups yet	暂无组
+No media	无媒体
+No picture to copy yet	暂无可复制的画面
+No picture to save yet	暂无可保存的画面
+No picture yet.	暂无画面。
+No rules yet.	暂无规则。
+No sensors of this kind	没有此类传感器
+No system open	未打开系统
+No systems in this group yet. Select one under Show all, then Edit → Join Group.	此组中暂无系统。请在“显示全部”下选择一个系统，然后选择 编辑 → 加入组。
+No.	编号
+Non-recoverable	不可恢复
+None	无
+None yet	暂无
+Not activated	未激活
+Not affiliated with Super Micro Computer, Inc.	与 Super Micro Computer, Inc. 无关联。
+Not affiliated with or endorsed by Super Micro Computer, Inc.	与 Super Micro Computer, Inc. 无关联，亦未获其认可。
+Not connected	未连接
+Not enough history yet	历史数据不足
+Not now: the BIOS is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.	现在不可操作：正在写入 BIOS。在更新完成前，电源、重置和设置均被锁定，以防误操作中断更新。
+Not now: the BMC firmware is being written. Power, resets and settings are locked until the update has finished, so it cannot be interrupted by mistake.	现在不可操作：正在写入 BMC 固件。在更新完成前，电源、重置和设置均被锁定，以防误操作中断更新。
+Not read yet (press Refresh)	尚未读取（请按“刷新”）
+Not saved.	未保存。
+Not signed in	未登录
+Now	现在
+OFF	关
+OK	确定
+ON	开
+Obtain an IP address automatically (use DHCP)	自动获取 IP 地址（使用 DHCP）
+Off	关
+On	开
+On the board now	当前在主板上
+On the board until {until}, but not trusted on this computer yet.	在主板上有效至 {until}，但尚未在本机受信任。
+On-screen keyboard	屏幕键盘
+Only the remote console of some older boards asks for it; everything else works without it. If you have IPMIView 2.25 or later, choose its folder once and BMC Studio keeps a copy.	只有部分旧主板的远程控制台需要它；其他功能无需它即可使用。如果您有 IPMIView 2.25 或更高版本，只需选择一次其文件夹，BMC Studio 会保留一份副本。
+Open File	打开文件
+Open License	打开许可证
+Open in its own window	在独立窗口中打开
+Open the KVM Console page for the live screen.	打开“KVM 控制台”页面查看实时画面。
+Open the board's own web page in the browser, already signed in	在浏览器中打开主板自身的网页（已自动登录）
+Open the console in its own window	在独立窗口中打开控制台
+Open web interface	打开 Web 界面
+Opened the web interface of {host}, signing in as {user}	已打开 {host} 的 Web 界面，正以 {user} 身份登录
+Opened {url} in the browser (no saved password, so sign in there)	已在浏览器中打开 {url}（未保存密码，请在该页面登录）
+Opening the board's BIOS update page…	正在打开主板的 BIOS 更新页面…
+Opening the console on {host}:{port}…	正在打开 {host}:{port} 上的控制台…
+Opening the text console on {host}…	正在打开 {host} 上的文本控制台…
+Operator	操作员
+Optimal	最佳
+Or load your own certificate	或加载您自己的证书
+Other	其他
+Over SSL	通过 SSL
+Over SSL (LDAPS)	通过 SSL（LDAPS）
+PEM file	PEM 文件
+POST code	POST 代码
+PS 1	PS 1
+PS 2	PS 2
+PSU	PSU
+PUE2 Opt	PUE2 Opt
+PUE3 Opt	PUE3 Opt
+Parameter	参数
+Part number	部件号
+Password	密码
+Password Confirm	确认密码
+Past 24 h	过去 24 h
+Past 7 days	过去 7 天
+Paste	粘贴
+Paste clipboard text	粘贴剪贴板文本
+Paste or write a command, a password…	粘贴或输入命令、密码…
+Path to Image	映像路径
+Pause screen updates (the board stops sending video)	暂停屏幕更新（主板停止发送视频）
+Pick a page at the top: sensors, event log, remote console, maintenance and more.	在顶部选择页面：传感器、事件日志、远程控制台、维护等。
+Picture quality	画质
+Policy	策略
+Port	端口
+Port already in use on the board: {ports}. Nothing was changed.	主板上已被占用的端口：{ports}。未做任何更改。
+Ports	端口
+Ports saved. If the web ports changed, the BMC's web server is restarting.	端口已保存。如果 Web 端口已更改，BMC 的 Web 服务器正在重启。
+Post Snooping	POST 侦测
+Power	电源
+Power Consumption	电源功耗
+Power Control	电源控制
+Power Cycle	电源循环
+Power Down	关闭电源
+Power ON	打开电源
+Power Off	关闭电源
+Power On	打开电源
+Power State	电源状态
+Power Status: 	电源状态： 
+Power Supplies	电源
+Power Supply	电源
+Power control	电源控制
+Power control needs a real board.	电源控制需要真实主板。
+Power drawn by the whole server, as the board measures it. Updated every minute.	整台服务器的功耗（由主板测量），每分钟更新一次。
+Power failed	电源故障
+Power off (immediate)	关闭电源（立即）
+Power on	打开电源
+Power supplies ({n})	电源（{n}）
+Powering on the server.	正在打开服务器电源。
+Present	存在
+Press Enter at the end	最后按 Enter
+Press {keys} to release the keyboard and mouse	按 {keys} 释放键盘和鼠标
+Primary NTP server	主 NTP 服务器
+Print Screen	Print Screen
+Privacy	隐私
+Privacy key	隐私密钥
+Private key (.pem)	私钥（.pem）
+Privilege: {privilege}	权限：{privilege}
+Processor	处理器
+Processors ({n})	处理器（{n}）
+Processors, memory, parts	处理器、内存、部件
+Product	产品
+Product key	产品密钥
+Put every BMC setting back	恢复所有 BMC 设置
+Put the console back into the KVM Console tab	将控制台放回“KVM 控制台”标签页
+Puts every BMC setting back as it left the factory: network, users, alerts, everything.	将所有 BMC 设置恢复为出厂状态：网络、用户、警报，全部内容。
+Query	查询
+Query done ({count} systems)	查询完成（{count} 个系统）
+Quit BMC Studio	退出 BMC Studio
+RADIUS	RADIUS
+RADIUS settings saved.	RADIUS 设置已保存。
+RMCP Port	RMCP 端口
+RMCP+ Encryption	RMCP+ 加密
+Re-plug keyboard and mouse	重新插拔键盘和鼠标
+Re-plugged the virtual keyboard and mouse	已重新插拔虚拟键盘和鼠标
+Read again	重新读取
+Read {n} events from the board	已从主板读取 {n} 条事件
+Read {n} sensors from the board	已从主板读取 {n} 个传感器
+Read {n} user slots from the board	已从主板读取 {n} 个用户槽位
+Read-only community	只读团体名
+Read-write community	读写团体名
+Reading	读数
+Reading FRU data done	FRU 数据读取完成
+Reading FRU data done ({n} areas)	FRU 数据读取完成（{n} 个区域）
+Reading from the board…	正在从主板读取…
+Reading sensor values…	正在读取传感器数值…
+Reading the configuration from the board…	正在从主板读取配置…
+Reading the fan mode	正在读取风扇模式
+Reading virtual media status…	正在读取虚拟媒体状态…
+Reading…	正在读取…
+Recent Entry Added:	最近添加条目：
+Recent Entry Erased:	最近清除条目：
+Record the screen to a movie (Movies folder)	将屏幕录制为视频（“影片”文件夹）
+Recording not saved: {e}	录制未保存：{e}
+Recording saved to {path}	录制已保存到 {path}
+Recording to {path}	正在录制到 {path}
+Refresh	刷新
+Refresh Now	立即刷新
+Refresh done	刷新完成
+Refresh every	刷新间隔
+Refresh picture	刷新画面
+Refresh virtual media status	刷新虚拟媒体状态
+Refreshing sensors' status completed	传感器状态刷新完成
+Refreshing sensors' status completed ({n} sensors)	传感器状态刷新完成（{n} 个传感器）
+Register the BMC's name	注册 BMC 名称
+Registers the BMC's name with a DNS server that takes dynamic updates, optionally signed with a TSIG key.	将 BMC 名称注册到支持动态更新的 DNS 服务器，可选用 TSIG 密钥签名。
+Relative	相对
+Relative (other Linux)	相对（其他 Linux）
+Release date	发布日期
+Reload Configuration	重新加载配置
+Reload configuration done	重新加载配置完成
+Remaining energy	剩余电量
+Remember ID and password	记住 ID 和密码
+Remote Console Reset	远程控制台重置
+Remote console (iKVM)	远程控制台（iKVM）
+Remote console mouse	远程控制台鼠标
+Remote console preview	远程控制台预览
+Remove	移除
+Remove from Group	从组中移除
+Remove from {gname}	从 {gname} 中移除
+Replace certificate	替换证书
+Replace the BMC's SSL certificate with these files? Its web server restarts with the new one.	用这些文件替换 BMC 的 SSL 证书吗？其 Web 服务器将使用新证书重新启动。
+Replace the board's certificate with a new one made for {host}? The BMC then restarts to use it (about two minutes; the server itself keeps running, and this app reconnects).{how}	要将主板的证书替换为为 {host} 新生成的证书吗？随后 BMC 将重新启动以使用该证书（约两分钟；服务器本身继续运行，本应用会自动重新连接）。{how}
+Report a Problem…	报告问题…
+Report a problem	报告问题
+Request Confirmation	请求确认
+Requires SFT-OOB-LIC or SFT-DCMS-Single on the target device	目标设备需要 SFT-OOB-LIC 或 SFT-DCMS-Single 许可证
+Reserved	保留
+Reset	复位
+Reset BMC	重置 BMC
+Reset remote console	重置远程控制台
+Reset the server now? Unsaved work on it is lost.	立即重置服务器吗？服务器上未保存的工作将丢失。
+Resets the warning the board keeps after the case was opened.	清除机箱被打开后主板保留的警告。
+Resetting the BMC	正在重置 BMC
+Resetting…	正在重置…
+Restart BMC	重启 BMC
+Restart KVM, mouse, virtual media	重启 KVM、鼠标和虚拟媒体
+Restart the BMC now? It leaves update mode and is unreachable for about a minute. The server keeps running.	立即重启 BMC 吗？它将退出更新模式，约一分钟内无法访问。服务器继续运行。
+Restart the management controller	重启管理控制器
+Restart the management controller now? It will be unreachable for about a minute.	立即重启管理控制器吗？约一分钟内将无法访问。
+Restart the server	重启服务器
+Restart the server immediately? Unsaved work on it is lost.	立即重启服务器吗？服务器上未保存的工作将丢失。
+Restart the server now to start using the new BIOS, or later at a time that suits you.	立即重启服务器以使用新 BIOS，或稍后在合适的时间重启。
+Restart the server now? Anything running on it stops at once (like pressing the reset button).	立即重启服务器吗？其上运行的一切将立即停止（相当于按下复位按钮）。
+Restarting the BMC…	正在重启 BMC…
+Restarts the management controller. The server itself keeps running.	重启管理控制器。服务器本身继续运行。
+Restarts the remote console (KVM), its keyboard and mouse, and virtual media. Use it when the console picture freezes or the mouse stops.	重启远程控制台（KVM）及其键盘、鼠标和虚拟媒体。在控制台画面冻结或鼠标失灵时使用。
+Restore	恢复
+Restore configuration	恢复配置
+Restore defaults	恢复默认值
+Restore factory defaults	恢复出厂设置
+Restore from file…	从文件恢复…
+Restoring…	正在恢复…
+Resume screen updates	恢复屏幕更新
+Revision	修订版本
+Right Alt (AltGr)	右 Alt（AltGr）
+Right Windows key	右 Windows 键
+Role groups	角色组
+Rule deleted.	规则已删除。
+Rule saved.	规则已保存。
+Rule {no}	规则 {no}
+Rules ({n} of 10)	规则（{n}/10）
+Rules that allow (ACCEPT) or block (DROP) addresses from reaching the BMC, checked in order. Anything no rule matches is let in.	允许（ACCEPT）或阻止（DROP）地址访问 BMC 的规则，按顺序检查。任何规则都不匹配的地址将被放行。
+SAME VERSION	版本相同
+SEL Information	SEL 信息
+SEL Version:	SEL 版本：
+SIM (WA) module	SIM (WA) 模块
+SMC RAKP disabled. The session will be terminated.	SMC RAKP 已禁用。会话将被终止。
+SMC RAKP enabled. The session will be terminated.	SMC RAKP 已启用。会话将被终止。
+SMTP	SMTP
+SMTP server	SMTP 服务器
+SMTP settings saved. Send a test from Alerts to check them.	SMTP 设置已保存。请在“警报”中发送测试警报进行检查。
+SNMP Agent	SNMP 代理
+SNMP Trap Receivers	SNMP Trap 接收者
+SNMP Traps	SNMP Trap
+SNMP settings saved.	SNMP 设置已保存。
+SNMP trap to (IP)	SNMP Trap 发送至（IP）
+SNMP v3 needs a user name.	SNMP v3 需要用户名。
+SOL Enable/Disable	SOL 启用/禁用
+SOL Privileges	SOL 权限
+SOL Successful	SOL 成功
+SOL disabled for user {id}	已为用户 {id} 禁用 SOL
+SOL enabled for user {id}	已为用户 {id} 启用 SOL
+SOL privileges	SOL 权限
+SSL Certificate	SSL 证书
+Sample system: sign in with ADMIN / ADMIN.	示例系统：使用 ADMIN / ADMIN 登录。
+Sample system: the values are examples and Save needs a real board.	示例系统：数值仅为示例，保存需要真实主板。
+Sample system: these actions need a real board.	示例系统：这些操作需要真实主板。
+Save	保存
+Save Configuration	保存配置
+Save Layout	保存布局
+Save a screenshot to Pictures	将截图保存到“图片”
+Save certificate…	保存证书…
+Save configuration successfully	配置保存成功
+Save group	保存组
+Save or restore all BMC settings	保存或恢复全部 BMC 设置
+Save rule	保存规则
+Save to file…	保存到文件…
+Saved to {saved}	已保存到 {saved}
+Saved {bytes} bytes to {path}	已将 {bytes} 字节保存到 {path}
+Saves all BMC settings to a file on this computer, or loads them back from one.	将全部 BMC 设置保存到本机文件，或从文件中重新载入。
+Saving writes the network settings to the board; a new address or DHCP can end this session. Press Confirm Save to go ahead.	保存会将网络设置写入主板；新地址或 DHCP 可能会中断本次会话。按“确认保存”继续。
+Saving…	正在保存…
+Screen copied to the clipboard ({width}×{height})	屏幕已复制到剪贴板（{width}×{height}）
+Screenshot failed: {e}	截图失败：{e}
+Screenshot saved to {p}	截图已保存到 {p}
+Search base	搜索库
+Search events	搜索事件
+Search systems	搜索系统
+Secondary NTP server	备用 NTP 服务器
+Select a floppy image (max 1.44MB)	选择软盘映像（最大 1.44MB）
+Select a system in the list first	请先在列表中选择一个系统
+Select a system in the sidebar first	请先在侧边栏中选择一个系统
+Select one of your groups first (IPMI Domain holds every system and can't be changed)	请先选择您自己的组（IPMI Domain 包含所有系统，无法更改）
+Select one of your groups first (IPMI Domain holds every system and can't be deleted)	请先选择您自己的组（IPMI Domain 包含所有系统，无法删除）
+Send HTTP visitors to HTTPS	将 HTTP 访问重定向到 HTTPS
+Send NMI	发送 NMI
+Send a diagnostic interrupt	发送诊断中断
+Send a non-maskable interrupt to the server now?	立即向服务器发送不可屏蔽中断吗？
+Send and check…	发送并检查…
+Send logs to a server	将日志发送到服务器
+Send logs to a syslog server	将日志发送到 syslog 服务器
+Send test alert	发送测试警报
+Sender address	发件人地址
+Sending RMCP+ Open Session Request to {host}…	正在向 {host} 发送 RMCP+ 打开会话请求…
+Sending…	正在发送…
+Sends a non-maskable interrupt to the server. Operating systems usually answer it with a crash dump; use it to diagnose a server that hangs.	向服务器发送不可屏蔽中断（NMI）。操作系统通常会以崩溃转储响应；用于诊断挂起的服务器。
+Sends the BMC's log lines to a syslog server.	将 BMC 的日志行发送到 syslog 服务器。
+Sensor	传感器
+Sensor Type	传感器类型
+Sensors	传感器
+Sent {keys}	已发送 {keys}
+Serial	串口
+Serial number	序列号
+Server / Group Management	服务器/组管理
+Server / group management	服务器/组管理
+Server address	服务器地址
+Service	服务
+Services	服务
+Services and their ports	服务及其端口
+Session	会话
+Session Properties	会话属性
+Session for {name} was closed	{name} 的会话已关闭
+Session time out saved.	会话超时已保存。
+Session token	会话令牌
+Set Boot Option failed: {error}	设置启动选项失败：{error}
+Set Boot Option succeeded	设置启动选项成功
+Setting the fan mode	正在设置风扇模式
+Settings	设置
+Settings: {state}.	设置：{state}。
+Settings…	设置…
+Severity	严重性
+Share	共享
+Share Host	共享主机
+Shared secret	共享密钥
+Show All	全部显示
+Show History	显示历史
+Show all	全部显示
+Show it in this tab instead	改为在此标签页中显示
+Sign in first	请先登录
+Sign in to the board first.	请先登录主板。
+Sign in with AD, role groups	使用 AD 登录，角色组
+Sign in with Active Directory	使用活动目录登录
+Sign in with LDAP	使用 LDAP 登录
+Sign in with RADIUS	使用 RADIUS 登录
+Sign out after (minutes)	注销时间（分钟）
+Sign updates with TSIG	使用 TSIG 签名更新
+Sign-out after idle time	空闲后自动注销
+Signing in…	正在登录…
+Since connected	连接以来
+Single mouse	单鼠标
+Size	大小
+Slot	槽位
+Slot routing	槽位路由
+Slot {n} · Battery module	槽位 {n} · 电池模块
+Slot {n} · Power supply	槽位 {n} · 电源
+Slots, input and output	槽位、输入和输出
+Smart	智能
+Software shutdown	软件关机
+Someone else is updating this board. Wait for the BMC to restart.	其他人正在更新此主板。请等待 BMC 重启。
+Source code and documentation	源代码和文档
+Speed	速度
+Standard	标准
+Standard VNC	标准 VNC
+Start	开始
+Start the BMC update	开始 BMC 更新
+Start update…	开始更新…
+Start writing…	开始写入…
+Starting…	正在启动…
+Status	状态
+Stop	停止
+Stop Drive 1	停止驱动器 1
+Stop recording	停止录制
+Stopped after {asked} of {total} addresses  ·  {found} {word} found	已在 {total} 个地址中探测 {asked} 个后停止  ·  找到 {found} 个{word}
+Store share host, path, user and password on the board without mounting	在主板上保存共享主机、路径、用户名和密码，但不挂载
+Storing the share settings on the board…	正在将共享设置保存到主板…
+Subject	主题
+Subject and message can only use English letters (ASCII).	主题和消息只能使用英文字母（ASCII）。
+Subject and message: at most 63 characters, without # or %.	主题和消息：最多 63 个字符，不能包含 # 或 %。
+Subnet Mask	子网掩码
+Summary	摘要
+Supermicro iKVM	Supermicro iKVM
+Supermicro iKVM (IVTP)	Supermicro iKVM (IVTP)
+Supermicro makes the key for one BMC MAC address: give them this one when you buy it.	Supermicro 针对单个 BMC MAC 地址生成密钥：购买时请提供此地址。
+Supermicro sign-in mode	Supermicro 登录模式
+Switch the server off immediately? Unsaved work on it is lost, like pulling the plug.	立即关闭服务器吗？服务器上未保存的工作将丢失，相当于拔掉电源。
+Switch the server on?	打开服务器电源吗？
+Switch to dark appearance	切换到深色外观
+Switch to light appearance	切换到浅色外观
+Syslog	Syslog
+Syslog settings saved.	Syslog 设置已保存。
+System	系统
+System Name	系统名称
+System added	已添加系统
+System joined {group}	系统已加入 {group}
+System name and IP address are required	系统名称和 IP 地址为必填项
+System removed from the group	已从组中移除系统
+Systems	系统
+TSIG .key file	TSIG .key 文件
+TSIG .private file	TSIG .private 文件
+Taking a picture of the screen…	正在截取屏幕画面…
+Temperature	温度
+Temperatures	温度
+Text Console	文本控制台
+Text view	文本视图
+That date does not exist.	该日期不存在。
+That file is too large for a key or certificate.	该文件过大，不可能是密钥或证书。
+That is {count} addresses; scan at most 4096 (a /20) at a time.	共 {count} 个地址；每次最多扫描 4096 个（/20）。
+That system is already in the group	该系统已在组中
+That text is {count} characters; at most {max} can be typed at once	该文本有 {count} 个字符；一次最多可输入 {max} 个
+The BMC did not restart. Use Maintenance → BMC Reset to leave update mode.	BMC 未重启。请使用 维护 → BMC 重置 退出更新模式。
+The BMC is restarting with the new firmware…	BMC 正在使用新固件重启…
+The BMC is restarting. Wait about a minute, then Connect again.	BMC 正在重启。请等待约一分钟，然后重新连接。
+The BMC is restarting. Wait about a minute, then sign in again.	BMC 正在重启。请等待约一分钟，然后重新登录。
+The BMC is restarting…	BMC 正在重启…
+The BMC may still be in update mode. Resetting it brings it back to normal with the old firmware.	BMC 可能仍处于更新模式。重置后它将使用旧固件恢复正常。
+The BMC needs its clock in step with NTP before it can update DNS. Turn NTP on under Date & Time first.	BMC 的时钟需与 NTP 同步后才能更新 DNS。请先在“日期和时间”中启用 NTP。
+The BMC stopped answering while writing. Do not cut the power; wait and check the board's own BIOS update page.	BMC 在写入过程中停止响应。请勿断电；请稍候并查看主板自身的 BIOS 更新页面。
+The BMC's IP address may change and its users and passwords are reset, so this app may lose the connection for good. Save a configuration backup first.	BMC 的 IP 地址可能改变，且其用户和密码将被重置，本应用可能会永久失去连接。请先保存配置备份。
+The BMC's clock: set it by hand or keep it in step with NTP servers. Event log times come from this clock.	BMC 的时钟：手动设置或与 NTP 服务器保持同步。事件日志的时间来自此时钟。
+The BMC's own SNMP agent, for monitoring tools that read it: SNMP v2c with communities, or v3 with a user and keys. Where traps go is set under Alerts.	BMC 自带的 SNMP 代理，供读取它的监控工具使用：SNMP v2c（团体名）或 v3（用户和密钥）。Trap 的发送目标在“警报”中设置。
+The Login ID cannot be empty	登录 ID 不能为空
+The address part is not an IPv4 address.	地址部分不是 IPv4 地址。
+The board accepted the certificate. It uses it after a BMC reset (Maintenance → BMC Reset).	主板已接受该证书。BMC 重置后生效（维护 → BMC 重置）。
+The board accepted the file. Start writing, or cancel (nothing has been written).	主板已接受该文件。开始写入，或取消（尚未写入任何内容）。
+The board accepts at most 17 MB.	主板最多接受 17 MB。
+The board accepts at most 33 MB.	主板最多接受 33 MB。
+The board already runs this version.	主板已在运行此版本。
+The board answered the upload with HTTP {status}.	主板对上传的响应为 HTTP {status}。
+The board checked the file. Start the update, or cancel (nothing has been written).	主板已检查该文件。开始更新，或取消（尚未写入任何内容）。
+The board checks the file first and shows both versions. Nothing is written until you press Start; Cancel restarts the BMC on its old firmware.	主板会先检查文件并显示两个版本。在按下“开始”之前不会写入任何内容；“取消”将使 BMC 以旧固件重启。
+The board checks the file first; nothing is written until you press Start. Writing takes about 5–10 minutes. The server keeps running meanwhile and must restart afterwards to use the new BIOS, so plan for that.	主板会先检查文件；在按下“开始”之前不会写入任何内容。写入约需 5–10 分钟。期间服务器继续运行，之后需重启才能使用新 BIOS，请提前安排。
+The board did not accept the file (HTTP {status}; its answer is below). Nothing was written.	主板未接受该文件（HTTP {status}；其响应见下方）。未写入任何内容。
+The board did not report it.	主板未报告。
+The board does not allow going back to this older version.	主板不允许降级到此旧版本。
+The board does not report its progress ({e}). Wait a minute, then reset the BMC if it does not come back.	主板未报告进度（{e}）。请等待一分钟，如果 BMC 未恢复，请重置 BMC。
+The board does not say.	主板未说明。
+The board gave no answer to the key.	主板未对该密钥作出响应。
+The board had an internal error with the upload. Nothing was written.	主板处理上传时发生内部错误。未写入任何内容。
+The board has not reported any (older firmware does not).	主板尚未报告（旧版固件不支持）。
+The board has not reported the end after 30 minutes. Do not cut the power; check the board's own BIOS update page.	30 分钟后主板仍未报告完成。请勿断电；请查看主板自身的 BIOS 更新页面。
+The board has the new certificate but has not come back yet; give it a minute, or use Maintenance → BMC Reset.	主板已获得新证书，但尚未恢复；请等待一分钟，或使用 维护 → BMC 重置。
+The board never shows the bind password: enter it again when you save.	主板从不显示 Bind 密码：保存时请重新输入。
+The board never shows the keys: enter both on every save (8+ characters, with upper case, lower case and a digit).	主板从不显示密钥：每次保存时都需输入两个密钥（至少 8 个字符，包含大写字母、小写字母和数字）。
+The board refused the file (HTTP {status}).	主板拒绝了该文件（HTTP {status}）。
+The board refused the file (failure {n}).	主板拒绝了该文件（错误 {n}）。
+The board refused the file: it says the configuration file is damaged.	主板拒绝了该文件：配置文件已损坏。
+The board refused the file: {why}	主板拒绝了该文件：{why}
+The board refused the settings (HTTP {status}).	主板拒绝了这些设置（HTTP {status}）。
+The board refused the upload (security token). Nothing was written.	主板拒绝了上传（安全令牌）。未写入任何内容。
+The board refused this key. Check that it was bought for this board's BMC MAC address and typed correctly.	主板拒绝了此密钥。请检查它是否针对此主板的 BMC MAC 地址购买，以及是否输入正确。
+The board refused: {error}	主板拒绝：{error}
+The board reported no processors.	主板未报告任何处理器。
+The board restarted and is using the new certificate.	主板已重启并正在使用新证书。
+The board says a BIOS update is already running.	主板提示 BIOS 更新已在进行中。
+The board says its licence is not active (Maintenance → License).	主板提示其许可证未激活（维护 → 许可证）。
+The board says the firmware file is damaged (verification failed).	主板提示固件文件已损坏（校验失败）。
+The board says this firmware is not compatible with it.	主板提示此固件与其不兼容。
+The board says this is the wrong kind of firmware for it.	主板提示此固件类型不适用于它。
+The board sends: {quality} ({now})	主板发送：{quality}（{now}）
+The board sent no RADIUS settings.	主板未返回 RADIUS 设置。
+The board sent no date and time.	主板未返回日期和时间。
+The board stopped the update: {why} Do not restart the server until the BIOS is checked; try the update again first.	主板停止了更新：{why} 在检查 BIOS 之前请勿重启服务器；请先重试更新。
+The board's BIOS update page is not the one the app knows, so it stops here. Nothing was sent.	主板的 BIOS 更新页面与本应用已知的不同，因此在此停止。未发送任何内容。
+The board's addresses, firmware versions and power, with a picture of the server's screen.	主板的地址、固件版本和电源，以及服务器屏幕画面。
+The board's answer to the upload was not the update page, so the app stops here.	主板对上传的响应不是更新页面，因此本应用在此停止。
+The board's page does not say.	主板页面未说明。
+The certificate file is not a PEM certificate.	证书文件不是 PEM 证书。
+The certificate the BMC's web page uses, and how to make browsers trust it.	BMC 网页使用的证书，以及如何让浏览器信任它。
+The certificate was not kept.	证书未被保留。
+The clipboard has no text to paste	剪贴板中没有可粘贴的文本
+The clipboard has no text to paste.	剪贴板中没有可粘贴的文本。
+The code the server is booting at	服务器正在引导的代码
+The configuration file must end with .bin	配置文件必须以 .bin 结尾
+The console is not open. Press Launch to see the server's screen.	控制台未打开。按“启动”查看服务器屏幕。
+The controller is unreachable for about a minute while it restarts. Every session to it (this one, the web page, remote consoles) closes; connect again afterwards.	控制器重启期间约一分钟无法访问。与它的所有会话（本会话、网页、远程控制台）都将关闭；之后请重新连接。
+The e-mail address does not look right.	电子邮件地址格式不正确。
+The file is larger than 1 MB; it is not a BMC configuration.	该文件大于 1 MB；不是 BMC 配置文件。
+The history fills in as the readings refresh.	历史记录会随读数刷新逐步填充。
+The host did not shut down; its operating system may have ignored the request.	主机未关机；其操作系统可能忽略了该请求。
+The host is off	主机已关闭
+The host is on	主机已开启
+The key file is not an unencrypted PEM private key.	密钥文件不是未加密的 PEM 私钥。
+The last power-on self-test (POST) code the BIOS reported. A code that stays put while the server will not boot tells you where it is stuck.	BIOS 报告的最后一个开机自检（POST）代码。服务器无法启动时，若代码停留不变，即可判断卡在何处。
+The mail server the BMC sends alert e-mails through.	BMC 发送警报电子邮件所用的邮件服务器。
+The mask must be 0 to 32 or a dotted mask such as 255.255.255.0.	掩码必须为 0 到 32，或点分格式的掩码，如 255.255.255.0。
+The port must be a number from 1 to 65535.	端口必须是 1 到 65535 之间的数字。
+The power action did not take effect. Check the board's front-panel cables.	电源操作未生效。请检查主板的前面板线缆。
+The remote console service is off on this board.	此主板的远程控制台服务已关闭。
+The remote console service is turned off on this board.	此主板的远程控制台服务已关闭。
+The remote console was reset. Open it again in a few seconds.	远程控制台已重置。请在几秒钟后重新打开。
+The rules are in force.	规则已生效。
+The rules are kept but not used.	规则已保留但未启用。
+The screen picture comes from a real board.	屏幕画面来自真实主板。
+The sender address does not look right.	发件人地址格式不正确。
+The server is restarting with the new BIOS.	服务器正在使用新 BIOS 重启。
+The server's screen has no signal (it may be off or asleep).	服务器屏幕无信号（可能已关机或处于睡眠状态）。
+The text is typed as key presses on a US keyboard layout, so it also works in a BIOS, an installer or a login prompt.	文本以美式键盘布局的按键方式输入，因此在 BIOS、安装程序或登录提示中同样有效。
+The time out must be 10 to 30 seconds.	超时必须为 10 到 30 秒。
+The trap address is not an IPv4 address.	Trap 地址不是 IPv4 地址。
+The upload failed: {e}	上传失败：{e}
+The virtual media job stopped without an answer	虚拟媒体任务已停止，未收到响应
+The web page's certificate	网页的证书
+Third NTP server	第三 NTP 服务器
+This app's web pages need HTTPS on port 443; IPMI itself (port 623) is not on this list and keeps working.	本应用的网页需要 443 端口上的 HTTPS；IPMI 本身（623 端口）不在此列表中，仍可正常工作。
+This board	此主板
+This board does not measure the server's power consumption.	此主板不测量服务器的功耗。
+This board is already licensed. Enter a key here only to add another licence.	此主板已获得许可。仅在添加另一个许可证时才需在此输入密钥。
+This board reports no power supply over its management bus (PMBus).	此主板未通过其管理总线（PMBus）报告任何电源。
+This board's console needs a certificate from Supermicro's IPMIView	此主板的控制台需要 Supermicro IPMIView 中的证书
+This board's encrypted console needs the client certificate that comes with Supermicro's IPMIView	此主板的加密控制台需要 Supermicro IPMIView 附带的客户端证书
+This file is larger than the 17 MB the board accepts.	此文件大于主板可接受的 17 MB。
+This file is too large to be a BMC firmware image.	此文件过大，不可能是 BMC 固件映像。
+This file is too small to be a BIOS image.	此文件过小，不可能是 BIOS 映像。
+This file is too small to be a BMC firmware image.	此文件过小，不可能是 BMC 固件映像。
+This firmware has room for two NTP servers.	此固件最多可设置两个 NTP 服务器。
+This is not a Supermicro BMC firmware image (no firmware header found). Use the .bin from Supermicro's BMC firmware download for this board.	这不是 Supermicro BMC 固件映像（未找到固件头）。请使用 Supermicro 为此主板提供的 BMC 固件下载中的 .bin 文件。
+This may change the BMC's IP address and resets its users and passwords; you may lose the connection. The BMC restarts afterwards. Continue?	这可能会改变 BMC 的 IP 地址并重置其用户和密码；您可能会失去连接。之后 BMC 将重启。是否继续？
+This network	此网络
+Time	时间
+Time (hours:min:sec)	时间（时:分:秒）
+Time out (seconds)	超时（秒）
+Time zone	时区
+Timeout / retry	超时/重试
+Timeout…	超时…
+To	至
+To trust it on another computer as well	在其他计算机上也信任它
+Too many sessions opened!	打开的会话过多！
+Total Entries:	条目总数：
+Trap Receiver	Trap 接收器
+Trap Receiver listening on UDP {port}	Trap 接收器正在监听 UDP {port}
+Trap Receiver stopped	Trap 接收器已停止
+Trap Receiver…	Trap 接收器…
+Trap to	Trap 发送至
+Trust on this computer	在本机信任
+Trusted web page	受信任的网页
+Try again	重试
+Turn IP access control off? Every address can reach the BMC again.	关闭 IP 访问控制吗？所有地址将再次可以访问 BMC。
+Turn IP access control on? Make sure no DROP rule matches this computer, or you lock yourself out until the BMC is reset from the server's own console.	开启 IP 访问控制吗？请确保没有 DROP 规则匹配本机，否则您将被锁定，直到从服务器本地控制台重置 BMC。
+Turn off	关闭
+Turn on	开启
+Turn the SNMP agent on	开启 SNMP 代理
+Turn the server on?	打开服务器电源吗？
+Two services cannot share a port.	两个服务不能共用一个端口。
+Type	类型
+Type it	输入
+Type or paste the 24-character key; dashes and spaces are optional.	输入或粘贴 24 位密钥；短划线和空格可省略。
+Type text on the server	在服务器上输入文本
+Type text…	输入文本…
+Typed {count} characters on the server	已在服务器上输入 {count} 个字符
+Typed {count} characters on the server ({skipped} not on a US keyboard were skipped)	已在服务器上输入 {count} 个字符（跳过了 {skipped} 个美式键盘上没有的字符）
+Types the Mac's clipboard on the server as key presses. Cmd+V does the same while the console has the keyboard.	将 Mac 剪贴板内容以按键方式输入到服务器。控制台获得键盘时，Cmd+V 的作用相同。
+Types this computer's clipboard on the server as key presses.	将本机剪贴板内容以按键方式输入到服务器。
+UDP port	UDP 端口
+UEFI BIOS Setup	UEFI BIOS 设置
+UEFI CD/DVD	UEFI CD/DVD
+UEFI Diagnostic	UEFI 诊断
+UEFI Hard Disk	UEFI 硬盘
+UEFI PXE	UEFI PXE
+UEFI Removable Media	UEFI 可移动介质
+UID Control	UID 控制
+UID LED	UID LED
+Unable to activate a session, please check ID and Password.	无法激活会话，请检查 ID 和密码。
+Unable to clear System Event Log	无法清除系统事件日志
+Unit	单位
+Unknown	未知
+Unknown level	未知级别
+Unmount	卸载
+Unmounting the ISO image…	正在卸载 ISO 映像…
+Unplugs and plugs back the board's virtual USB keyboard and mouse. Use it when the server stops reacting to them.	拔出并重新插入主板的虚拟 USB 键盘和鼠标。在服务器对其无响应时使用。
+Unticked, the BMC starts with factory settings: its IP address and passwords may change and you may lose the connection.	不勾选时，BMC 将以出厂设置启动：其 IP 地址和密码可能改变，您可能会失去连接。
+Up to 16 destinations. Each gets events at or above its level, as an SNMP trap to its IP address and/or an e-mail (through the SMTP server).	最多 16 个目标。每个目标接收达到或高于其级别的事件，方式为发送到其 IP 地址的 SNMP Trap 和/或电子邮件（通过 SMTP 服务器）。
+Update	更新
+Update DNS	更新 DNS
+Updating	正在更新
+Updating the BIOS	正在更新 BIOS
+Upload	上传
+Upload BMC firmware	上传 BMC 固件
+Upload envelope	上传封装
+Upload firmware {v} to {ip}? The BMC enters update mode (consoles and web sessions to it close) and checks the file. You then see both versions and choose Start or Cancel. The server keeps running.	将固件 {v} 上传到 {ip} 吗？BMC 将进入更新模式（与其连接的控制台和网页会话将关闭）并检查文件。随后您将看到两个版本，并选择“开始”或“取消”。服务器继续运行。
+Upload firmware…	上传固件…
+Uploading the BIOS; the board checks it (nothing is written yet)…	正在上传 BIOS；主板正在检查（尚未写入任何内容）…
+Uploading the firmware (the board checks it before writing)…	正在上传固件（主板会在写入前进行检查）…
+Uploading the firmware; the board checks it (nothing is written yet)…	正在上传固件；主板正在检查（尚未写入任何内容）…
+Uploading…	正在上传…
+Use SMC RAKP	使用 SMC RAKP
+Use SSL	使用 SSL
+Use System Appearance	使用系统外观
+Use the following IP address	使用以下 IP 地址
+Use this computer's time	使用本机时间
+User	用户
+User / Password	用户/密码
+User Account	用户帐户
+User ID	用户 ID
+User Name	用户名
+User account updated	用户帐户已更新
+User deleted	用户已删除
+User domain	用户域
+User name	用户名
+User name and password cannot contain # or %.	用户名和密码不能包含 # 或 %。
+User {id} deleted	用户 {id} 已删除
+User {id} disabled	用户 {id} 已禁用
+User {id} enabled	用户 {id} 已启用
+User {name} saved	用户 {name} 已保存
+User {name} saved (the board did not accept the SOL setting)	用户 {name} 已保存（主板未接受 SOL 设置）
+Users	用户
+VLAN ID	VLAN ID
+Valid from	有效期起始
+Valid until	有效期至
+Vendor	供应商
+Version	版本
+Version in the file	文件中的版本
+Version {version}	版本 {version}
+Versions, addresses, power	版本、地址、电源
+View	查看
+View only	仅查看
+View only is on — turn it off to type on the server	仅查看模式已开启 — 请先关闭才能在服务器上输入
+View only is on: nothing you type or click reaches the server. Click to allow control.	仅查看模式已开启：您的键盘输入和鼠标点击都不会发送到服务器。点击以允许控制。
+View only: keyboard and mouse stay on this computer	仅查看：键盘和鼠标保留在本机
+View only: watch the screen without sending any keyboard or mouse input	仅查看：只观看屏幕，不发送任何键盘或鼠标输入
+Virtual CD-ROM	虚拟 CD-ROM
+Virtual CD-ROM mounted	虚拟 CD-ROM 已挂载
+Virtual Media	虚拟媒体
+Virtual Media Status	虚拟媒体状态
+Virtual media	虚拟媒体
+Virtual media mounted: POST {tag}	虚拟媒体已挂载：POST {tag}
+Virtual media unmounted	虚拟媒体已卸载
+Voltage	电压
+Voltages	电压
+W average, 24 h	W 平均值，24 小时
+W average, 7 days	W 平均值，7 天
+W average, last hour	W 平均值，最近一小时
+W in	W 输入
+W now	W 当前
+W out	W 输出
+Waiting for the BMC to answer…	正在等待 BMC 响应…
+Waiting for the BMC to restart…	正在等待 BMC 重启…
+Waiting for the last answers…  ·  {found} found	正在等待最后的响应…  ·  已找到 {found} 个
+Warning	警告
+Warning and above	警告及以上
+Watts now and over time	当前及历史功率（瓦）
+Web (HTTP)	Web (HTTP)
+Web (HTTPS)	Web (HTTPS)
+Web Session	Web 会话
+What the BIOS reported about the parts in the server (SMBIOS).	BIOS 报告的服务器部件信息（SMBIOS）。
+What the board answered	主板的响应
+Which network services the BMC runs and on which port.	BMC 运行哪些网络服务及其端口。
+Who hears about events	事件通知对象
+Window	窗口
+Windows key	Windows 键
+Windows then asks you to confirm trusting it.	随后 Windows 会要求您确认信任。
+Wire encryption	传输加密
+With SSL the port must be 636 or 3269.	使用 SSL 时端口必须为 636 或 3269。
+Without SSL the port must be 389 or 3268.	不使用 SSL 时端口必须为 389 或 3268。
+Write the BIOS	写入 BIOS
+Write the new BIOS now? It takes about 5–10 minutes. Do not power off the server or reset the BMC meanwhile. The server keeps running and uses the new BIOS from its next start.	立即写入新 BIOS 吗？约需 5–10 分钟。期间请勿关闭服务器电源或重置 BMC。服务器继续运行，下次启动时使用新 BIOS。
+Write the new firmware now? It takes about 5–10 minutes and the BMC restarts at the end. Do not power off the server or reset the BMC meanwhile. The server and Proxmox keep running.	立即写入新固件吗？约需 5–10 分钟，完成后 BMC 将重启。期间请勿关闭服务器电源或重置 BMC。服务器和 Proxmox 继续运行。
+Write the rule as address/mask, for example 192.168.20.0/24.	请以 地址/掩码 格式填写规则，例如 192.168.20.0/24。
+Writes a new BIOS through the BMC, without starting an operating system on the server. The board only allows this once its licence is active.	通过 BMC 写入新 BIOS，无需在服务器上启动操作系统。主板仅在许可证激活后才允许此操作。
+Writing the BIOS — do not power off the server or reset the BMC…	正在写入 BIOS — 请勿关闭服务器电源或重置 BMC…
+Writing the firmware — do not power off the server or reset the BMC…	正在写入固件 — 请勿关闭服务器电源或重置 BMC…
+Writing the firmware — do not turn off the server or the BMC…	正在写入固件 — 请勿关闭服务器或 BMC…
+Written. The BMC has not answered yet; give it a few more minutes before anything else.	已写入。BMC 尚未响应；请再等几分钟，然后再进行其他操作。
+Written. The BMC has not answered yet; give it a few more minutes, then connect again.	已写入。BMC 尚未响应；请再等几分钟，然后重新连接。
+XXXX-XXXX-XXXX-XXXX-XXXX-XXXX	XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+Your board needs a Supermicro licence key for BIOS updates through the BMC (SFT-OOB-LIC, or SFT-DCMS-SINGLE). Buy it for this board's BMC MAC address, then enter it under Maintenance → License.	您的主板需要 Supermicro 许可证密钥才能通过 BMC 更新 BIOS（SFT-OOB-LIC 或 SFT-DCMS-SINGLE）。请针对此主板的 BMC MAC 地址购买，然后在 维护 → 许可证 中输入。
+Your macros	您的宏
+Zoom	缩放
+Zoom in	放大
+Zoom out	缩小
+a user named {name} already exists	名为 {name} 的用户已存在
+abnormal BIOS region size in the flash.	闪存中的 BIOS 区域大小异常。
+ask the board	询问主板
+asking the board which console certificate it wants…	正在询问主板需要哪个控制台证书…
+at most 6 keys at once	一次最多 6 个按键
+attempts	次尝试
+blink the UID LED	闪烁 UID LED
+cannot reach {host}:{port} ({e}). Is the board's remote console enabled?	无法连接 {host}:{port}（{e}）。主板的远程控制台是否已启用？
+cannot resolve {host}:{port}: {e}	无法解析 {host}:{port}：{e}
+cannot save the macros: {e}	无法保存宏：{e}
+cannot send version: {e}	无法发送版本：{e}
+cannot start a worker: {e}	无法启动工作线程：{e}
+certificate {name}	证书 {name}
+checking the console port {host}:{port}…	正在检查控制台端口 {host}:{port}…
+connected to {name} — {width}×{height}, {version}	已连接到 {name} — {width}×{height}，{version}
+connecting to {host}:{port}	正在连接 {host}:{port}
+console closed	控制台已关闭
+console closed by the board	控制台已被主板关闭
+console login failed{suffix}	控制台登录失败{suffix}
+console lost: {e}	控制台连接丢失：{e}
+could not start the console thread	无法启动控制台线程
+demo data  ·	演示数据  ·
+device	个设备
+devices	个设备
+event(s)	个事件
+graceful shutdown	正常关机
+graceful shutdown command was sent	已发送正常关机命令
+hard reset	硬复位
+kept (network, users, alerts)	保留（网络、用户、警报）
+listening on UDP {port}	正在监听 UDP {port}
+live, from the open KVM console	实时，来自已打开的 KVM 控制台
+logged in, but the first command (Get Device ID) failed: {error}	已登录，但第一个命令（Get Device ID）失败：{error}
+macOS then asks for your password to trust it.	随后 macOS 会要求输入您的密码以信任它。
+minutes	分钟
+no answer from the console port: {e}	控制台端口无响应：{e}
+no battery in the system	系统中没有电池
+no board address	无主板地址
+no client certificate	无客户端证书
+no console picture yet	尚无控制台画面
+no progress in the answer	响应中无进度信息
+no settings folder	无设置文件夹
+no signal	无信号
+no signal — the host is off or its screen is asleep	无信号 — 主机已关闭或屏幕处于睡眠状态
+none chosen	未选择
+not an RFB server: {answer} (a BMC's console port speaks RFB; check the port number)	不是 RFB 服务器：{answer}（BMC 的控制台端口使用 RFB 协议；请检查端口号）
+not connected	未连接
+not connected to a board	未连接到主板
+now	现在
+only some older boards need it	仅部分旧主板需要
+opening the console through the board's HTML5 route (web port 443)…	正在通过主板的 HTML5 路径打开控制台（Web 端口 443）…
+opening the encrypted console on {host}:{port} ({what})…	正在 {host}:{port} 上打开加密控制台（{what}）…
+password	密码
+picture decode problem: {e}	画面解码问题：{e}
+port	端口
+power cycle	电源循环
+power down	关闭电源
+power up	打开电源
+power-cycle command was sent	已发送电源循环命令
+power-down command was sent	已发送关闭电源命令
+power-up command was sent	已发送打开电源命令
+protocol error: {e}	协议错误：{e}
+reset command was sent	已发送复位命令
+reset to factory defaults	恢复出厂设置
+sample data	示例数据
+save ID and Password	保存 ID 和密码
+seconds	秒
+signing in to the board's web page for a console login…	正在登录主板网页以进行控制台登录…
+socket error: {e}	套接字错误：{e}
+stop blinking UID LED	停止闪烁 UID LED
+stop console redirection succeeded	停止控制台重定向成功
+taken {time} ago	{time}前截取
+taking a picture…	正在截取画面…
+the BIOS image size does not match this board's flash.	BIOS 映像大小与此主板的闪存不匹配。
+the BIOS is for a different board (board ID mismatch).	该 BIOS 适用于其他主板（主板 ID 不匹配）。
+the BMC could not force the Management Engine (ME) into recovery mode.	BMC 无法强制管理引擎（ME）进入恢复模式。
+the BMC could not return the Management Engine (ME) to normal mode.	BMC 无法将管理引擎（ME）恢复到正常模式。
+the VLAN id is not a number	VLAN ID 不是数字
+the board closed the console for a BIOS update	主板因 BIOS 更新关闭了控制台
+the board closed the console for a firmware update	主板因固件更新关闭了控制台
+the board closed the console: the user was signed out	主板关闭了控制台：用户已注销
+the board closed the console: too many console sessions are open	主板关闭了控制台：打开的控制台会话过多
+the board could not load its flash descriptor.	主板无法加载其闪存描述符。
+the board did not hand out its configuration file	主板未提供其配置文件
+the board has no free user slot	主板没有空闲的用户槽位
+the board is still answering the previous request; try again in a moment	主板仍在处理上一个请求；请稍后重试
+the board offers only security types {types}; this client supports None (1) and VNC password (2)	主板仅提供安全类型 {types}；本客户端支持 None (1) 和 VNC 密码 (2)
+the board read stopped unexpectedly; log in again	主板读取意外中止；请重新登录
+the board refused the connection: {reason}	主板拒绝了连接：{reason}
+the board reported an unusable screen {width}×{height}	主板报告的屏幕尺寸不可用：{width}×{height}
+the board sent no picture	主板未发送画面
+the board's small snapshot	主板的小快照
+the file has no firmware ID (FID) string.	文件中没有固件 ID（FID）字符串。
+the file has no firmware volume header (it is not a BIOS image for this board).	文件中没有固件卷头（不是此主板的 BIOS 映像）。
+the session attempt stopped	会话尝试已停止
+the user name is empty	用户名为空
+this board sends {video} (format {code}), which this console cannot draw yet	此主板发送的是 {video}（格式 {code}），此控制台暂时无法显示
+this fan mode has no known code for this board	此风扇模式在此主板上没有已知代码
+this is the user you are logged in as	这是您当前登录所用的用户
+to	至
+too many console sessions on this board{suffix}	此主板上的控制台会话过多{suffix}
+type a key combination, for example Ctrl+Shift+F5	输入组合键，例如 Ctrl+Shift+F5
+unexpected console message {code}	意外的控制台消息 {code}
+unsupported RFB 3.3 security type {other}	不支持的 RFB 3.3 安全类型 {other}
+unsupported RFB version {version}	不支持的 RFB 版本 {version}
+updating…	正在更新…
+use SMC RAKP	使用 SMC RAKP
+user	用户
+user 1 is the board's anonymous user and cannot be changed	用户 1 是主板的匿名用户，无法更改
+user 1 is the board's anonymous user and cannot be deleted	用户 1 是主板的匿名用户，无法删除
+v2c communities, v3 user	v2c 团体名，v3 用户
+virtual media	虚拟媒体
+{action} sent to {count} systems	已向 {count} 个系统发送 {action}
+{board} Trusted on this computer: reload the web page in your browser.	{board} 已在本机信任：请在浏览器中重新加载网页。
+{board} Use Save certificate… and import it in your browser to trust it.	{board} 请使用“保存证书…”并将其导入浏览器以信任它。
+{board} {error} Use Trust on this computer to try again.	{board} {error} 请使用“在本机信任”重试。
+{bytes} bytes	{bytes} 字节
+{count} system(s) selected	已选择 {count} 个系统
+{earlier}; HTML5 route: {e}	{earlier}；HTML5 路径：{e}
+{e} Nothing was written; the update was cancelled.	{e} 未写入任何内容；更新已取消。
+{e}; trying the IPMI login instead	{e}；改为尝试 IPMI 登录
+{fail}: not connected to a board	{fail}：未连接到主板
+{found} {word} found in {total} addresses  ·  {secs} s	在 {total} 个地址中找到 {found} 个{word}  ·  {secs} 秒
+{fps} fps  ·  {rate} KB/s  ·  {keys} keys	{fps} fps  ·  {rate} KB/s  ·  {keys} 次按键
+{host}:{port} has no address	{host}:{port} 没有地址
+{hours} h {mins} min ago	{hours} 小时 {mins} 分钟前
+{ip} is restarting its BMC; connect again in about a minute.	{ip} 正在重启其 BMC；请在约一分钟后重新连接。
+{ip}: its open session is closed and its saved password is forgotten. Nothing changes on the server itself.	{ip}：其打开的会话已关闭，保存的密码已清除。服务器本身不会有任何变化。
+{key} is held down on the server until you untick it	{key} 在服务器上保持按下，直到您取消勾选
+{key} released	{key} 已释放
+{label}: waiting for the board…	{label}：正在等待主板…
+{last}  ·  {done} of {total}  ·  {found} found	{last}  ·  {done}/{total}  ·  已找到 {found} 个
+{mins} min ago	{mins} 分钟前
+{msg} Nothing was written; reset the BMC to leave update mode.	{msg} 未写入任何内容；请重置 BMC 以退出更新模式。
+{msg}. Connect the console again.	{msg}。请重新连接控制台。
+{name} was deleted	{name} 已删除
+{needs}. Choose an IPMIView folder (version 2.25 or later; free from Supermicro) and connect again. ({error})	{needs}。请选择一个 IPMIView 文件夹（2.25 或更高版本；可从 Supermicro 免费获取），然后重新连接。（{error}）
+{n} console users	{n} 个控制台用户
+{n} of 24 characters.	{n}/24 个字符。
+{other} is on. Turn it off first.	{other} 已开启。请先将其关闭。
+{path}: not an ISO 9660 image	{path}：不是 ISO 9660 映像
+{path}: shorter than a boot sector	{path}：长度不足一个引导扇区
+{path}: shorter than an ISO volume descriptor	{path}：长度不足一个 ISO 卷描述符
+{secs} s ago	{secs} 秒前
+{shown} of {total} events match	{shown}/{total} 条事件匹配
+{v} ({kind} image)	{v}（{kind} 映像）
+© 2026 {author}. Released under the MIT License.	© 2026 {author}。基于 MIT 许可证发布。
+• BIOS updates over the network need Supermicro's SFT-OOB-LIC licence (Maintenance → License).	• 通过网络更新 BIOS 需要 Supermicro 的 SFT-OOB-LIC 许可证（维护 → 许可证）。
+• Passwords are kept in the system keychain, never in plain files.	• 密码保存在系统钥匙串中，绝不以明文文件存储。
+• The BMC needs UDP port 623 (IPMI) and HTTPS (443) reachable from this computer.	• 本机需要能访问 BMC 的 UDP 623 端口（IPMI）和 HTTPS（443）。
+• The bmcstudio command-line tool does the same jobs from a terminal: bmcstudio --help.	• bmcstudio 命令行工具可在终端中完成相同的工作：bmcstudio --help。
+⚠  BMC firmware is being written. Power, resets and settings are locked until it has finished. Do not power off the server or unplug it.	⚠  正在写入 BMC 固件。完成前电源、复位和设置均被锁定。请勿关闭服务器电源或拔掉电源线。
+✔  Trusted on this computer, until {until}	✔  已在本机信任，有效期至 {until}
+✔ Added	✔ 已添加
+Wait for an answer	等待响应
+Ask again	重试
+time	次
+times	次

@@ -15,6 +15,7 @@
 //! decodes updates into a shared `Screen`; one writer thread sends pointer and
 //! key events, so a slow socket never blocks the UI.
 
+use crate::i18n::t;
 use std::io::{self, BufReader, Read, Write};
 use std::net::{Shutdown, TcpStream, ToSocketAddrs};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -115,7 +116,7 @@ fn prepare_secure(
         TlsMode::Off => false,
         TlsMode::On => true,
         TlsMode::Auto => {
-            set_status(screen, format!("checking the console port {host}:{port}…"), false);
+            set_status(screen, crate::tr!("checking the console port {host}:{port}…", host = host, port = port), false);
             !answers_rfb(host, port)
         }
     };
@@ -124,7 +125,7 @@ fn prepare_secure(
     }
     // Which client certificate the board wants: it says through the IPMI
     // port command (service 15), as IPMIView 2.25 asks it.
-    set_status(screen, "asking the board which console certificate it wants…", false);
+    set_status(screen, t("asking the board which console certificate it wants…"), false);
     let version = crate::console::fetch_port(host, &user, &password, crate::console::PORT_SERVICE_STUNNEL)
         .ok()
         .map(|p| (p & 0xFF) as u8);
@@ -136,7 +137,7 @@ fn prepare_secure(
     attempts.push((None, ("", "")));
     let config_for = |a: &(Option<std::path::PathBuf>, (&str, &str))| tls::client_config_with(a.0.as_deref().map(|d| (d, a.1)));
     let config = config_for(&attempts[0])?;
-    set_status(screen, "signing in to the board's web page for a console login…", false);
+    set_status(screen, t("signing in to the board's web page for a console login…"), false);
     let (web_user, web_password) = (user.clone(), password.clone());
     let (mut user, mut password, mut port) = (user, password, port);
     match tls::fetch_web_login(host, &user, &password, config.clone()) {
@@ -147,15 +148,15 @@ fn prepare_secure(
                 port = p;
             }
         }
-        Err(e) => set_status(screen, format!("{e}; trying the IPMI login instead"), false),
+        Err(e) => set_status(screen, crate::tr!("{e}; trying the IPMI login instead", e = e), false),
     }
     let mut last_err = String::new();
     let mut local = None;
     // Boards already known to refuse port 5900 go straight to HTML5.
     let html5_known = HTML5_HOSTS.lock().map(|h| h.contains(host)).unwrap_or(false);
     for a in attempts.iter().filter(|_| !html5_known) {
-        let what = if a.0.is_some() { format!("certificate {}", a.1 .0) } else { "no client certificate".to_string() };
-        set_status(screen, format!("opening the encrypted console on {host}:{port} ({what})…"), false);
+        let what = if a.0.is_some() { crate::tr!("certificate {name}", name = a.1 .0) } else { t("no client certificate").to_string() };
+        set_status(screen, crate::tr!("opening the encrypted console on {host}:{port} ({what})…", host = host, port = port, what = what), false);
         match config_for(a).and_then(|c| tls::start_tunnel(host, port, c, stop.clone())) {
             Ok(p) => {
                 local = Some(p);
@@ -169,7 +170,7 @@ fn prepare_secure(
     // instead, signed in with a one-time token from the console page.
     if local.is_none() {
         crate::store::log(&format!("console: {host}:{port} refused ({last_err})"));
-        set_status(screen, "opening the console through the board's HTML5 route (web port 443)…", false);
+        set_status(screen, t("opening the console through the board's HTML5 route (web port 443)…"), false);
         let html5 = crate::tls::fetch_html5_login(host, &web_user, &web_password)
             .and_then(|(token, cookie)| crate::tls::start_ws_tunnel(host, &cookie, stop.clone()).map(|p| (token, p)));
         match html5 {
@@ -183,14 +184,15 @@ fn prepare_secure(
                 }
                 return Ok(("127.0.0.1".to_string(), p, Login::Aten { user: token, password: String::new(), secure }));
             }
-            Err(e) => last_err = format!("{last_err}; HTML5 route: {e}"),
+            Err(e) => last_err = crate::tr!("{earlier}; HTML5 route: {e}", earlier = last_err, e = e),
         }
     }
     let local = local.ok_or_else(|| {
         if !had_cert {
-            format!(
-                "{}. Choose an IPMIView folder (version 2.25 or later; free from Supermicro) and connect again. ({last_err})",
-                crate::tls::NEEDS_CERT
+            // `t` of the constant: the certificate banner looks for the same text.
+            crate::tr!("{needs}. Choose an IPMIView folder (version 2.25 or later; free from Supermicro) and connect again. ({error})",
+                needs = t(crate::tls::NEEDS_CERT),
+                error = last_err
             )
         } else {
             last_err
@@ -231,7 +233,7 @@ impl Kvm {
 
     pub fn connect_with(host: &str, port: u16, login: Login) -> Kvm {
         let screen = Arc::new(Mutex::new(Screen {
-            status: format!("connecting to {host}:{port}"),
+            status: crate::tr!("connecting to {host}:{port}", host = host, port = port),
             ..Default::default()
         }));
         let (tx, rx) = channel::<Cmd>();
@@ -250,7 +252,7 @@ impl Kvm {
         };
         if worker.is_none() {
             if let Ok(mut s) = screen.lock() {
-                s.status = "could not start the console thread".into();
+                s.status = t("could not start the console thread").into();
             }
         }
         Kvm {
@@ -324,12 +326,43 @@ fn set_status(screen: &Arc<Mutex<Screen>>, text: impl Into<String>, connected: b
     }
 }
 
+/// True when `status` is the text the `tr!` template `english` gives (in the
+/// chosen language), whatever its values: the template's fixed parts appear
+/// in it in order, the first at the start.
+fn made_from(status: &str, english: &'static str) -> bool {
+    let template = t(english);
+    let mut rest = status;
+    let mut matched = false;
+    for (i, part) in template.split(['{', '}']).enumerate() {
+        if i % 2 == 1 || part.is_empty() {
+            continue;
+        }
+        match rest.find(part) {
+            Some(at) if at == 0 || i > 0 => {
+                rest = &rest[at + part.len()..];
+                matched = true;
+            }
+            _ => return false,
+        }
+    }
+    matched
+}
+
+/// The console's own end texts ("console closed …", "console lost …"),
+/// which the closing code keeps instead of a plain "console closed".
+fn console_ended(status: &str) -> bool {
+    status.starts_with("console")
+        || made_from(status, "console closed")
+        || made_from(status, "console closed by the board")
+        || made_from(status, "console lost: {e}")
+}
+
 fn resolve(host: &str, port: u16) -> Result<std::net::SocketAddr, String> {
     (host, port)
         .to_socket_addrs()
-        .map_err(|e| format!("cannot resolve {host}:{port}: {e}"))?
+        .map_err(|e| crate::tr!("cannot resolve {host}:{port}: {e}", host = host, port = port, e = e))?
         .next()
-        .ok_or_else(|| format!("{host}:{port} has no address"))
+        .ok_or_else(|| crate::tr!("{host}:{port} has no address", host = host, port = port))
 }
 
 fn run(
@@ -372,7 +405,7 @@ fn run(
         Err(e) => {
             return set_status(
                 &screen,
-                format!("cannot reach {host}:{port} ({e}). Is the board's remote console enabled?"),
+                crate::tr!("cannot reach {host}:{port} ({e}). Is the board's remote console enabled?", host = host, port = port, e = e),
                 false,
             )
         }
@@ -380,7 +413,7 @@ fn run(
     let _ = stream.set_nodelay(true);
     let writer = match stream.try_clone() {
         Ok(w) => w,
-        Err(e) => return set_status(&screen, format!("socket error: {e}"), false),
+        Err(e) => return set_status(&screen, crate::tr!("socket error: {e}", e = e), false),
     };
     if let Ok(mut slot) = sock_slot.lock() {
         if let Ok(s) = stream.try_clone() {
@@ -418,12 +451,11 @@ fn run(
             (true, false) => "Supermicro iKVM".into(),
             _ => "VNC".into(),
         };
-        s.status = format!(
-            "connected to {} — {}×{}, {}",
-            if init.name.is_empty() { board.as_str() } else { init.name.as_str() },
-            init.width,
-            init.height,
-            init.version
+        s.status = crate::tr!("connected to {name} — {width}×{height}, {version}",
+            name = if init.name.is_empty() { board.as_str() } else { init.name.as_str() },
+            width = init.width,
+            height = init.height,
+            version = init.version
         );
     }
 
@@ -450,8 +482,8 @@ fn run(
         }
         if let Ok(mut s) = screen.lock() {
             s.connected = false;
-            if !s.status.starts_with("console") {
-                s.status = "console closed".into();
+            if !console_ended(&s.status) {
+                s.status = t("console closed").into();
             }
         }
         return;
@@ -495,9 +527,9 @@ fn run(
                     break;
                 }
                 let text = if e.kind() == io::ErrorKind::UnexpectedEof {
-                    "console closed by the board".to_string()
+                    t("console closed by the board").to_string()
                 } else {
-                    format!("console lost: {e}")
+                    crate::tr!("console lost: {e}", e = e)
                 };
                 set_status(&screen, text, false);
                 stop.store(true, Ordering::SeqCst);
@@ -505,7 +537,7 @@ fn run(
             }
         }
     }
-    set_status(&screen, "console closed", false);
+    set_status(&screen, t("console closed"), false);
 }
 
 struct Init {
@@ -545,12 +577,11 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
     };
     let mut banner = [0u8; 12];
     r.read_exact(&mut banner)
-        .map_err(|e| format!("no answer from the console port: {e}"))?;
+        .map_err(|e| crate::tr!("no answer from the console port: {e}", e = e))?;
     let text = String::from_utf8_lossy(&banner).to_string();
     if !text.starts_with("RFB ") {
-        return Err(format!(
-            "not an RFB server: {:?} (a BMC's console port speaks RFB; check the port number)",
-            text.trim_end()
+        return Err(crate::tr!("not an RFB server: {answer} (a BMC's console port speaks RFB; check the port number)",
+            answer = format!("{:?}", text.trim_end())
         ));
     }
     let major: u32 = text[4..7].trim().parse().unwrap_or(0);
@@ -560,7 +591,7 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
     // the ATEN way (security list, 24-byte prompt, 48-byte answer).
     let aten_55 = major == 55 && minor == 8;
     if major != 3 && !aten_55 {
-        return Err(format!("unsupported RFB version {text}"));
+        return Err(crate::tr!("unsupported RFB version {version}", version = text));
     }
     if minor > 8 {
         minor = 8;
@@ -574,7 +605,7 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
     };
     let want_aten = if aten_55 { Some(true) } else { want_aten };
     w.write_all(ours.as_bytes())
-        .map_err(|e| format!("cannot send version: {e}"))?;
+        .map_err(|e| crate::tr!("cannot send version: {e}", e = e))?;
 
     let security: u8;
     if minor >= 7 {
@@ -582,7 +613,7 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
         if count == 0 {
             let len = read_u32(r).map_err(io_msg)? as usize;
             let reason = read_string(r, len.min(4096)).map_err(io_msg)?;
-            return Err(format!("the board refused the connection: {reason}"));
+            return Err(crate::tr!("the board refused the connection: {reason}", reason = reason));
         }
         let mut types = vec![0u8; count as usize];
         r.read_exact(&mut types).map_err(io_msg)?;
@@ -598,9 +629,9 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
             crate::aten::authenticate(r, w, aten_user.unwrap_or(""), password, aten_55)?;
             let init = crate::aten::server_init(r).map_err(io_msg)?;
             if init.width > 16384 || init.height > 16384 {
-                return Err(format!(
-                    "the board reported an unusable screen {}×{}",
-                    init.width, init.height
+                return Err(crate::tr!("the board reported an unusable screen {width}×{height}",
+                    width = init.width,
+                    height = init.height
                 ));
             }
             return Ok(Init {
@@ -618,9 +649,8 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
         } else if types.contains(&2) {
             2
         } else {
-            return Err(format!(
-                "the board offers only security types {:?}; this client supports None (1) and VNC password (2)",
-                types
+            return Err(crate::tr!("the board offers only security types {types}; this client supports None (1) and VNC password (2)",
+                types = format!("{:?}", types)
             ));
         };
         w.write_all(&[security]).map_err(io_msg)?;
@@ -631,11 +661,11 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
             0 => {
                 let len = read_u32(r).map_err(io_msg)? as usize;
                 let reason = read_string(r, len.min(4096)).map_err(io_msg)?;
-                return Err(format!("the board refused the connection: {reason}"));
+                return Err(crate::tr!("the board refused the connection: {reason}", reason = reason));
             }
             1 => security = 1,
             2 => security = 2,
-            other => return Err(format!("unsupported RFB 3.3 security type {other}")),
+            other => return Err(crate::tr!("unsupported RFB 3.3 security type {other}", other = other)),
         }
     }
 
@@ -662,9 +692,9 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
                 format!(": {reason}")
             };
             return Err(if result == 2 {
-                format!("too many console sessions on this board{suffix}")
+                crate::tr!("too many console sessions on this board{suffix}", suffix = suffix)
             } else {
-                format!("console login failed{suffix}")
+                crate::tr!("console login failed{suffix}", suffix = suffix)
             });
         }
     }
@@ -680,7 +710,7 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
     let name_len = read_u32(r).map_err(io_msg)? as usize;
     let name = read_string(r, name_len.min(4096)).map_err(io_msg)?;
     if width == 0 || height == 0 || width > 16384 || height > 16384 {
-        return Err(format!("the board reported an unusable screen {width}×{height}"));
+        return Err(crate::tr!("the board reported an unusable screen {width}×{height}", width = width, height = height));
     }
 
     // Ask for 32 bpp RGBA, little-endian, so decoding is a plain memcpy.
@@ -708,7 +738,7 @@ fn handshake(r: &mut impl Read, w: &mut impl Write, login: &Login) -> Result<Ini
 }
 
 fn io_msg(e: io::Error) -> String {
-    format!("protocol error: {e}")
+    crate::tr!("protocol error: {e}", e = e)
 }
 
 /// FramebufferUpdateRequest for the whole screen. The area must be the real
@@ -939,9 +969,9 @@ fn aten_loop(
                 Err(e) => {
                     if !stop.load(Ordering::SeqCst) {
                         let text = if e.kind() == io::ErrorKind::UnexpectedEof {
-                            "console closed by the board".to_string()
+                            t("console closed by the board").to_string()
                         } else {
-                            format!("console lost: {e}")
+                            crate::tr!("console lost: {e}", e = e)
                         };
                         set_status(screen, text, false);
                     }
@@ -984,7 +1014,7 @@ fn aten_loop(
                     if frame_type != 0 {
                         if !s.no_signal {
                             s.no_signal = true;
-                            s.status = "no signal — the host is off or its screen is asleep".into();
+                            s.status = t("no signal — the host is off or its screen is asleep").into();
                             s.generation = s.generation.wrapping_add(1);
                         }
                     } else if payload.is_empty() {
@@ -994,7 +1024,7 @@ fn aten_loop(
                         let result = dec.decode(&payload, sw, sh, &mut s.rgba);
                         match result {
                             Ok(_) => {
-                                if s.no_signal || s.status.starts_with("connected") || s.status.starts_with("picture") {
+                                if s.no_signal || made_from(&s.status, "connected to {name} — {width}×{height}, {version}") || made_from(&s.status, "picture decode problem: {e}") {
                                     s.status = format!("{}×{} — {}", sw, sh, aten::encoding_name(encoding));
                                 }
                                 s.no_signal = false;
@@ -1002,14 +1032,14 @@ fn aten_loop(
                                 s.updates = s.updates.wrapping_add(1);
                             }
                             Err(e) => {
-                                s.status = format!("picture decode problem: {e}");
+                                s.status = crate::tr!("picture decode problem: {e}", e = e);
                                 s.generation = s.generation.wrapping_add(1);
                             }
                         }
                     } else {
-                        s.status = format!(
-                            "this board sends {} (format 0x{encoding:02x}), which this console cannot draw yet",
-                            aten::encoding_name(encoding)
+                        s.status = crate::tr!("this board sends {video} (format {code}), which this console cannot draw yet",
+                            video = aten::encoding_name(encoding),
+                            code = format!("0x{encoding:02x}")
                         );
                     }
                     break;
@@ -1033,17 +1063,17 @@ fn aten_loop(
                                     s.users.retain(|x| *x != u);
                                 }
                             }
-                            3 => s.status = "the board closed the console: the user was signed out".into(),
-                            4 => s.status = "the board closed the console: too many console sessions are open".into(),
-                            8 => s.status = "the board closed the console for a BIOS update".into(),
-                            9 => s.status = "the board closed the console for a firmware update".into(),
+                            3 => s.status = t("the board closed the console: the user was signed out").into(),
+                            4 => s.status = t("the board closed the console: too many console sessions are open").into(),
+                            8 => s.status = t("the board closed the console for a BIOS update").into(),
+                            9 => s.status = t("the board closed the console for a firmware update").into(),
                             _ => {}
                         }
                     }
                 }
                 Message::Unknown(n) => {
                     if let Ok(mut s) = screen.lock() {
-                        s.status = format!("unexpected console message 0x{n:02x}");
+                        s.status = crate::tr!("unexpected console message {code}", code = format!("0x{n:02x}"));
                     }
                 }
                 _ => {}
@@ -1145,8 +1175,8 @@ fn writer_loop(
     if let Ok(mut s) = screen.lock() {
         if s.connected {
             s.connected = false;
-            if !s.status.starts_with("console") {
-                s.status = "console closed".into();
+            if !console_ended(&s.status) {
+                s.status = t("console closed").into();
             }
         }
     }

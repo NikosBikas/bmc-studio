@@ -29,6 +29,34 @@ pub const DEFAULT_RETRY: u32 = 2;
 /// line 2 = 2) overrides the class default of 4 seconds.
 pub const SHIPPED_TIMEOUT_S: u32 = 5;
 
+/// The timeout and retries chosen in Configure → Timeout (the shipped ones
+/// until then). Every IPMI connection reads them when it opens.
+static TIMEOUT_S: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(SHIPPED_TIMEOUT_S);
+static RETRIES: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(DEFAULT_RETRY);
+
+/// How long to wait for each answer.
+pub fn timeout() -> std::time::Duration {
+    std::time::Duration::from_secs(TIMEOUT_S.load(std::sync::atomic::Ordering::Relaxed) as u64)
+}
+
+pub fn timeout_secs() -> u32 {
+    TIMEOUT_S.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// How many times a request is sent again when no answer comes.
+pub fn retries() -> u32 {
+    RETRIES.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// Seconds 1–60, retries 0–10.
+pub const TIMEOUT_RANGE: std::ops::RangeInclusive<u32> = 1..=60;
+pub const RETRY_RANGE: std::ops::RangeInclusive<u32> = 0..=10;
+
+pub fn set_timeout(secs: u32, retries: u32) {
+    TIMEOUT_S.store(secs.clamp(*TIMEOUT_RANGE.start(), *TIMEOUT_RANGE.end()), std::sync::atomic::Ordering::Relaxed);
+    RETRIES.store(retries.min(*RETRY_RANGE.end()), std::sync::atomic::Ordering::Relaxed);
+}
+
 /// `this.privilege = 4` — `PRIVILEGE_ADMINISTRATOR`.
 pub const DEFAULT_PRIVILEGE: u8 = 4;
 /// `IPMIInterfaceConfig.PRIVILEGE_CALLBACK … PRIVILEGE_OEM`, 1 to 5, named the

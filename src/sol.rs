@@ -131,14 +131,14 @@ fn set_state(shared: &Shared, s: SolState) {
 }
 
 fn run(shared: Arc<Shared>, host: String, user: String, password: String, encrypt: bool) {
-    let timeout = Duration::from_secs(crate::mechanics::SHIPPED_TIMEOUT_S as u64);
+    let timeout = crate::mechanics::timeout();
     let mut client = match Client::open(
         &host,
         &user,
         &password,
         crate::mechanics::DEFAULT_CIPHER_SUITE,
         timeout,
-        crate::mechanics::DEFAULT_RETRY,
+        crate::mechanics::retries(),
     ) {
         Ok(c) => c,
         Err(e) => {

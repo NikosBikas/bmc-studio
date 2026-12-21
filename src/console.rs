@@ -113,14 +113,14 @@ pub const KVM_TOKEN_SELECTOR: u8 = 0x48;
 /// Ask a board for a console token, using the IPMI login the window already
 /// has. Blocks for at most a few seconds.
 pub fn fetch_token(host: &str, user: &str, password: &str) -> Result<String, String> {
-    let timeout = Duration::from_secs(crate::mechanics::DEFAULT_TIMEOUT_S as u64);
+    let timeout = crate::mechanics::timeout();
     let mut client = crate::ipmi::Client::open(
         host,
         user,
         password,
         crate::mechanics::DEFAULT_CIPHER_SUITE,
         timeout,
-        crate::mechanics::DEFAULT_RETRY,
+        crate::mechanics::retries(),
     )?;
     let data = client.command(KVM_TOKEN_NETFN, KVM_TOKEN_CMD, &[KVM_TOKEN_SELECTOR]);
     client.close();
@@ -156,14 +156,14 @@ pub fn token_from_answer(data: &[u8]) -> Result<String, String> {
 /// little-endian 16-bit port. Service 2 is the KVM console. This is how the
 /// original finds a console port that is not the default.
 pub fn fetch_port(host: &str, user: &str, password: &str, service: u8) -> Result<u16, String> {
-    let timeout = Duration::from_secs(crate::mechanics::DEFAULT_TIMEOUT_S as u64);
+    let timeout = crate::mechanics::timeout();
     let mut client = crate::ipmi::Client::open(
         host,
         user,
         password,
         crate::mechanics::DEFAULT_CIPHER_SUITE,
         timeout,
-        crate::mechanics::DEFAULT_RETRY,
+        crate::mechanics::retries(),
     )?;
     let data = client.command(KVM_TOKEN_NETFN, KVM_TOKEN_CMD, &[0x67, 0x00, service]);
     client.close();
