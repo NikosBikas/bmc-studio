@@ -1369,3 +1369,33 @@ Wait for an answer	Αναμονή απάντησης
 Ask again	Επανάληψη
 time	φορά
 times	φορές
+BMC Studio {version} is available	Το BMC Studio {version} είναι διαθέσιμο
+BMC Studio restarts when the update is installed.	Το BMC Studio θα επανεκκινηθεί μόλις εγκατασταθεί η ενημέρωση.
+Check for Updates…	Έλεγχος για ενημερώσεις…
+Check for updates automatically	Αυτόματος έλεγχος για ενημερώσεις
+Check Now	Έλεγχος τώρα
+Checking for updates…	Έλεγχος για ενημερώσεις…
+Checking the published checksum…	Έλεγχος του δημοσιευμένου αθροίσματος ελέγχου…
+Could not download {name}: {e}	Δεν ήταν δυνατή η λήψη του {name}: {e}
+Could not reach GitHub: {e}	Δεν ήταν δυνατή η σύνδεση με το GitHub: {e}
+Could not write to {dir}: {e}	Δεν ήταν δυνατή η εγγραφή στο {dir}: {e}
+Downloading…	Λήψη…
+GitHub is limiting requests from this network; try again later.	Το GitHub περιορίζει τα αιτήματα από αυτό το δίκτυο. Δοκιμάστε ξανά αργότερα.
+Installing…	Εγκατάσταση…
+No published release was found.	Δεν βρέθηκε δημοσιευμένη έκδοση.
+Open BMC Studio and choose Update to install it.	Ανοίξτε το BMC Studio και επιλέξτε «Ενημέρωση» για να την εγκαταστήσετε.
+Open Download Page	Άνοιγμα σελίδας λήψης
+Skip This Version	Παράλειψη αυτής της έκδοσης
+Software Update	Ενημέρωση λογισμικού
+The download does not match the published checksum, so it was not installed.	Το αρχείο που λήφθηκε δεν ταιριάζει με το δημοσιευμένο άθροισμα ελέγχου, οπότε δεν εγκαταστάθηκε.
+The download holds no app	Το αρχείο που λήφθηκε δεν περιέχει την εφαρμογή
+The download holds no install.sh	Το αρχείο που λήφθηκε δεν περιέχει το install.sh
+The release has no checksum for this file, so it was not installed.	Η έκδοση δεν έχει άθροισμα ελέγχου για αυτό το αρχείο, οπότε δεν εγκαταστάθηκε.
+The release has no file for this computer.	Η έκδοση δεν έχει αρχείο για αυτόν τον υπολογιστή.
+The release has no version	Η έκδοση δεν έχει αριθμό έκδοσης
+This copy of BMC Studio cannot update itself.	Αυτό το αντίγραφο του BMC Studio δεν μπορεί να ενημερωθεί μόνο του.
+Update and Restart	Ενημέρωση και επανεκκίνηση
+Update cancelled	Η ενημέρωση ακυρώθηκε
+Update to {version}	Ενημέρωση σε {version}
+You have {version}.	Έχετε την έκδοση {version}.
+You have the newest version ({version}).	Έχετε την πιο πρόσφατη έκδοση ({version}).

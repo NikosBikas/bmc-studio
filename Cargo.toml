@@ -28,6 +28,9 @@ rsa = { version = "0.9", features = ["sha2"] }
 time = "0.3"
 rand_core = { version = "0.6", features = ["getrandom"] }
 sys-locale = "0.3"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+serde_json = "1"
+notify-rust = "4"
 
 [[bin]]
 name = "bmcstudio"

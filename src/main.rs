@@ -12,6 +12,7 @@ mod avica;
 mod console;
 mod i18n;
 mod selfcert;
+mod update;
 mod crypto;
 mod des;
 mod discover;
@@ -471,6 +472,7 @@ const MENUS: &[(&str, &[MenuItemDef])] = &[
             ("help", "BMC Studio Help", None),
             ("docs", "Documentation", None),
             ("issues", "Report a Problem…", None),
+            ("check-updates", "Check for Updates…", None),
             ("-", "", None),
             ("about", "About BMC Studio", None),
         ],
@@ -718,6 +720,8 @@ pub struct App {
     ng_name: String,
     ng_desc: String,
     timeout_open: bool,
+    /// Updates (see `update.rs`).
+    upd: UpdateState,
     /// Configure → Timeout, being edited (applied on Save).
     timeout_secs: u32,
     retries: u32,
@@ -943,6 +947,7 @@ impl App {
             ng_name: String::new(),
             ng_desc: String::new(),
             timeout_open: false,
+            upd: UpdateState::new(shot_path.is_some()),
             timeout_secs: crate::mechanics::timeout_secs(),
             retries: crate::mechanics::retries(),
             security_open: false,
@@ -995,6 +1000,191 @@ impl App {
                     _ => 0,
                 }
             },
+        }
+    }
+
+    /// Asks GitHub for a newer version; `asked`: from the menu (shows the
+    /// answer even when there is nothing new).
+    fn check_for_updates(&mut self, ctx: &egui::Context, asked: bool) {
+        if asked {
+            self.upd.open = true;
+            self.upd.message = None;
+        }
+        if self.upd.checking.is_none() && self.upd.job.is_none() {
+            self.upd.asked = asked;
+            self.upd.checking = Some(update::check_in_background(ctx.clone()));
+        }
+    }
+
+    fn poll_updates(&mut self, ctx: &egui::Context) {
+        if self.upd.start_check {
+            self.upd.start_check = false;
+            self.check_for_updates(ctx, false);
+        }
+        let found = self.upd.checking.as_ref().and_then(|s| s.lock().ok().and_then(|mut g| g.take()));
+        if let Some(found) = found {
+            self.upd.checking = None;
+            match found {
+                update::Found::Newer(r) => {
+                    crate::store::save_cache("update-last-check", &update::now_secs().to_string());
+                    let skipped = crate::store::load_cache("update-skip").as_deref() == Some(r.version.as_str());
+                    if self.upd.asked || !skipped {
+                        if !self.upd.asked {
+                            update::notify(
+                                &tr!("BMC Studio {version} is available", version = r.version),
+                                t("Open BMC Studio and choose Update to install it."),
+                            );
+                            self.status = tr!("BMC Studio {version} is available", version = r.version);
+                        }
+                        self.upd.found = Some(r);
+                    }
+                }
+                update::Found::UpToDate(v) => {
+                    crate::store::save_cache("update-last-check", &update::now_secs().to_string());
+                    self.upd.found = None;
+                    self.upd.message = Some((false, tr!("You have the newest version ({version}).", version = v)));
+                }
+                update::Found::Failed(e) => self.upd.message = Some((true, e)),
+            }
+        }
+        let outcome = self.upd.job.as_ref().and_then(|(_, r)| r.lock().ok().and_then(|mut g| g.take()));
+        match outcome {
+            Some(Ok(relaunch)) => {
+                if let Some(cmd) = relaunch {
+                    update::relaunch_after_exit(cmd);
+                }
+                self.upd.quitting = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+            Some(Err(e)) => {
+                self.upd.job = None;
+                self.upd.message = Some((true, e));
+            }
+            None => {}
+        }
+        if self.upd.job.is_some() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(150));
+        }
+    }
+
+    /// Why an update can't start now (a firmware or BIOS write is running).
+    fn update_blocked(&self) -> Option<String> {
+        self.sessions.values().find_map(crate::fwupdate::lock_reason)
+    }
+
+    fn update_window(&mut self, ctx: &egui::Context) {
+        if !self.upd.open {
+            return;
+        }
+        let mut open = true;
+        let mut close = false;
+        egui::Window::new(t("Software Update"))
+            .collapsible(false)
+            .resizable(false)
+            .pivot(egui::Align2::CENTER_CENTER)
+            .default_pos(ctx.screen_rect().center())
+            .open(&mut open)
+            .show(ctx, |ui| {
+                use crate::webpages::{primary, secondary};
+                ui.set_width(420.0);
+                if let Some((progress, _)) = &self.upd.job {
+                    let step = progress.step.lock().map(|s| s.clone()).unwrap_or_default();
+                    let done = progress.done.load(std::sync::atomic::Ordering::Relaxed);
+                    let total = progress.total.load(std::sync::atomic::Ordering::Relaxed).max(1);
+                    ui.label(RichText::new(step).strong());
+                    ui.add_space(8.0);
+                    ui.add(
+                        egui::ProgressBar::new(done as f32 / total as f32)
+                            .text(format!("{:.1} / {:.1} MB", done as f64 / 1048576.0, total as f64 / 1048576.0)),
+                    );
+                    ui.add_space(6.0);
+                    ui.label(RichText::new(t("BMC Studio restarts when the update is installed.")).size(11.5).color(DIM()));
+                    ui.add_space(12.0);
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if secondary(ui, t("Cancel"), true) {
+                            progress.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+                        }
+                    });
+                    return;
+                }
+                if self.upd.checking.is_some() {
+                    ui.horizontal(|ui| {
+                        ui.spinner();
+                        ui.label(t("Checking for updates…"));
+                    });
+                } else if let Some(r) = self.upd.found.clone() {
+                    ui.label(RichText::new(tr!("BMC Studio {version} is available", version = r.version)).size(16.0).strong());
+                    ui.label(RichText::new(tr!("You have {version}.", version = APP_VERSION)).color(DIM()));
+                    if !r.notes.trim().is_empty() {
+                        ui.add_space(10.0);
+                        egui::Frame::none()
+                            .fill(theme::CHROME())
+                            .rounding(6.0)
+                            .inner_margin(10.0)
+                            .show(ui, |ui| {
+                                egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
+                                    ui.set_width(ui.available_width());
+                                    ui.label(RichText::new(r.notes.trim()).size(12.0));
+                                });
+                            });
+                    }
+                    ui.add_space(12.0);
+                    let blocked = self.update_blocked();
+                    if let Some(why) = &blocked {
+                        ui.label(RichText::new(why).size(11.5).color(RED()));
+                        ui.add_space(6.0);
+                    }
+                    let how = self.upd.install.clone();
+                    let can_install = how.automatic() && how.asset(&r).is_some();
+                    ui.horizontal(|ui| {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if can_install {
+                                if primary(ui, t("Update and Restart"), blocked.is_none()) {
+                                    self.upd.message = None;
+                                    self.upd.job = Some(update::update_in_background(ctx.clone(), r.clone(), how));
+                                }
+                            } else if primary(ui, t("Open Download Page"), true) {
+                                ctx.open_url(egui::OpenUrl::new_tab(&r.page));
+                                close = true;
+                            }
+                            if secondary(ui, t("Later"), true) {
+                                close = true;
+                            }
+                            // In the room left of the buttons, wrapping if long.
+                            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center).with_main_wrap(true), |ui| {
+                                if ui.add(egui::Button::new(t("Skip This Version")).frame(false).wrap()).clicked() {
+                                    crate::store::save_cache("update-skip", &r.version);
+                                    self.upd.found = None;
+                                    close = true;
+                                }
+                            });
+                        });
+                    });
+                }
+                if let Some((error, text)) = &self.upd.message {
+                    ui.add_space(8.0);
+                    ui.label(RichText::new(text).color(if *error { RED() } else { TEXT() }));
+                }
+                ui.add_space(12.0);
+                ui.separator();
+                let mut auto = self.upd.auto;
+                if ui.checkbox(&mut auto, t("Check for updates automatically")).changed() {
+                    self.upd.auto = auto;
+                    crate::store::save_cache("update-auto", if auto { "on" } else { "off" });
+                }
+                if self.upd.found.is_none() && self.upd.checking.is_none() {
+                    ui.add_space(6.0);
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if primary(ui, t("Check Now"), true) {
+                            self.upd.message = None;
+                            self.upd.asked = true;
+                            self.upd.checking = Some(update::check_in_background(ctx.clone()));
+                        }
+                    });
+                }
+            });
+        if (!open || close) && self.upd.job.is_none() {
+            self.upd.open = false;
         }
     }
 
@@ -1304,6 +1494,7 @@ impl App {
             "help" => self.help_open = true,
             "docs" => ctx.open_url(egui::OpenUrl::new_tab(format!("{APP_REPO}#readme"))),
             "issues" => ctx.open_url(egui::OpenUrl::new_tab(format!("{APP_REPO}/issues"))),
+            "check-updates" => self.check_for_updates(ctx, true),
             "quit" => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             other if other.starts_with("lang-") => {
                 if let Some(lang) = i18n::Lang::from_code(&other["lang-".len()..]) {
@@ -2888,6 +3079,7 @@ impl App {
                 }
             }
         }
+        self.update_window(ctx);
         if self.timeout_open {
             let mut open = true;
             let mut close = false;
@@ -3543,6 +3735,7 @@ impl eframe::App for App {
         }
         self.apply_appearance(ctx);
         self.poll_discovery(ctx);
+        self.poll_updates(ctx);
         self.poll_connects(ctx);
         self.poll_live_jobs(ctx);
         self.poll_web(ctx);
@@ -3654,6 +3847,17 @@ impl eframe::App for App {
                     ui.label(RichText::new(msg).size(11.5).color(if failed { RED() } else { DIM() }));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(RichText::new(format!("{} {}", APP_NAME, APP_VERSION)).size(11.5).color(DIM()));
+                        if let Some(r) = &self.upd.found {
+                            let link = ui.add(
+                                egui::Label::new(
+                                    RichText::new(tr!("Update to {version}", version = r.version)).size(11.5).color(LINK()),
+                                )
+                                .sense(egui::Sense::click()),
+                            );
+                            if link.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                                self.upd.open = true;
+                            }
+                        }
                         if self
                             .active
                             .and_then(|id| self.system(id))
@@ -3749,6 +3953,51 @@ impl App {
                     pages2::close_console(sess);
                 }
             });
+        }
+    }
+}
+
+/// The update check and download (see `update.rs`).
+struct UpdateState {
+    install: update::Install,
+    /// Check for updates once a day (Software Update ▸ the tick box).
+    auto: bool,
+    /// Start the daily check on the first frame.
+    start_check: bool,
+    checking: Option<std::sync::Arc<std::sync::Mutex<Option<update::Found>>>>,
+    /// The check was asked for from the menu.
+    asked: bool,
+    /// A newer release.
+    found: Option<update::Release>,
+    /// The last answer or error shown in the window (true: an error).
+    message: Option<(bool, String)>,
+    job: Option<(
+        std::sync::Arc<update::Progress>,
+        std::sync::Arc<std::sync::Mutex<Option<Result<Option<std::process::Command>, String>>>>,
+    )>,
+    open: bool,
+    quitting: bool,
+}
+
+impl UpdateState {
+    fn new(shooting: bool) -> Self {
+        let auto = crate::store::load_cache("update-auto").as_deref() != Some("off");
+        let last = crate::store::load_cache("update-last-check").and_then(|s| s.trim().parse().ok());
+        let off = shooting || std::env::var_os("BMC_NO_UPDATE_CHECK").is_some();
+        if !shooting {
+            update::tidy_up();
+        }
+        UpdateState {
+            install: update::Install::detect(),
+            auto,
+            start_check: auto && !off && update::due(last, update::now_secs()),
+            checking: None,
+            asked: false,
+            found: None,
+            message: None,
+            job: None,
+            open: false,
+            quitting: false,
         }
     }
 }
@@ -3938,6 +4187,11 @@ fn main() -> eframe::Result<()> {
                 Ok("about") => app.about_open = true,
                 Ok("help") => app.help_open = true,
                 Ok("timeout") => app.open_timeout(),
+                Ok("update") => {
+                    app.upd.open = true;
+                    app.upd.asked = true;
+                    app.upd.checking = Some(update::check_in_background(cc.egui_ctx.clone()));
+                }
                 Ok("discover") => {
                     app.open_discovery();
                     app.start_discovery();

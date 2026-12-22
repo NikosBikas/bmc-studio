@@ -59,7 +59,7 @@ hdiutil create -volname "BMC Studio $VERSION" -srcfolder "$STAGE" -fs HFS+ -form
 rm -rf "$STAGE"
 
 ( cd "$DIST" && ditto -c -k --keepParent "BMC Studio.app" "$NAME.zip" )
-( cd "$DIST" && shasum -a 256 "$NAME.dmg" "$NAME.zip" > SHA256SUMS.txt )
+( cd "$DIST" && shasum -a 256 "$NAME.dmg" "$NAME.zip" > "$NAME-SHA256SUMS.txt" )
 
 echo "Built $DIST/$NAME.dmg and $DIST/$NAME.zip"
 lipo -archs "$APP/Contents/MacOS/BMC Studio"

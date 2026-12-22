@@ -1370,3 +1370,33 @@ Wait for an answer	等待响应
 Ask again	重试
 time	次
 times	次
+BMC Studio {version} is available	BMC Studio {version} 已发布
+BMC Studio restarts when the update is installed.	更新安装完成后，BMC Studio 将重新启动。
+Check for Updates…	检查更新…
+Check for updates automatically	自动检查更新
+Check Now	立即检查
+Checking for updates…	正在检查更新…
+Checking the published checksum…	正在核对发布的校验和…
+Could not download {name}: {e}	无法下载 {name}：{e}
+Could not reach GitHub: {e}	无法连接 GitHub：{e}
+Could not write to {dir}: {e}	无法写入 {dir}：{e}
+Downloading…	正在下载…
+GitHub is limiting requests from this network; try again later.	GitHub 正在限制来自此网络的请求，请稍后再试。
+Installing…	正在安装…
+No published release was found.	未找到已发布的版本。
+Open BMC Studio and choose Update to install it.	打开 BMC Studio 并选择“更新”进行安装。
+Open Download Page	打开下载页面
+Skip This Version	跳过此版本
+Software Update	软件更新
+The download does not match the published checksum, so it was not installed.	下载的文件与发布的校验和不符，因此未安装。
+The download holds no app	下载内容中没有应用程序
+The download holds no install.sh	下载内容中没有 install.sh
+The release has no checksum for this file, so it was not installed.	该版本未提供此文件的校验和，因此未安装。
+The release has no file for this computer.	该版本没有适用于此计算机的文件。
+The release has no version	该版本没有版本号
+This copy of BMC Studio cannot update itself.	此 BMC Studio 副本无法自行更新。
+Update and Restart	更新并重新启动
+Update cancelled	更新已取消
+Update to {version}	更新到 {version}
+You have {version}.	当前版本：{version}。
+You have the newest version ({version}).	您使用的是最新版本（{version}）。

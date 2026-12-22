@@ -88,6 +88,14 @@ keyboard and mouse re-plug, the list of console users, and recording.
 
 **Languages:** English, 日本語 (Japanese) and 简体中文 (Simplified Chinese), as in Supermicro's IPMIView, plus Ελληνικά (Greek). Choose one in **View → Language**; on first start BMC Studio follows the computer's language. Japanese and Chinese use the computer's own fonts (on Linux, install Noto Sans CJK).
 
+**Updates:** BMC Studio checks GitHub for a new release once a day (and from **Help → Check for
+Updates…**). When there is one you get a notification and an **Update to …** link at the bottom
+of the window; **Update and Restart** downloads it, checks it against the SHA-256 published with
+the release, installs it the same way this copy was installed (Setup.exe, portable zip, the Mac
+app, AppImage, .deb, .rpm or `install.sh`) and reopens the app. Nothing installs on its own, and
+an update can't start while firmware or a BIOS is being written. The check only asks GitHub for
+the latest release; turn it off in the Software Update window.
+
 ## Command line
 
 Every release also has **`bmcstudio`**, a command-line tool for scripts, cron jobs and quick
@@ -181,7 +189,7 @@ or later.
 
 The four sample boards in the sidebar show every page without hardware; delete them whenever you
 like. Settings live in `~/Library/Application Support/BMC Studio`, and saved passwords in your
-Keychain. Each download's SHA-256 is in `SHA256SUMS.txt` on the release page.
+Keychain. Each download's SHA-256 is published next to it on the release page (`.sha256` or `SHA256SUMS.txt`).
 
 ### Windows
 

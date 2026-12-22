@@ -65,7 +65,8 @@ Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\BMC Studio"; Filename: "{app}\BMC Studio.exe"
+; AppUserModelID: notifications show as BMC Studio (update.rs WINDOWS_APP_ID).
+Name: "{autoprograms}\BMC Studio"; Filename: "{app}\BMC Studio.exe"; AppUserModelID: "TheCreators.BMCStudio"
 Name: "{autodesktop}\BMC Studio"; Filename: "{app}\BMC Studio.exe"; Tasks: desktopicon
 
 [Registry]
@@ -74,8 +75,15 @@ Root: HKA; Subkey: "{code:EnvKey}"; ValueType: expandsz; ValueName: "Path"; Valu
 
 [Run]
 Filename: "{app}\BMC Studio.exe"; Description: "Open BMC Studio"; Flags: nowait postinstall skipifsilent
+; An update from inside the app (/SILENT /RELAUNCH=yes) reopens it afterwards.
+Filename: "{app}\BMC Studio.exe"; Flags: nowait runasoriginaluser; Check: Relaunch
 
 [Code]
+function Relaunch(): Boolean;
+begin
+  Result := WizardSilent and (CompareText(ExpandConstant('{param:RELAUNCH|no}'), 'yes') = 0);
+end;
+
 // The PATH of this user, or of everyone for an all-users install.
 function EnvKey(Param: string): string;
 begin
