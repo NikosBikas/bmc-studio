@@ -109,7 +109,14 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/*.exe dist/*.zip dist/*.sha256 --clobber
+        # Publishing a release whose files were already built (by hand, from
+        # the draft) must not swap them for a second build's while apps
+        # may be downloading them for an update.
+        run: |
+          if [ "${{ github.event_name }}" = release ] && gh release view "$TAG" --json assets --jq '.assets[].name' | grep -q -- '-Windows-x64-Setup.exe$'; then
+            echo "The release already has its Windows files; keeping them."; exit 0
+          fi
+          gh release upload "$TAG" dist/*.exe dist/*.zip dist/*.sha256 --clobber
       - name: Keep as build artifacts
         if: github.event_name != 'release' && !inputs.publish
         # A test build: kept one day, and a full artifact storage doesn't fail it.
@@ -232,7 +239,11 @@ jobs:
         if: github.event_name == 'release' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/*.tar.gz dist/*.deb dist/*.rpm dist/*.AppImage dist/*SHA256SUMS.txt --clobber
+        run: |
+          if [ "${{ github.event_name }}" = release ] && gh release view "$TAG" --json assets --jq '.assets[].name' | grep -q -- '\.AppImage$'; then
+            echo "The release already has its Linux files; keeping them."; exit 0
+          fi
+          gh release upload "$TAG" dist/*.tar.gz dist/*.deb dist/*.rpm dist/*.AppImage dist/*SHA256SUMS.txt --clobber
       - name: Keep as build artifacts
         if: github.event_name != 'release' && !inputs.publish
         # A test build: kept one day, and a full artifact storage doesn't fail it.

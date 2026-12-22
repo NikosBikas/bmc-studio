@@ -1,6 +1,6 @@
 [package]
 name = "bmc-studio"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Manage server BMCs (IPMI, Supermicro): power, sensors, event log, remote console, settings, firmware"
 license = "MIT"
