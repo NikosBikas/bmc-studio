@@ -1400,3 +1400,10 @@ Update cancelled	更新已取消
 Update to {version}	更新到 {version}
 You have {version}.	当前版本：{version}。
 You have the newest version ({version}).	您使用的是最新版本（{version}）。
+{done} of {total} MB	{done} / {total} MB
+Asking GitHub for the newest release…	正在向 GitHub 查询最新版本…
+BMC Studio is up to date	BMC Studio 已是最新版本
+Could not check for updates	无法检查更新
+Released {date}	发布于 {date}
+Updating to BMC Studio {version}	正在更新到 BMC Studio {version}
+What's new	新功能

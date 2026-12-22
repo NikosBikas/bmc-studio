@@ -40,6 +40,8 @@ pub struct Asset {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Release {
     pub version: String,
+    /// When it was published, "2026-12-22" (empty if unknown).
+    pub published: String,
     pub notes: String,
     pub page: String,
     pub assets: Vec<Asset>,
@@ -85,6 +87,7 @@ pub fn parse_release(json: &str) -> Result<Release, String> {
         .unwrap_or_default();
     Ok(Release {
         version,
+        published: v["published_at"].as_str().unwrap_or("").chars().take(10).collect(),
         notes: v["body"].as_str().unwrap_or("").replace("\r\n", "\n"),
         page: v["html_url"].as_str().unwrap_or(RELEASES_PAGE).to_string(),
         assets,
@@ -254,12 +257,93 @@ fn get_text(asset: &Asset) -> Result<String, String> {
     get(asset)?.into_string().map_err(|e| e.to_string())
 }
 
+/// One line of release notes, from GitHub's Markdown.
+#[derive(Debug, PartialEq)]
+pub enum NoteLine {
+    Heading(Vec<Span>),
+    Bullet(Vec<Span>),
+    Text(Vec<Span>),
+    Gap,
+}
+
+/// A piece of a line: plain, **bold** or `code`.
+#[derive(Debug, PartialEq)]
+pub enum Span {
+    Plain(String),
+    Bold(String),
+    Code(String),
+}
+
+/// Release notes as lines to draw (headings, bullets, bold and code).
+pub fn note_lines(md: &str) -> Vec<NoteLine> {
+    let mut out = Vec::new();
+    for raw in md.lines() {
+        let line = raw.trim();
+        if line.is_empty() {
+            if !matches!(out.last(), None | Some(NoteLine::Gap)) {
+                out.push(NoteLine::Gap);
+            }
+            continue;
+        }
+        if let Some(h) = line.strip_prefix('#') {
+            out.push(NoteLine::Heading(spans(h.trim_start_matches('#').trim())));
+        } else if let Some(b) = line.strip_prefix("- ").or_else(|| line.strip_prefix("* ")) {
+            out.push(NoteLine::Bullet(spans(b)));
+        } else if line.len() > 4 && line.starts_with("**") && line.ends_with("**") && !line[2..line.len() - 2].contains("**") {
+            out.push(NoteLine::Heading(spans(&line[2..line.len() - 2])));
+        } else {
+            out.push(NoteLine::Text(spans(line)));
+        }
+    }
+    while matches!(out.last(), Some(NoteLine::Gap)) {
+        out.pop();
+    }
+    out
+}
+
+fn spans(text: &str) -> Vec<Span> {
+    let mut out = Vec::new();
+    let mut plain = String::new();
+    let mut rest = text;
+    while !rest.is_empty() {
+        let (mark, make): (&str, fn(String) -> Span) = if rest.starts_with("**") {
+            ("**", Span::Bold)
+        } else if rest.starts_with('`') {
+            ("`", Span::Code)
+        } else {
+            let c = rest.chars().next().unwrap();
+            plain.push(c);
+            rest = &rest[c.len_utf8()..];
+            continue;
+        };
+        match rest[mark.len()..].find(mark) {
+            Some(end) => {
+                if !plain.is_empty() {
+                    out.push(Span::Plain(std::mem::take(&mut plain)));
+                }
+                out.push(make(rest[mark.len()..mark.len() + end].to_string()));
+                rest = &rest[mark.len() * 2 + end..];
+            }
+            None => {
+                plain.push_str(mark);
+                rest = &rest[mark.len()..];
+            }
+        }
+    }
+    if !plain.is_empty() {
+        out.push(Span::Plain(plain));
+    }
+    out
+}
+
 /// Shared with the window while an update runs.
 #[derive(Default)]
 pub struct Progress {
     pub done: AtomicU64,
     pub total: AtomicU64,
     pub cancel: AtomicBool,
+    /// When the download began (for the speed shown).
+    pub started: Mutex<Option<std::time::Instant>>,
     /// What it is doing now ("Downloading…", "Installing…").
     pub step: Mutex<String>,
 }
@@ -283,6 +367,9 @@ pub fn download(release: &Release, asset: &Asset, progress: &Progress) -> Result
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let path = dir.join(&asset.name);
     progress.set_step(t("Downloading…"));
+    if let Ok(mut s) = progress.started.lock() {
+        *s = Some(std::time::Instant::now());
+    }
     progress.total.store(asset.size, Ordering::Relaxed);
     let resp = get(asset)?;
     if let Some(len) = resp.header("Content-Length").and_then(|l| l.parse().ok()) {
@@ -647,6 +734,29 @@ mod tests {
             Ok(format!("{sum}  BMC-Studio-0.2.0-Windows-x64-Setup.exe\n"))
         });
         assert_eq!(got, Some(sum));
+    }
+
+    #[test]
+    fn reads_release_notes() {
+        let lines = note_lines("First line\n\n**Highlights**\n- Power `bmcstudio` and **more**\n\n\n## Downloads\n* a **b\n\n");
+        assert_eq!(
+            lines,
+            vec![
+                NoteLine::Text(vec![Span::Plain("First line".into())]),
+                NoteLine::Gap,
+                NoteLine::Heading(vec![Span::Plain("Highlights".into())]),
+                NoteLine::Bullet(vec![
+                    Span::Plain("Power ".into()),
+                    Span::Code("bmcstudio".into()),
+                    Span::Plain(" and ".into()),
+                    Span::Bold("more".into())
+                ]),
+                NoteLine::Gap,
+                NoteLine::Heading(vec![Span::Plain("Downloads".into())]),
+                NoteLine::Bullet(vec![Span::Plain("a **b".into())]),
+            ]
+        );
+        assert_eq!(parse_release(JSON).unwrap().published, "");
     }
 
     #[test]

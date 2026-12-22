@@ -1400,3 +1400,10 @@ Update cancelled	アップデートをキャンセルしました
 Update to {version}	{version} にアップデート
 You have {version}.	現在のバージョン: {version}
 You have the newest version ({version}).	最新バージョン ({version}) をお使いです。
+{done} of {total} MB	{done} / {total} MB
+Asking GitHub for the newest release…	GitHub で最新のリリースを確認しています…
+BMC Studio is up to date	BMC Studio は最新です
+Could not check for updates	アップデートを確認できませんでした
+Released {date}	リリース日 {date}
+Updating to BMC Studio {version}	BMC Studio {version} にアップデートしています
+What's new	新機能

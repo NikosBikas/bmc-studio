@@ -1399,3 +1399,10 @@ Update cancelled	Η ενημέρωση ακυρώθηκε
 Update to {version}	Ενημέρωση σε {version}
 You have {version}.	Έχετε την έκδοση {version}.
 You have the newest version ({version}).	Έχετε την πιο πρόσφατη έκδοση ({version}).
+{done} of {total} MB	{done} από {total} MB
+Asking GitHub for the newest release…	Αναζήτηση της νεότερης έκδοσης στο GitHub…
+BMC Studio is up to date	Το BMC Studio είναι ενημερωμένο
+Could not check for updates	Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις
+Released {date}	Κυκλοφόρησε {date}
+Updating to BMC Studio {version}	Ενημέρωση σε BMC Studio {version}
+What's new	Τι νέο υπάρχει

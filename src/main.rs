@@ -1086,53 +1086,126 @@ impl App {
             .open(&mut open)
             .show(ctx, |ui| {
                 use crate::webpages::{primary, secondary};
-                ui.set_width(420.0);
-                if let Some((progress, _)) = &self.upd.job {
-                    let step = progress.step.lock().map(|s| s.clone()).unwrap_or_default();
-                    let done = progress.done.load(std::sync::atomic::Ordering::Relaxed);
-                    let total = progress.total.load(std::sync::atomic::Ordering::Relaxed).max(1);
-                    ui.label(RichText::new(step).strong());
-                    ui.add_space(8.0);
-                    ui.add(
-                        egui::ProgressBar::new(done as f32 / total as f32)
-                            .text(format!("{:.1} / {:.1} MB", done as f64 / 1048576.0, total as f64 / 1048576.0)),
-                    );
-                    ui.add_space(6.0);
-                    ui.label(RichText::new(t("BMC Studio restarts when the update is installed.")).size(11.5).color(DIM()));
-                    ui.add_space(12.0);
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if secondary(ui, t("Cancel"), true) {
-                            progress.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+                ui.set_width(460.0);
+                ui.add_space(4.0);
+                let found = self.upd.found.clone();
+                // The app icon beside the title, as in the About window.
+                let header = |ui: &mut egui::Ui, title: &str, sub: &str| {
+                    ui.horizontal(|ui| {
+                        if let Some(tex) = app_icon_texture(ui.ctx()) {
+                            ui.add(egui::Image::new((tex.id(), Vec2::splat(52.0))));
                         }
+                        ui.add_space(6.0);
+                        ui.vertical(|ui| {
+                            ui.add_space(4.0);
+                            ui.label(RichText::new(title).size(17.0).strong());
+                            if !sub.is_empty() {
+                                ui.add_space(2.0);
+                                ui.label(RichText::new(sub).size(12.0).color(DIM()));
+                            }
+                        });
+                    });
+                };
+
+                if let Some((progress, _)) = &self.upd.job {
+                    use std::sync::atomic::Ordering::Relaxed;
+                    let version = found.as_ref().map(|r| r.version.clone()).unwrap_or_default();
+                    let step = progress.step.lock().map(|s| s.clone()).unwrap_or_default();
+                    header(ui, &tr!("Updating to BMC Studio {version}", version = version), &step);
+                    ui.add_space(16.0);
+                    let done = progress.done.load(Relaxed);
+                    let total = progress.total.load(Relaxed).max(1);
+                    let frac = (done as f32 / total as f32).clamp(0.0, 1.0);
+                    // A thicker bar than egui's, in the accent colour.
+                    let (bar, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 10.0), egui::Sense::hover());
+                    ui.painter().rect_filled(bar, 5.0, theme::CHROME());
+                    let mut fill = bar;
+                    fill.set_width((bar.width() * frac).max(10.0));
+                    ui.painter().rect_filled(fill, 5.0, theme::SELECT());
+                    ui.add_space(6.0);
+                    let mb = |b: u64| b as f64 / 1_048_576.0;
+                    let secs = progress
+                        .started
+                        .lock()
+                        .ok()
+                        .and_then(|s| s.map(|t| t.elapsed().as_secs_f64()))
+                        .unwrap_or(0.0);
+                    let speed = if secs > 0.5 { mb(done) / secs } else { 0.0 };
+                    ui.horizontal(|ui| {
+                        let mut detail = tr!("{done} of {total} MB", done = format!("{:.1}", mb(done)), total = format!("{:.1}", mb(total)));
+                        if speed > 0.0 && frac < 1.0 {
+                            detail.push_str(&format!("  ·  {speed:.1} MB/s"));
+                        }
+                        ui.label(RichText::new(detail).size(12.0).color(DIM()));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.label(RichText::new(format!("{:.0}%", frac * 100.0)).size(12.0).strong());
+                        });
+                    });
+                    ui.add_space(14.0);
+                    ui.horizontal(|ui| {
+                        ui.label(RichText::new(t("BMC Studio restarts when the update is installed.")).size(11.5).color(DIM()));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            let downloading = frac < 1.0;
+                            if secondary(ui, t("Cancel"), downloading) {
+                                progress.cancel.store(true, Relaxed);
+                            }
+                        });
                     });
                     return;
                 }
+
                 if self.upd.checking.is_some() {
+                    header(ui, t("Checking for updates…"), "");
+                    ui.add_space(10.0);
                     ui.horizontal(|ui| {
                         ui.spinner();
-                        ui.label(t("Checking for updates…"));
+                        ui.label(RichText::new(t("Asking GitHub for the newest release…")).color(DIM()));
                     });
-                } else if let Some(r) = self.upd.found.clone() {
-                    ui.label(RichText::new(tr!("BMC Studio {version} is available", version = r.version)).size(16.0).strong());
-                    ui.label(RichText::new(tr!("You have {version}.", version = APP_VERSION)).color(DIM()));
-                    if !r.notes.trim().is_empty() {
-                        ui.add_space(10.0);
+                } else if let Some(r) = found {
+                    let mut sub = tr!("You have {version}.", version = APP_VERSION);
+                    if !r.published.is_empty() {
+                        sub = format!("{sub}  ·  {}", tr!("Released {date}", date = r.published));
+                    }
+                    header(ui, &tr!("BMC Studio {version} is available", version = r.version), &sub);
+                    ui.add_space(10.0);
+                    // "0.1.0 → 0.2.0" as a chip.
+                    ui.horizontal(|ui| {
+                        ui.add_space(64.0);
+                        egui::Frame::none()
+                            .fill(theme::ACCENT_SOFT())
+                            .rounding(10.0)
+                            .inner_margin(egui::Margin::symmetric(10.0, 3.0))
+                            .show(ui, |ui| {
+                                ui.label(
+                                    RichText::new(format!("{APP_VERSION}  →  {}", r.version))
+                                        .size(12.0)
+                                        .strong()
+                                        .color(theme::LINK()),
+                                );
+                            });
+                    });
+                    let lines = update::note_lines(&r.notes);
+                    if !lines.is_empty() {
+                        ui.add_space(14.0);
+                        ui.label(RichText::new(t("What's new")).size(12.0).strong().color(DIM()));
+                        ui.add_space(4.0);
                         egui::Frame::none()
                             .fill(theme::CHROME())
-                            .rounding(6.0)
-                            .inner_margin(10.0)
+                            .stroke(egui::Stroke::new(1.0, theme::BORDER()))
+                            .rounding(8.0)
+                            .inner_margin(egui::Margin::symmetric(14.0, 10.0))
                             .show(ui, |ui| {
-                                egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
+                                egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
                                     ui.set_width(ui.available_width());
-                                    ui.label(RichText::new(r.notes.trim()).size(12.0));
+                                    release_notes(ui, &lines);
                                 });
                             });
                     }
-                    ui.add_space(12.0);
+                    ui.add_space(14.0);
                     let blocked = self.update_blocked();
                     if let Some(why) = &blocked {
                         ui.label(RichText::new(why).size(11.5).color(RED()));
-                        ui.add_space(6.0);
+                        ui.add_space(8.0);
                     }
                     let how = self.upd.install.clone();
                     let can_install = how.automatic() && how.asset(&r).is_some();
@@ -1152,7 +1225,10 @@ impl App {
                             }
                             // In the room left of the buttons, wrapping if long.
                             ui.with_layout(egui::Layout::left_to_right(egui::Align::Center).with_main_wrap(true), |ui| {
-                                if ui.add(egui::Button::new(t("Skip This Version")).frame(false).wrap()).clicked() {
+                                if ui
+                                    .add(egui::Button::new(RichText::new(t("Skip This Version")).color(DIM())).frame(false).wrap())
+                                    .clicked()
+                                {
                                     crate::store::save_cache("update-skip", &r.version);
                                     self.upd.found = None;
                                     close = true;
@@ -1160,28 +1236,38 @@ impl App {
                             });
                         });
                     });
+                } else {
+                    let (error, text) = self.upd.message.clone().unwrap_or((false, String::new()));
+                    let title = if error { t("Could not check for updates") } else { t("BMC Studio is up to date") };
+                    header(ui, title, &tr!("You have {version}.", version = APP_VERSION));
+                    if error && !text.is_empty() {
+                        ui.add_space(10.0);
+                        ui.label(RichText::new(text).color(RED()));
+                    }
                 }
-                if let Some((error, text)) = &self.upd.message {
+                if let (Some((true, text)), true) = (&self.upd.message, self.upd.found.is_some()) {
                     ui.add_space(8.0);
-                    ui.label(RichText::new(text).color(if *error { RED() } else { TEXT() }));
+                    ui.label(RichText::new(text).color(RED()));
                 }
-                ui.add_space(12.0);
+                ui.add_space(14.0);
                 ui.separator();
-                let mut auto = self.upd.auto;
-                if ui.checkbox(&mut auto, t("Check for updates automatically")).changed() {
-                    self.upd.auto = auto;
-                    crate::store::save_cache("update-auto", if auto { "on" } else { "off" });
-                }
-                if self.upd.found.is_none() && self.upd.checking.is_none() {
-                    ui.add_space(6.0);
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if primary(ui, t("Check Now"), true) {
-                            self.upd.message = None;
-                            self.upd.asked = true;
-                            self.upd.checking = Some(update::check_in_background(ctx.clone()));
-                        }
-                    });
-                }
+                ui.add_space(4.0);
+                ui.horizontal(|ui| {
+                    let mut auto = self.upd.auto;
+                    if ui.checkbox(&mut auto, t("Check for updates automatically")).changed() {
+                        self.upd.auto = auto;
+                        crate::store::save_cache("update-auto", if auto { "on" } else { "off" });
+                    }
+                    if self.upd.found.is_none() && self.upd.checking.is_none() {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if primary(ui, t("Check Now"), true) {
+                                self.upd.message = None;
+                                self.upd.asked = true;
+                                self.upd.checking = Some(update::check_in_background(ctx.clone()));
+                            }
+                        });
+                    }
+                });
             });
         if (!open || close) && self.upd.job.is_none() {
             self.upd.open = false;
@@ -3848,15 +3934,17 @@ impl eframe::App for App {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(RichText::new(format!("{} {}", APP_NAME, APP_VERSION)).size(11.5).color(DIM()));
                         if let Some(r) = &self.upd.found {
-                            let link = ui.add(
-                                egui::Label::new(
-                                    RichText::new(tr!("Update to {version}", version = r.version)).size(11.5).color(LINK()),
-                                )
-                                .sense(egui::Sense::click()),
-                            );
-                            if link.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                            // A small rounded badge: "↑ Update to 0.2.0".
+                            let text = format!("↑  {}", tr!("Update to {version}", version = r.version));
+                            let badge = egui::Button::new(RichText::new(text).size(11.5).strong().color(theme::LINK()))
+                                .fill(theme::ACCENT_SOFT())
+                                .stroke(egui::Stroke::NONE)
+                                .rounding(9.0)
+                                .min_size(Vec2::new(0.0, 18.0));
+                            if ui.add(badge).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
                                 self.upd.open = true;
                             }
+                            ui.add_space(4.0);
                         }
                         if self
                             .active
@@ -3953,6 +4041,58 @@ impl App {
                     pages2::close_console(sess);
                 }
             });
+        }
+    }
+}
+
+/// Release notes from GitHub, drawn with headings, bullets, bold and code.
+fn release_notes(ui: &mut egui::Ui, lines: &[update::NoteLine]) {
+    use update::{NoteLine, Span};
+    let width = ui.available_width();
+    let job = |spans: &[Span], size: f32, strong: bool| {
+        let mut job = egui::text::LayoutJob::default();
+        for span in spans {
+            let (text, bold, code) = match span {
+                Span::Plain(t) => (t.as_str(), strong, false),
+                Span::Bold(t) => (t.as_str(), true, false),
+                Span::Code(t) => (t.as_str(), strong, true),
+            };
+            let mut fmt = egui::TextFormat {
+                font_id: if code { egui::FontId::monospace(size - 1.0) } else { egui::FontId::proportional(size) },
+                color: TEXT(),
+                ..Default::default()
+            };
+            if code {
+                fmt.background = theme::BORDER();
+            }
+            if bold && !code {
+                fmt.font_id = egui::FontId::new(size, egui::FontFamily::Name("semibold".into()));
+            }
+            job.append(text, 0.0, fmt);
+        }
+        job.wrap.max_width = width - 16.0;
+        job
+    };
+    for (i, line) in lines.iter().enumerate() {
+        match line {
+            NoteLine::Heading(s) => {
+                if i > 0 {
+                    ui.add_space(4.0);
+                }
+                ui.label(job(s, 13.0, true));
+                ui.add_space(2.0);
+            }
+            NoteLine::Bullet(s) => {
+                ui.horizontal_top(|ui| {
+                    ui.spacing_mut().item_spacing.x = 6.0;
+                    ui.label(RichText::new("•").color(DIM()));
+                    ui.label(job(s, 12.5, false));
+                });
+            }
+            NoteLine::Text(s) => {
+                ui.label(job(s, 12.5, false));
+            }
+            NoteLine::Gap => ui.add_space(6.0),
         }
     }
 }
@@ -4191,6 +4331,17 @@ fn main() -> eframe::Result<()> {
                     app.upd.open = true;
                     app.upd.asked = true;
                     app.upd.checking = Some(update::check_in_background(cc.egui_ctx.clone()));
+                }
+                Ok("update-progress") => {
+                    // A download two-fifths done, to see the window.
+                    let p = std::sync::Arc::new(update::Progress::default());
+                    p.done.store(6_500_000, std::sync::atomic::Ordering::Relaxed);
+                    p.total.store(15_600_000, std::sync::atomic::Ordering::Relaxed);
+                    *p.started.lock().unwrap() = Some(std::time::Instant::now() - std::time::Duration::from_secs(2));
+                    *p.step.lock().unwrap() = t("Downloading…").to_string();
+                    app.upd.open = true;
+                    app.upd.found = update::parse_release(r#"{"tag_name":"v0.2.0","assets":[]}"#).ok();
+                    app.upd.job = Some((p, std::sync::Arc::new(std::sync::Mutex::new(None))));
                 }
                 Ok("discover") => {
                     app.open_discovery();

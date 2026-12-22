@@ -179,14 +179,10 @@ fn parse(text: &'static str) -> HashMap<String, &'static str> {
 /// A font with Japanese or Chinese characters, from the computer (they are
 /// large, so none is shipped): regular and semibold.
 pub fn cjk_fonts(lang: Lang) -> Option<(egui::FontData, Option<egui::FontData>)> {
-    // English and Greek are in the app's own fonts. On a Mac that is all
-    // they need; on Windows and Linux the app draws its own menu, whose
-    // language list shows 日本語 and 简体中文 in any language, so a Chinese
-    // font (which also has those Japanese characters) is loaded as a
-    // fallback there.
-    if cfg!(target_os = "macos") && !matches!(lang, Lang::Japanese | Lang::Chinese) {
-        return None;
-    }
+    // English and Greek are in the app's own fonts, but the language menu
+    // (drawn by the app on Windows and Linux) and release notes show
+    // 日本語 and 简体中文 in any language: a Chinese font, which also has
+    // those Japanese characters, is loaded as a fallback for them.
     // (file, index in a collection) candidates, regular then semibold.
     #[cfg(target_os = "macos")]
     let (regular, bold): (&[(&str, u32)], &[(&str, u32)]) = match lang {
@@ -241,15 +237,24 @@ pub fn cjk_fonts(lang: Lang) -> Option<(egui::FontData, Option<egui::FontData>)>
             Some(f)
         })
     };
-    if lang == Lang::English {
-        return None;
-    }
     Some((load(regular)?, load(bold)))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The fallback is there in every language (the language menu and
+    /// release notes show 日本語 and 简体中文 whatever is chosen).
+    #[test]
+    fn cjk_fallback_in_every_language() {
+        if cjk_fonts(Lang::Chinese).is_none() {
+            return; // this computer has no CJK font installed
+        }
+        for lang in Lang::ALL {
+            assert!(cjk_fonts(lang).is_some(), "{lang:?}");
+        }
+    }
 
     #[test]
     fn fills_values_and_keeps_braces() {
