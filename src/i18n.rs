@@ -179,8 +179,12 @@ fn parse(text: &'static str) -> HashMap<String, &'static str> {
 /// A font with Japanese or Chinese characters, from the computer (they are
 /// large, so none is shipped): regular and semibold.
 pub fn cjk_fonts(lang: Lang) -> Option<(egui::FontData, Option<egui::FontData>)> {
-    // English and Greek are in the app's own fonts.
-    if !matches!(lang, Lang::Japanese | Lang::Chinese) {
+    // English and Greek are in the app's own fonts. On a Mac that is all
+    // they need; on Windows and Linux the app draws its own menu, whose
+    // language list shows 日本語 and 简体中文 in any language, so a Chinese
+    // font (which also has those Japanese characters) is loaded as a
+    // fallback there.
+    if cfg!(target_os = "macos") && !matches!(lang, Lang::Japanese | Lang::Chinese) {
         return None;
     }
     // (file, index in a collection) candidates, regular then semibold.
